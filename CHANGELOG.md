@@ -2,7 +2,7 @@
 
 All notable changes to FastConfig. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). FastConfig is still in beta, so versions are `0.x`.
 
-## [0.9.1] - Coming very soon
+## [0.9.1] - 2026-12-09
 
 ### Added
 - **Automatic updates.** The app checks at launch and updates in one click. Every file is checked before it is installed.
