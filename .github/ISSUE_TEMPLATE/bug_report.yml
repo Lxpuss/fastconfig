@@ -1,0 +1,53 @@
+name: Bug report
+description: Something doesn't work or looks wrong
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time. If your screen is stuck on a wrong resolution or colours, run **FastConfig - Emergency reset** first.
+  - type: input
+    id: version
+    attributes:
+      label: FastConfig version
+      description: Shown in Settings, for example 0.9.1.
+      placeholder: "0.9.1"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect, and what did you see instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the Game page
+        2. Press Activate
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: "Windows 11 23H2"
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How did you install it?
+      options:
+        - Installer
+        - Portable ZIP
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics file
+      description: |
+        In FastConfig, open Settings > Help > Export diagnostics. It writes a text file on your Desktop. Read it first (the log can contain file paths), then drag it here.

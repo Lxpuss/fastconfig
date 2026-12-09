@@ -1,0 +1,17 @@
+{
+  "version": "0.9.1",
+  "notes": "Simpler Settings, screen choice per preset, faster activation and start-up.",
+  "zip": {
+    "name": "FastConfig-0.9.1-portable.zip",
+    "url": "https://github.com/Lxpuss/fastconfig/releases/download/v0.9.1/FastConfig-0.9.1-portable.zip",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "installer": {
+    "name": "FastConfig-Setup-0.9.1.exe",
+    "url": "https://github.com/Lxpuss/fastconfig/releases/download/v0.9.1/FastConfig-Setup-0.9.1.exe",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "flagged": [
+    { "version": "0.9.0", "severity": "minor", "reason": "No automatic updates", "fixedIn": "0.9.1" }
+  ]
+}

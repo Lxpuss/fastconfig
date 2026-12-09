@@ -1,0 +1,25 @@
+name: Feature request
+description: Suggest an idea or an improvement
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+      description: Describe the idea in a few lines.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why would it help?
+      description: What are you trying to do that is hard today?
+  - type: input
+    id: version
+    attributes:
+      label: FastConfig version
+      placeholder: "0.9.1"
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version (if it matters)
