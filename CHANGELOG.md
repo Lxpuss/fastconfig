@@ -2,24 +2,21 @@
 
 All notable changes to FastConfig. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). FastConfig is still in beta, so versions are `0.x`.
 
-## [0.9.1] - 2026-12-09
-
-Friends told me the app felt like too much, so this one is mostly about making it simpler.
+## [0.9.1] - Coming very soon
 
 ### Added
-- Pick which screen a preset applies to. Handy with more than one monitor.
-- More detailed Fortnite graphics: a foliage row, and a *More options* fold for the rest. A small helper also sets the `-NOSPLASH` launch option.
-- First-run risk notice. It says "use at your own risk", and only games I have really confirmed are marked *Checked*.
-- Optional supporter code and a quiet support reminder. Nothing is locked behind it.
-- Update check with one-click update. It switches on once the repository is live.
+- **Automatic updates.** The app checks at launch and updates in one click. Every file is checked before it is installed.
+- Versions with a known problem are flagged with the reason (minor, major or extreme). Extreme ones update themselves.
+- The window can be resized, maximized and set to full screen.
+- A *Stretched screen* switch in the quick menu.
+- Each preset can pick its screen. More detailed Fortnite graphics.
 
 ### Changed
-- Settings is shorter. The rare options sit in a *More options* fold, and the theme editor starts in a simple mode.
-- Faster activation and start-up.
-- Animation timing follows real time, so animations no longer drift when the PC is busy.
+- Simpler first launch, simpler settings, and an easier theme creator.
 
 ### Fixed
-- Colour picker freeze.
+- The stretched screen is put back if a game resets it.
+- Colour picker freeze, and animations that drifted when the PC was busy.
 
 ## [0.9.0] - 2026-12-08
 
