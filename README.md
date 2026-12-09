@@ -10,7 +10,7 @@
 
 ### One button. Your whole setup.
 
-A small, free Windows app for Fortnite players. **Activate** turns on everything you picked: stretched screen, brighter colours, Fortnite graphics, your crosshair, on-screen keys and a PC boost. **Back to normal** puts it all back.
+A small, free Windows config for tryhards: stretched res, crosshair, key overlays and PC boost. Made for Fortnite first, works with any game. **Activate** turns on everything you picked: stretched screen, brighter colours, Fortnite graphics, your crosshair, on-screen keys and a PC boost. **Back to normal** puts it all back.
 
 [![Latest release](https://img.shields.io/github/v/release/Lxpuss/fastconfig?style=for-the-badge&color=BEF02E&labelColor=0a0a0c&label=release)](https://github.com/Lxpuss/fastconfig/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/Lxpuss/fastconfig/total?style=for-the-badge&color=BEF02E&labelColor=0a0a0c)](https://github.com/Lxpuss/fastconfig/releases)
