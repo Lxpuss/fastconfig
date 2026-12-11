@@ -22,7 +22,7 @@
 <style>
 :root{
   --bg:#101110; --bg2:#141513; --panel:#1a1b19; --panel2:#222420; --line:#2e302b;
-  --text:#eceee7; --muted:#a8aca0; --accent:#b8dd3c; --ink:#11140a; --warn:#ffb45a; --red:#ff6b6b;
+  --text:#eceee7; --muted:#a8aca0; --accent:#BEF02E; --ink:#11140a; --warn:#ffb45a; --red:#ff6b6b;
   --max:1140px;
   --head:"Bahnschrift","Segoe UI Variable Display","Segoe UI","Helvetica Neue",Arial,sans-serif;
   --body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
@@ -44,7 +44,7 @@ h2{font-size:clamp(30px,4.6vw,46px)}
 h3{font-size:19px}
 p{margin:0 0 12px}
 .tag{display:inline-block;font:700 12px/1 var(--head);letter-spacing:.14em;text-transform:uppercase;background:var(--accent);color:var(--ink);padding:5px 10px 5px 8px;clip-path:polygon(0 0,100% 0,calc(100% - 7px) 100%,0 100%);margin-bottom:16px}
-section{padding:80px 0;position:relative}
+section{padding:clamp(56px,8vw,96px) 0;position:relative}
 .muted{color:var(--muted)}
 
 /* header */
@@ -94,15 +94,16 @@ nav.menu a:hover{color:var(--text)}
 @keyframes tick{to{transform:translateX(-50%)}}
 .ticker:hover div{animation-play-state:paused}
 
-/* features: asymmetric */
-.feat{display:grid;grid-template-columns:repeat(12,1fr);gap:0;border-top:2px solid var(--line)}
-.f{padding:26px 26px 26px 0;border-bottom:2px solid var(--line);position:relative}
-.f .n{font:700 44px/1 var(--head);font-style:italic;color:var(--accent);display:block;margin-bottom:10px}
+/* features: cards */
+.feat{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.f{padding:26px;position:relative;background:var(--panel);border:2px solid var(--line);transition:border-color .15s,transform .15s}
+.f:hover{border-color:#5a6a1c;transform:translateY(-2px)}
+.f .n{font:700 40px/1 var(--head);font-style:italic;color:var(--accent);display:block;margin-bottom:10px}
 .f p{color:var(--muted);font-size:15px;margin:8px 0 0;max-width:36em}
-.f.a{grid-column:span 7}.f.b{grid-column:span 5;padding-left:26px;border-left:2px solid var(--line)}
-.f.c{grid-column:span 4}.f.d{grid-column:span 4;padding-left:26px;border-left:2px solid var(--line)}.f.e{grid-column:span 4;padding-left:26px;border-left:2px solid var(--line)}
-.f.g{grid-column:span 5}.f.h{grid-column:span 7;padding-left:26px;border-left:2px solid var(--line)}
-.f.big{background:var(--panel);padding-left:26px}
+.f.a{grid-column:span 7}.f.b{grid-column:span 5}
+.f.c,.f.d,.f.e{grid-column:span 4}
+.f.g{grid-column:span 5}.f.h{grid-column:span 7}
+.f.big{background:#1d1f19}
 .numbers{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:14px}
 .numbers b{font:700 28px var(--head);font-style:italic;color:var(--text)}
 .numbers span{display:block;font-size:13px;color:var(--muted)}
@@ -212,9 +213,8 @@ footer p{margin:8px 0 0;max-width:60ch}
 @media (max-width:960px){
   .hero-grid,.games-grid,.warn-grid,.dl,.support{grid-template-columns:1fr}
   .hero-shot{margin-right:0}
-  .feat{display:block}
-  .f,.f.b,.f.d,.f.e,.f.h,.f.big{padding:24px 0;border-left:0}
-  .f.big{padding:24px}
+  .feat{display:grid;grid-template-columns:1fr}
+  .f,.f.a,.f.b,.f.c,.f.d,.f.e,.f.g,.f.h{grid-column:auto}
   .shots{display:block}
   .shots figure{margin:0 0 44px!important}
   .dl>div+div{border-left:0;border-top:4px solid var(--warn)}
@@ -347,6 +347,116 @@ html:not(.has-discord) .dc{display:none}
   .log article{grid-template-columns:1fr;gap:8px}
 }
 @media (max-width:680px){.last .btn{width:auto}}
+/* round 4: calmer rhythm, one card style, hover and focus states */
+h2+p.lead{margin-top:14px;max-width:40em;color:var(--muted);font-size:17px}
+a{text-underline-offset:3px}
+.btn:focus-visible{outline-offset:5px}
+.btn.primary:active{transform:skewX(-9deg) translate(2px,2px);box-shadow:3px 3px 0 #4b5a14}
+nav.menu a{border-bottom:2px solid transparent;transition:color .12s,border-color .12s}
+nav.menu a:hover{border-bottom-color:var(--accent)}
+.hero{padding-top:clamp(36px,6vw,64px)}
+.hero h1{font-size:clamp(40px,5.6vw,72px)}
+.hero .sub{font-size:18px;margin:20px 0 26px}
+.hero-shot .shot{transform:rotate(1.2deg);box-shadow:12px 12px 0 var(--accent)}
+.getit{display:inline-block;max-width:36em}
+.getit .fine{margin:14px 0 0;font-size:14px;color:var(--muted)}
+.getit .fine b{color:var(--text);font-weight:600}
+.cta .alt{font-weight:600}
+.betabox{background:#1b1a15;border-left-width:4px}
+.shot{transition:transform .2s}
+.shots .shot:hover{transform:rotate(0)}
+/* modules accordion */
+#modules{background:var(--bg2);border-block:2px solid var(--line)}
+.mtools{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center;margin:30px 0 6px}
+.msearch{flex:1 1 260px;max-width:380px}
+.msearch input{width:100%;min-height:46px;background:var(--panel);border:2px solid var(--line);border-radius:0;color:var(--text);padding:0 14px;font:600 15px var(--body);transition:border-color .12s}
+.msearch input::placeholder{color:#8c9084;opacity:1}
+.msearch input:hover{border-color:#4a4d45}
+.msearch input:focus-visible{border-color:var(--accent);outline:3px solid #BEF02E55;outline-offset:0}
+.tbtn{min-height:46px;padding:0 16px;background:var(--panel2);color:var(--text);border:2px solid var(--line);font:700 14px var(--body);cursor:pointer;transition:background .12s,border-color .12s}
+.tbtn:hover{background:#2c2e29;border-color:#4a4d45}
+.mcount{margin-left:auto;font-size:14px;color:var(--muted)}
+.mgroup{margin-top:40px}
+.mgroup[hidden]{display:none}
+.mgroup>h3{font-size:24px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.mgroup>h3 small{font:400 15px var(--body);font-style:normal;color:var(--muted)}
+.mlist{margin-top:14px;display:grid;gap:8px}
+details.mod{border:2px solid var(--line);background:var(--panel);transition:border-color .15s,background .15s}
+details.mod:last-child{border-bottom:2px solid var(--line)}
+details.mod:hover{border-color:#4a4d45}
+details.mod[open]{border-color:#5a6a1c;border-left:5px solid var(--accent)}
+details.mod>summary{display:flex;align-items:center;gap:14px;padding:15px 54px 15px 18px;font:700 18px var(--head);font-style:italic;min-height:56px}
+details.mod>summary::after{right:18px;transition:transform .2s}
+details.mod[open]>summary::after{transform:translateY(-50%) rotate(180deg)}
+details.mod>summary:hover{background:#1f211d;color:var(--text)}
+details.mod[open]>summary{color:var(--accent)}
+details.mod>summary:focus-visible{outline-offset:-3px}
+details.mod .mb{padding:4px 18px 20px;max-width:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 28px}
+details.mod .mr p{margin:6px 0 0;font-size:15px;color:var(--muted)}
+details.mod .ml{display:block;font:700 12px/1.2 var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+details.mod:target{border-color:var(--accent)}
+.mod::details-content{block-size:0;overflow:hidden;transition:block-size .25s ease,content-visibility .25s allow-discrete}
+.mod[open]::details-content{block-size:auto}
+.mods{interpolate-size:allow-keywords}
+.mnone{margin-top:30px;color:var(--muted);border-left:4px solid var(--line);padding:6px 16px}
+.mnote{margin-top:34px;font-size:14px;color:var(--muted);max-width:46em}
+/* versions counter: one quiet line */
+.total{font:600 14px/1.4 var(--body);font-style:normal;background:none;color:var(--muted);padding:2px 0 2px 14px;border-left:4px solid var(--accent);transform:none;max-width:22em}
+.total span{transform:none}
+.total b{font:700 26px var(--head);font-style:italic;color:var(--accent);margin-right:4px}
+/* faq */
+summary{transition:color .12s}
+summary:hover{color:var(--accent)}
+details>div p:last-child{margin-bottom:0}
+/* install + download panel */
+.dl{box-shadow:none}
+.steps li{transition:transform .15s}
+/* footer */
+footer{background:#0d0e0d;border-top:2px solid var(--accent);margin-top:clamp(40px,6vw,70px);padding:44px 0 40px}
+.frow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:30px 40px}
+footer h2{font:700 12px var(--head);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--text);margin:0 0 12px}
+footer .frow ul{display:grid;gap:8px}
+footer .frow a{text-decoration:none}
+footer .frow a:hover{color:var(--accent);text-decoration:underline}
+footer .fine{margin:34px 0 0;padding-top:20px;border-top:1px solid var(--line);font-size:13px;display:grid;gap:6px}
+footer .fine p{margin:0;max-width:78ch}
+.totop{display:inline-block;margin-top:14px;font-weight:600}
+@media (max-width:960px){
+  .frow{grid-template-columns:1fr 1fr}
+  .frow>div:first-child{grid-column:1/-1}
+  details.mod .mb{grid-template-columns:1fr}
+}
+@media (max-width:680px){
+  .mcount{margin-left:0;flex-basis:100%}
+  .msearch{max-width:none}
+  .tbtn{flex:1 1 auto}
+  details.mod>summary{font-size:17px}
+  .getit{display:block}
+  .hero h1{font-size:clamp(38px,11.5vw,54px)}
+}
+@media (prefers-reduced-motion:reduce){.mod::details-content{transition:none!important}.f:hover,.shots .shot:hover{transform:none}}
+/* round 5: quieter details, one bold place (the hero headline) */
+.tag{text-transform:none;letter-spacing:.01em;font-size:13px;padding:6px 12px 6px 10px}
+.f .n{display:none}
+.f h3{font-size:21px}
+.f{padding:28px}
+.hero-shot .shot,.shots .s1 .shot,.shots .s2 .shot,.shots .s3 .shot,.shots .s4 .shot,.shots .s5 .shot{transform:none}
+.hero-shot .shot{box-shadow:10px 10px 0 var(--accent)}
+.shots .shot{box-shadow:8px 8px 0 #000a}
+.shots .shot:hover{transform:none}
+.ticker{transform:none;width:100%;margin-left:0}
+.hero h1{letter-spacing:-.025em;line-height:1.02}
+.hero h1 em{margin-top:.1em}
+details.mod .ml{text-transform:none;letter-spacing:.01em;font-size:13px}
+.lead{max-width:38em}
+h2{letter-spacing:-.01em}
+.hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px}
+.hero-shot{margin-right:-24px}
+.hero h1{font-size:clamp(40px,4.9vw,66px)}
+details.mod[open]{border-color:var(--line);border-left:5px solid var(--accent)}
+@media (max-width:960px){.hero-grid{grid-template-columns:1fr}.hero-shot{margin-right:0}}
+.hero h1{font-size:clamp(38px,4.4vw,60px)}
+.hero .upd{display:none}
 </style>
 </head>
 <body>
@@ -355,12 +465,13 @@ html:not(.has-discord) .dc{display:none}
 <header class="top">
   <div class="wrap bar">
     <a class="brand" href="#top" aria-label="FastConfig">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#b8dd3c"/><path d="M11.5 7.5h13.3l-1 4.3H15.7l-.7 3.1h5.3l-.9 3.9h-5.1l-1.7 7H8.3z" fill="#0a0a0b" transform="translate(.4 .2) scale(.98)"/></svg>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#BEF02E"/><path d="M11.5 7.5h13.3l-1 4.3H15.7l-.7 3.1h5.3l-.9 3.9h-5.1l-1.7 7H8.3z" fill="#0a0a0b" transform="translate(.4 .2) scale(.98)"/></svg>
       FastConfig
     </a>
     <span class="beta">BETA 0.9.1</span>
     <nav class="menu" aria-label="Main">
       <a href="#features"><span lang="en">What it does</span><span lang="fr">Fonctions</span></a>
+      <a href="#modules"><span lang="en">Modules</span><span lang="fr">Modules</span></a>
       <a href="#games" class="hm">Fortnite</a>
       <a href="#install"><span lang="en">Install</span><span lang="fr">Installer</span></a>
       <a href="#devlog">Devlog</a>
@@ -382,20 +493,23 @@ html:not(.has-discord) .dc{display:none}
       <span class="tag"><span lang="en">Free beta for Windows</span><span lang="fr">Bêta gratuite pour Windows</span></span>
       <h1><span lang="en">I got tired of redoing my settings<em>before every match.</em></span><span lang="fr">J'en avais marre de refaire mes réglages<em>avant chaque partie.</em></span></h1>
       <p class="sub">
-        <span lang="en">So I built this. Click once: stretched res, colours, crosshair and key overlays are on. Click again: everything goes back. Made for Fortnite first, works with any game.</span>
-        <span lang="fr">Alors j'ai fait ça. Un clic : écran étiré, couleurs, viseur et touches à l'écran. Un deuxième clic : tout revient comme avant. Fait pour Fortnite d'abord, marche avec n'importe quel jeu.</span>
+        <span lang="en">So I built this. One click turns on my stretched res, colours, crosshair and key overlays. One more click puts everything back. Made for Fortnite first, works with any game.</span>
+        <span lang="fr">Alors j'ai fait ça. Un clic active mon écran étiré, mes couleurs, mon viseur et mes touches à l'écran. Un autre clic remet tout en place. Fait pour Fortnite d'abord, marche avec n'importe quel jeu.</span>
       </p>
+      <div class="getit">
       <div class="cta">
         <a class="btn primary" id="dl" data-dl href="https://github.com/Lxpuss/fastconfig/releases/latest">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
           <span><span lang="en">Download for Windows</span><span lang="fr">Télécharger pour Windows</span></span>
         </a>
-        <a href="#warning"><span lang="en">Windows warns me?</span><span lang="fr">Windows m'avertit ?</span></a>
+        <a class="alt" href="#warning"><span lang="en">Windows warns me?</span><span lang="fr">Windows m'avertit ?</span></a>
+      </div>
+      <p class="fine"><span lang="en"><b>Free.</b> Windows 10 or 11. Installer or portable ZIP. Not code-signed, so Windows may warn you the first time.</span><span lang="fr"><b>Gratuit.</b> Windows 10 ou 11. Installateur ou ZIP portable. Non signé : Windows peut t'avertir la première fois.</span></p>
       </div>
       <p class="upd"><span lang="en">Updates itself: it checks for a new version at launch and updates in one click.</span><span lang="fr">Se met à jour toute seule : elle cherche une nouvelle version au lancement et se met à jour en un clic.</span></p>
       <p class="betabox">
-        <span lang="en"><b>Beta.</b> Expect rough edges, and tell me what breaks. Windows 10/11. Other platforms: later.</span>
-        <span lang="fr"><b>Bêta.</b> Il reste des bords rugueux, dis-moi ce qui plante. Windows 10/11. Autres plateformes : plus tard.</span>
+        <span lang="en"><b>Beta.</b> I test it on my own PC and a few friends' PCs, so expect rough edges. Tell me what breaks.</span>
+        <span lang="fr"><b>Bêta.</b> Je la teste sur mon PC et sur ceux de quelques potes, donc il reste des bords rugueux. Dis-moi ce qui plante.</span>
       </p>
     </div>
     <div class="hero-shot">
@@ -426,6 +540,7 @@ html:not(.has-discord) .dc{display:none}
   <div class="wrap">
     <span class="tag"><span lang="en">What it does</span><span lang="fr">Ce que ça fait</span></span>
     <h2><span lang="en">Everything you tweak<br>before a match</span><span lang="fr">Tout ce que tu règles<br>avant une partie</span></h2>
+    <p class="lead"><span lang="en">These are the seven things I kept redoing by hand. The full list, with what each one changes and how it comes back, is right below.</span><span lang="fr">Ce sont les sept trucs que je refaisais toujours à la main. La liste complète, avec ce que chacun change et comment ça revient, est juste en dessous.</span></p>
     <div class="feat" style="margin-top:36px">
       <div class="f a">
         <span class="n">01</span><h3><span lang="en">Stretched screen</span><span lang="fr">Écran étiré</span></h3>
@@ -459,17 +574,40 @@ html:not(.has-discord) .dc{display:none}
   </div>
 </section>
 
+
+<!-- MODULES ACCORDION: filled by the MODULES array in the script at the bottom (one entry per module) -->
+<section id="modules" class="mods" aria-labelledby="modulesT">
+  <div class="wrap">
+    <span class="tag"><span lang="en">Modules</span><span lang="fr">Modules</span></span>
+    <h2 id="modulesT"><span lang="en">Everything it can do</span><span lang="fr">Tout ce qu'elle sait faire</span></h2>
+    <p class="lead"><span lang="en">One entry per module. Open one to see what it does, what it changes on your PC, how that comes back and who it is for. I add entries as the app grows.</span><span lang="fr">Une entrée par module. Ouvre-en une pour voir ce qu'il fait, ce qu'il change sur ton PC, comment ça revient et à qui il sert. J'ajoute des entrées au fil des versions.</span></p>
+    <div class="mtools">
+      <div class="msearch">
+        <label class="sr" for="modq"><span lang="en">Search modules by name</span><span lang="fr">Chercher un module par son nom</span></label>
+        <input type="search" id="modq" autocomplete="off" spellcheck="false" placeholder="Search modules" data-ph-en="Search modules" data-ph-fr="Chercher un module">
+      </div>
+      <button type="button" class="tbtn" id="modOpen" aria-controls="modlist"><span lang="en">Expand all</span><span lang="fr">Tout ouvrir</span></button>
+      <button type="button" class="tbtn" id="modClose" aria-controls="modlist"><span lang="en">Collapse all</span><span lang="fr">Tout fermer</span></button>
+      <p class="mcount" id="modCount" role="status" aria-live="polite"></p>
+    </div>
+    <div id="modlist"></div>
+    <p class="mnone" id="modNone" hidden><span lang="en">No module matches that name.</span><span lang="fr">Aucun module ne correspond à ce nom.</span></p>
+    <noscript><p class="muted"><span lang="en">The module list needs JavaScript. The same list is in the </span><span lang="fr">La liste des modules demande JavaScript. La même liste est dans le </span><a href="https://github.com/Lxpuss/fastconfig">README</a>.</p></noscript>
+    <p class="mnote"><span lang="en">Games and anti-cheat rules differ and change. Anything drawn over a game (crosshair, overlays, decor, now playing) is at your own risk, and the app shows a notice per game.</span><span lang="fr">Les jeux et leur anti-triche diffèrent et changent. Tout ce qui est dessiné par-dessus un jeu (viseur, overlays, décor, en cours de lecture) est à tes risques, et l'appli affiche un avis par jeu.</span></p>
+  </div>
+</section>
+
 <!-- FORTNITE STRIP -->
 <section id="games">
   <div class="wrap fn-grid">
     <div>
       <span class="tag"><span lang="en">Main game</span><span lang="fr">Jeu principal</span></span>
-      <div class="fn-mark" aria-label="Fortnite">
+      <div class="fn-mark">
         <img src="img/fortnite-logo.png" alt="Fortnite" id="fnLogo" hidden width="320" height="90">
         <span class="fn-word" id="fnWord">FORTNITE</span>
       </div>
-      <h2 style="margin-top:14px"><span lang="en">Built around Fortnite</span><span lang="fr">Pensé pour Fortnite</span></h2>
-      <p class="muted" style="margin-top:14px"><span lang="en">Fortnite gets the full treatment. Other games get the screen, colour, crosshair and overlay parts.</span><span lang="fr">Fortnite a le traitement complet. Les autres jeux ont l'écran, les couleurs, le réticule et les overlays.</span></p>
+      <h2 style="margin-top:14px"><span lang="en">Made for Fortnite first</span><span lang="fr">Fait pour Fortnite d'abord</span></h2>
+      <p class="muted" style="margin-top:14px"><span lang="en">Fortnite is the game I play, so it is the one I test most and the only one with graphics presets, file repair and the account switcher. Every other game still gets the screen, colours, crosshair, overlays, controller tools and PC boost.</span><span lang="fr">Fortnite est le jeu auquel je joue, donc c'est celui que je teste le plus, et le seul avec les graphismes, la réparation de fichier et le changeur de compte. Tous les autres jeux ont quand même l'écran, les couleurs, le réticule, les overlays, les outils manette et le boost PC.</span></p>
       <p class="more"><span lang="en">Works with other games too: any <code>.exe</code>.</span><span lang="fr">Marche aussi avec d'autres jeux : n'importe quel <code>.exe</code>.</span></p>
       <p class="muted" style="font-size:14px;margin-top:16px"><span lang="en">Game rules on overlays and screen tricks differ and change. The app shows a notice per game, and only games I have confirmed are marked Checked. Anti-cheat is your call, use it at your own risk.</span><span lang="fr">Les règles sur les overlays et l'écran varient et changent. L'appli affiche un avis par jeu, et seuls les jeux que j'ai vérifiés sont marqués Vérifié. L'anti-triche, c'est ton choix, à tes risques.</span></p>
     </div>
@@ -593,8 +731,8 @@ html:not(.has-discord) .dc{display:none}
         <h3><span lang="en">Rights and data</span><span lang="fr">Droits et données</span></h3>
         <ul>
           <li><span lang="en">No admin for the basics. A few PC boost options (pausing Windows Update and indexing) ask for it, only if you switch them on.</span><span lang="fr">Pas d'admin pour l'essentiel. Quelques options du boost PC (pause de Windows Update et de l'indexation) en demandent, seulement si tu les actives.</span></li>
-          <li><span lang="en">No account, no telemetry, nothing sent. Settings live in <code>%APPDATA%\TryhardSwitch</code>.</span><span lang="fr">Pas de compte, pas de télémétrie, rien d'envoyé. Les réglages sont dans <code>%APPDATA%\TryhardSwitch</code>.</span></li>
-          <li><span lang="en">One opt-in exception: lyrics in Now playing come from lrclib.net (off by default).</span><span lang="fr">Une exception à activer : les paroles de En lecture viennent de lrclib.net (désactivé par défaut).</span></li>
+          <li><span lang="en">No account, no telemetry. Settings live in <code>%APPDATA%\TryhardSwitch</code>.</span><span lang="fr">Pas de compte, pas de télémétrie. Les réglages sont dans <code>%APPDATA%\TryhardSwitch</code>.</span></li>
+          <li><span lang="en">The app goes online in two cases: the update check (it downloads a small file from GitHub), and lyrics in Now playing from lrclib.net, which are off by default.</span><span lang="fr">L'appli se connecte dans deux cas : la recherche de mise à jour (elle télécharge un petit fichier sur GitHub), et les paroles de En lecture depuis lrclib.net, désactivées par défaut.</span></li>
         </ul>
       </div>
       <div>
@@ -657,7 +795,7 @@ html:not(.has-discord) .dc{display:none}
         <span class="tag"><span lang="en">Versions</span><span lang="fr">Versions</span></span>
         <h2><span lang="en">Every release</span><span lang="fr">Toutes les versions</span></h2>
       </div>
-      <div class="total" id="total" hidden><span><b id="totalN">0</b> <span lang="en">downloads</span><span lang="fr">téléchargements</span></span></div>
+      <div class="total" id="total" hidden><span><b id="totalN">0</b> <span lang="en">downloads of the installer and zip, counted by GitHub</span><span lang="fr">téléchargements de l'installateur et du zip, comptés par GitHub</span></span></div>
     </div>
     <div id="rels" aria-live="polite"></div>
     <noscript><style>#vfallback{display:none}</style><p class="muted"><span lang="en">The list needs JavaScript. </span><span lang="fr">La liste demande JavaScript. </span><a href="https://github.com/Lxpuss/fastconfig/releases"><span lang="en">See every release on GitHub.</span><span lang="fr">Vois toutes les versions sur GitHub.</span></a></p></noscript>
@@ -674,6 +812,7 @@ html:not(.has-discord) .dc{display:none}
     <span class="tag">FAQ</span>
     <h2><span lang="en">Quick answers</span><span lang="fr">Réponses rapides</span></h2>
     <div class="faq">
+      <details><summary><span lang="en">Who makes this?</span><span lang="fr">Qui fait ça ?</span></summary><div><p><span lang="en">Me, one player, on my own time. I built it for my own setup first, then shared it. There is no company, no team and no support desk, so replies can take a day or two.</span><span lang="fr">Moi, un joueur, sur mon temps libre. Je l'ai faite pour mon propre réglage d'abord, puis je l'ai partagée. Pas de société, pas d'équipe, pas de service client : les réponses peuvent prendre un jour ou deux.</span></p></div></details>
       <details><summary><span lang="en">Is it really free?</span><span lang="fr">C'est vraiment gratuit ?</span></summary><div><p><span lang="en">Yes. No ads, no account. If you like it, there is a tip jar below. Totally optional.</span><span lang="fr">Oui. Pas de pub, pas de compte. Si ça te plaît, il y a un pot à pourboires plus bas. Totalement optionnel.</span></p></div></details>
       <details><summary><span lang="en">My stretched screen has black bars. Why?</span><span lang="fr">Mon écran étiré a des bandes noires. Pourquoi ?</span></summary><div><p><span lang="en">Stretching depends on the full-screen scaling setting in your graphics driver (NVIDIA Control Panel, AMD Software, Intel Graphics Command Center). When the driver says no, the res is still set, with black bars, and the app tells you.</span><span lang="fr">L'étirement dépend du réglage de mise à l'échelle plein écran de ton pilote graphique (Panneau NVIDIA, AMD Software, Intel Graphics Command Center). Si le pilote refuse, la résolution est quand même appliquée, avec des bandes noires, et l'appli te le dit.</span></p></div></details>
       <details><summary><span lang="en">Something looks wrong: black screen, odd res.</span><span lang="fr">Un truc cloche : écran noir, résolution bizarre.</span></summary><div><p><span lang="en">Run <b>FastConfig - Emergency reset</b> from the app folder or the Start menu. It puts screen, colours and Fortnite settings back without opening the app.</span><span lang="fr">Lance <b>FastConfig - Emergency reset</b> depuis le dossier de l'appli ou le menu Démarrer. Il remet écran, couleurs et réglages Fortnite sans ouvrir l'appli.</span></p></div></details>
@@ -692,7 +831,7 @@ html:not(.has-discord) .dc{display:none}
     <div class="support">
       <div>
         <h2 style="font-size:clamp(28px,4vw,38px)"><span lang="en">Keep it free</span><span lang="fr">Garde-la gratuite</span></h2>
-        <p style="margin-top:12px"><span lang="en">One dev, no ads, no data selling. A tip pays for the time, and one day maybe a code-signing certificate so those warnings go away. Optional, thanks.</span><span lang="fr">Un seul dev, pas de pub, aucune revente de données. Un pourboire paie le temps passé, et un jour peut-être un certificat de signature pour que ces avertissements disparaissent. Optionnel, merci.</span></p>
+        <p style="margin-top:12px"><span lang="en">I make this alone, with no ads and no data selling. A tip pays for my time, and one day maybe a code-signing certificate so those Windows warnings go away. It is optional, and thank you.</span><span lang="fr">Je la fais seul, sans pub et sans revente de données. Un pourboire paie mon temps, et un jour peut-être un certificat de signature pour que ces avertissements Windows disparaissent. C'est optionnel, et merci.</span></p>
       </div>
       <a class="btn kofi" id="kofi" href="https://ko-fi.com/lupussse" rel="noopener" target="_blank"><span><span lang="en">Tip on Ko-fi</span><span lang="fr">Un pourboire sur Ko-fi</span></span></a>
     </div>
@@ -701,23 +840,40 @@ html:not(.has-discord) .dc{display:none}
 </main>
 
 <footer>
-  <div class="wrap row">
-    <div>
-      <a class="brand" href="#top" style="font-size:17px"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#b8dd3c"/><path d="M11.5 7.5h13.3l-1 4.3H15.7l-.7 3.1h5.3l-.9 3.9h-5.1l-1.7 7H8.3z" fill="#0a0a0b" transform="translate(.4 .2) scale(.98)"/></svg>FastConfig</a>
-      <p><span lang="en">Beta 0.9.1. Free. Not affiliated with Epic Games or any game publisher. Game names belong to their owners.</span><span lang="fr">Bêta 0.9.1. Gratuit. Non affilié à Epic Games ni à aucun éditeur. Les noms de jeux appartiennent à leurs propriétaires.</span></p>
+  <div class="wrap">
+    <div class="frow">
+      <div>
+        <a class="brand" href="#top" style="font-size:18px"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#BEF02E"/><path d="M11.5 7.5h13.3l-1 4.3H15.7l-.7 3.1h5.3l-.9 3.9h-5.1l-1.7 7H8.3z" fill="#0a0a0b" transform="translate(.4 .2) scale(.98)"/></svg>FastConfig</a>
+        <p><span lang="en">Made by one player, for people who tweak their setup before every match. Free, in beta, and not code-signed.</span><span lang="fr">Fait par un joueur, pour ceux qui règlent leur setup avant chaque partie. Gratuit, en bêta, et non signé.</span></p>
+        <a class="totop" href="#top"><span lang="en">Back to top</span><span lang="fr">Haut de page</span></a>
+      </div>
+      <div>
+        <h2><span lang="en">On this page</span><span lang="fr">Sur cette page</span></h2>
+        <ul>
+          <li><a href="#modules"><span lang="en">All modules</span><span lang="fr">Tous les modules</span></a></li>
+          <li><a href="#install"><span lang="en">Install</span><span lang="fr">Installer</span></a></li>
+          <li><a href="#warning"><span lang="en">Windows warning</span><span lang="fr">Avertissement Windows</span></a></li>
+          <li><a href="#devlog">Devlog</a></li>
+          <li><a href="#versions"><span lang="en">Versions</span><span lang="fr">Versions</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h2><span lang="en">Elsewhere</span><span lang="fr">Ailleurs</span></h2>
+        <ul>
+          <li><a href="https://github.com/Lxpuss/fastconfig">GitHub</a></li>
+          <!-- DISCORD: this link hides itself (also the Discord sentence in the FAQ) while href is DISCORD_URL.
+               To turn it on, replace DISCORD_URL with your invite, e.g. https://discord.gg/xxxxxxx. Nothing else to change. -->
+          <!-- DISCORD : ce lien se cache tout seul (et la phrase Discord de la FAQ) tant que href vaut DISCORD_URL.
+               Pour l'activer, remplace DISCORD_URL par ton invitation, ex. https://discord.gg/xxxxxxx. Rien d'autre à changer. -->
+          <li><a href="DISCORD_URL" id="discord" data-discord rel="noopener" target="_blank">Discord</a></li>
+          <li><a href="#support">Ko-fi</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      <p><span lang="en">Beta 0.9.1. Not affiliated with Epic Games or any game publisher. Game names belong to their owners.</span><span lang="fr">Bêta 0.9.1. Non affilié à Epic Games ni à aucun éditeur. Les noms de jeux appartiennent à leurs propriétaires.</span></p>
       <p><span lang="en">This site has no cookies, trackers or outside scripts. It only asks GitHub for the release list and the update file.</span><span lang="fr">Ce site n'a ni cookies, ni traceurs, ni scripts externes. Il demande seulement à GitHub la liste des versions et le fichier de mise à jour.</span></p>
     </div>
-    <ul>
-      <li><a href="https://github.com/Lxpuss/fastconfig">GitHub</a></li>
-      <!-- DISCORD: this link hides itself (also the Discord sentence in the FAQ) while href is DISCORD_URL.
-           To turn it on, replace DISCORD_URL with your invite, e.g. https://discord.gg/xxxxxxx. Nothing else to change. -->
-      <!-- DISCORD : ce lien se cache tout seul (et la phrase Discord de la FAQ) tant que href vaut DISCORD_URL.
-           Pour l'activer, remplace DISCORD_URL par ton invitation, ex. https://discord.gg/xxxxxxx. Rien d'autre à changer. -->
-      <li><a href="DISCORD_URL" id="discord" data-discord rel="noopener" target="_blank">Discord</a></li>
-      <li><a href="#support">Ko-fi</a></li>
-      <li><a href="#versions"><span lang="en">Versions</span><span lang="fr">Versions</span></a></li>
-      <li><a href="#warning"><span lang="en">Windows warning</span><span lang="fr">Avertissement Windows</span></a></li>
-    </ul>
   </div>
 </footer>
 
@@ -764,6 +920,8 @@ html:not(.has-discord) .dc{display:none}
     document.title=T[l];
     var b=document.querySelectorAll('[data-set-lang]');
     for(var i=0;i<b.length;i++)b[i].setAttribute('aria-pressed',b[i].getAttribute('data-set-lang')===l?'true':'false');
+    var ph=document.querySelectorAll('[data-ph-fr]');
+    for(var k=0;k<ph.length;k++)ph[k].placeholder=ph[k].getAttribute('data-ph-'+l);
     var im=document.querySelectorAll('img[data-alt-fr]');
     for(var j=0;j<im.length;j++){
       if(!im[j].hasAttribute('data-alt-en'))im[j].setAttribute('data-alt-en',im[j].alt);
@@ -900,6 +1058,10 @@ html:not(.has-discord) .dc{display:none}
     document.getElementById(id).href=a.browser_download_url;
     var f=document.getElementById(fid);f.textContent=a.name+(a.size?' · '+size(a.size):'');f.hidden=false;
   }
+  /* download counter: only the installer and zip assets (.exe, .zip) are summed. latest.json is left out: the app updater and
+     my own tests fetch it, so it says nothing about real downloads. Below DL_MIN the counter stays hidden so a tiny number never
+     looks sad; it appears by itself once the total reaches DL_MIN. */
+  var DL_MIN=25;
   function render(list,flags){
     var box=document.getElementById('rels'),fb=document.getElementById('vfallback'),sum=0;
     list=(list||[]).filter(function(r){return !r.draft});
@@ -934,7 +1096,7 @@ html:not(.has-discord) .dc{display:none}
       if(notes){body.appendChild(el('pre',null,notes.length>1500?notes.slice(0,1500)+'…':notes))}
       var as=el('div','assets'),hashes=[];
       (r.assets||[]).forEach(function(a){
-        sum+=a.download_count||0;
+        if(/\.(exe|zip)$/i.test(a.name||''))sum+=a.download_count||0;
         var l=el('a',null,a.name);l.href=a.browser_download_url;l.setAttribute('data-dl','');l.setAttribute('data-direct','');l.appendChild(el('small',null,'  '+size(a.size)));as.appendChild(l);
         var h=(a.digest||'').replace(/^sha256:/i,'');
         if(!/^[a-f0-9]{64}$/i.test(h)){var m=notes.split(/\r?\n/).filter(function(x){return x.indexOf(a.name)>-1&&/[a-f0-9]{64}/i.test(x)})[0];h=m?(m.match(/[a-f0-9]{64}/i)||[''])[0]:''}
@@ -945,7 +1107,7 @@ html:not(.has-discord) .dc{display:none}
       hashes.forEach(function(p){var d=el('div','sha');d.appendChild(document.createTextNode('SHA-256 '+p[0]+' '));d.appendChild(el('code',null,p[1]));body.appendChild(d)});
       card.appendChild(meta);card.appendChild(body);box.appendChild(card);
     });
-    if(sum>0){document.getElementById('totalN').textContent=sum.toLocaleString();document.getElementById('total').hidden=false}
+    if(sum>=DL_MIN){document.getElementById('totalN').textContent=sum.toLocaleString();document.getElementById('total').hidden=false}
   }
   /* the manifest is optional. Same-origin latest.json first (shipped next to the site, cache-busted per hour),
      then the github.com release URL. Any failure, bad JSON or a 6 s wait gives "no flags". */
@@ -959,6 +1121,210 @@ html:not(.has-discord) .dc{display:none}
   function getManifest(){
     return tryJSON('latest.json?t='+Math.floor(Date.now()/3600000)).then(function(m){return m||tryJSON(MANIFEST)});
   }
+
+  /* ---------- MODULES ACCORDION ----------
+     To add a module: add one object to MODULES. Nothing else to touch.
+       g   = group id from GROUPS (activate | screen | tools | safety)
+       id  = short slug, used for the #mod-<id> link
+       n   = [English name, French name]
+       en / fr = three texts: [what it does, what changes and how it comes back, who it helps]
+     To add a group: add it to GROUPS too. Search, expand all and the counts pick it up by themselves. */
+  var GROUPS=[
+    {id:'activate',n:['Activate','Activer'],d:['What the big button turns on','Ce que le gros bouton allume']},
+    {id:'screen',n:['On screen','À l\'écran'],d:['Windows drawn over the game','Des fenêtres dessinées par-dessus le jeu']},
+    {id:'tools',n:['Tools','Outils'],d:['Open, use, close: nothing keeps running','On ouvre, on utilise, on ferme : rien ne tourne en continu']},
+    {id:'safety',n:['Account and safety','Compte et sécurité'],d:['Logins, backups, going back, updates','Connexions, sauvegardes, retour en arrière, mises à jour']}
+  ];
+  var MODULES=[
+    {g:'activate',id:'stretched',n:['Stretched screen','Écran étiré'],
+      en:['You pick a resolution (4:3, 5:4, 16:10 or any size), a refresh rate, and whether to stretch to fill the screen or keep the black bars. A live preview shows it before you commit. Each preset can choose which screen it applies to.',
+          'It changes your Windows resolution and refresh rate while the mode is on, through standard Windows display calls. Back to normal puts back what you had. If a game resets the screen, FastConfig puts the stretch back, and the quick menu has its own switch for it. Stretching needs full-screen scaling in your graphics driver. If the driver says no, the resolution is still set, with black bars, and the app tells you.',
+          'Players who like a 4:3 or 5:4 look, or want bigger targets. It is the part of the app I use every day.'],
+      fr:['Tu choisis une résolution (4:3, 5:4, 16:10 ou autre), une fréquence, et si tu étires pour remplir l\'écran ou gardes les bandes noires. Un aperçu en direct te la montre avant de valider. Chaque préréglage peut choisir son écran.',
+          'Elle change la résolution et la fréquence de Windows tant que le mode est actif, par les appels d\'affichage standard de Windows. Retour à la normale remet ce que tu avais. Si un jeu réinitialise l\'écran, FastConfig remet l\'étirement, et le menu rapide a son propre interrupteur. L\'étirement demande la mise à l\'échelle plein écran dans ton pilote graphique. Si le pilote refuse, la résolution est quand même appliquée, avec des bandes noires, et l\'appli te le dit.',
+          'Ceux qui aiment le 4:3 ou le 5:4, ou veulent des cibles plus grosses. C\'est la partie que j\'utilise tous les jours.']},
+    {g:'activate',id:'colours',n:['Colours','Couleurs'],
+      en:['Punchier colours while you play, set with a slider, so enemies stand out against dull maps or a washed-out screen.',
+          'It changes the colour ramp of your display (gamma) through standard Windows calls, only while the mode is on. Back to normal restores the ramp you had. Some screens refuse colour changes (HDR on, some laptop drivers): the rest of Activate still applies and the app says so.',
+          'Anyone whose monitor looks flat. It is not a calibration tool, just a quick lift for play.'],
+      fr:['Des couleurs plus punchy en jeu, réglées avec un curseur, pour que les ennemis ressortent sur les cartes ternes ou un écran délavé.',
+          'Elle change la rampe de couleurs de ton affichage (gamma) par les appels Windows standard, seulement quand le mode est actif. Retour à la normale remet la rampe d\'avant. Certains écrans refusent les changements de couleur (HDR activé, certains pilotes de portable) : le reste d\'Activer s\'applique et l\'appli te le dit.',
+          'Tous ceux dont l\'écran paraît plat. Ce n\'est pas un outil de calibration, juste un coup de pouce pour jouer.']},
+    {g:'activate',id:'fngfx',n:['Fortnite graphics','Graphismes Fortnite'],
+      en:['Writes a graphics preset (quality, resolution, motion blur) into Fortnite\'s own settings file, so you stop retyping the same options after every update or reinstall.',
+          'It edits GameUserSettings.ini. The first time, a copy is kept next to it (GameUserSettings.ini.fastconfig-backup), and Repair, then Restore original file, on the Game page puts it back. Fortnite is only closed or restarted when a setting really changes, and never without asking.',
+          'Fortnite players only. Other games do not get this module.'],
+      fr:['Écrit un préréglage de graphismes (qualité, résolution, flou de mouvement) dans le fichier de réglages de Fortnite, pour ne plus retaper les mêmes options après chaque mise à jour ou réinstallation.',
+          'Elle modifie GameUserSettings.ini. La première fois, une copie est gardée à côté (GameUserSettings.ini.fastconfig-backup), et Réparer, puis Restaurer le fichier d\'origine, sur la page du jeu la remet. Fortnite n\'est fermé ou relancé que si un réglage change vraiment, et jamais sans te demander.',
+          'Les joueurs de Fortnite seulement. Les autres jeux n\'ont pas ce module.']},
+    {g:'activate',id:'boost',n:['PC boost','Boost PC'],
+      en:['Eight Windows switches you tick one by one: keep CPU clocks up, wake all CPU cores, no mouse acceleration, USB power saving off, Game Mode on, background recording off, pause Windows Update, pause search indexing. A Recommended button ticks the four with no downside while playing.',
+          'It touches the power plan values (used when plugged in), the mouse acceleration setting, Game Mode and background recording in your user settings, and two Windows services. Every value is read and saved before it changes, and put back by Back to normal, even after a crash. Only the options you tick run, and only while Active. Pausing Windows Update and indexing needs admin rights, and the app asks only if you tick them.',
+          'People whose game stutters because of things running in the background. These are small switches, not a magic FPS button: the gain depends on your PC.'],
+      fr:['Huit réglages Windows que tu coches un par un : garder les fréquences CPU hautes, réveiller tous les cœurs, pas d\'accélération de souris, économie d\'énergie USB coupée, Mode Jeu activé, enregistrement en arrière-plan coupé, Windows Update en pause, indexation en pause. Un bouton Recommandé coche les quatre sans inconvénient en jeu.',
+          'Elle touche les valeurs du plan d\'alimentation (sur secteur), le réglage d\'accélération de la souris, le Mode Jeu et l\'enregistrement en arrière-plan dans tes réglages utilisateur, et deux services Windows. Chaque valeur est lue et sauvée avant de changer, puis remise par Retour à la normale, même après un plantage. Seules les options cochées tournent, et seulement en mode Actif. Mettre en pause Windows Update et l\'indexation demande les droits admin, et l\'appli ne les demande que si tu les coches.',
+          'Ceux dont le jeu saccade à cause de ce qui tourne en arrière-plan. Ce sont de petits réglages, pas un bouton FPS magique : le gain dépend de ton PC.']},
+    {g:'activate',id:'game',n:['Game page','Page du jeu'],
+      en:['One page per game. You choose the preset it uses, whether FastConfig launches the game after Activate, and whether it should Activate when the game starts and go Back to normal when it closes. For Fortnite it also holds Repair.',
+          'It changes nothing until you set it up. It then watches for the game\'s .exe to start and to close. When the game closes, Back to normal puts back the screen, colours and boost values.',
+          'Anyone who forgets to switch back after a session, or is tired of pressing the button every time.'],
+      fr:['Une page par jeu. Tu choisis le préréglage utilisé, si FastConfig lance le jeu après Activer, et s\'il doit activer au démarrage du jeu et revenir à la normale à sa fermeture. Pour Fortnite, elle contient aussi Réparer.',
+          'Elle ne change rien tant que tu ne l\'as pas réglée. Ensuite elle surveille le démarrage et la fermeture du .exe du jeu. À la fermeture, Retour à la normale remet l\'écran, les couleurs et les valeurs du boost.',
+          'Ceux qui oublient de revenir à la normale après une session, ou qui en ont marre d\'appuyer sur le bouton à chaque fois.']},
+
+    {g:'screen',id:'crosshair',n:['Crosshair studio','Studio de viseur'],
+      en:['12 ready shapes and an editor with layers: size, thickness, gap, colour and outline, with a live preview. You can share a crosshair as a code and import one from a friend.',
+          'It draws a transparent window above the game, so use borderless or windowed fullscreen. Nothing is injected into the game and its memory is never read. Switch it off and the window is gone. Some games forbid overlays, so check yours.',
+          'Players who want the same crosshair in every game, or one that is easier to see than the game\'s own.'],
+      fr:['12 modèles prêts et un éditeur à calques : taille, épaisseur, écart, couleur et contour, avec aperçu en direct. Tu peux partager un viseur par code et en importer un d\'un pote.',
+          'Elle dessine une fenêtre transparente au-dessus du jeu, donc plein écran fenêtré ou sans bordure. Rien n\'est injecté dans le jeu et sa mémoire n\'est jamais lue. Tu l\'éteins et la fenêtre disparaît. Certains jeux interdisent les overlays, vérifie le tien.',
+          'Ceux qui veulent le même viseur dans tous les jeux, ou un viseur plus visible que celui du jeu.']},
+    {g:'screen',id:'overlays',n:['Input overlays','Touches à l\'écran'],
+      en:['Shows your keyboard (WASD or ZQSD), mouse and controller on screen, with press effects and colours you choose. Four overlays you can place and resize.',
+          'Each one is a transparent window over the game. Nothing is injected and the game\'s memory is never read. Switch the module off and they are gone. Anti-cheat rules can change, so this one is at your own risk.',
+          'Streamers and clip makers, and anyone who wants to show what their hands are doing, for coaching or for a video.'],
+      fr:['Affiche ton clavier (ZQSD ou WASD), ta souris et ta manette à l\'écran, avec des effets d\'appui et des couleurs au choix. Quatre overlays que tu places et redimensionnes.',
+          'Chacun est une fenêtre transparente au-dessus du jeu. Rien n\'est injecté et la mémoire du jeu n\'est jamais lue. Tu éteins le module et ils disparaissent. Les règles anti-triche peuvent changer : celui-ci est à tes risques.',
+          'Les streamers et les faiseurs de clips, et tous ceux qui veulent montrer ce que font leurs mains, pour du coaching ou une vidéo.']},
+    {g:'screen',id:'decor',n:['Decor','Décor'],
+      en:['Pictures, GIFs and text placed anywhere on your screen: a logo for a stream, a reminder note, a small animation.',
+          'Same as the overlays: transparent windows above the game, nothing injected, gone when you switch the module off. Your pictures stay where they are on disk, FastConfig only displays them.',
+          'Streamers, and anyone who wants a note or a picture on screen while they play.'],
+      fr:['Des images, des GIF et du texte placés où tu veux sur l\'écran : un logo pour un stream, un pense-bête, une petite animation.',
+          'Comme les overlays : des fenêtres transparentes au-dessus du jeu, rien d\'injecté, elles disparaissent quand tu éteins le module. Tes images restent où elles sont sur le disque, FastConfig ne fait que les afficher.',
+          'Les streamers, et tous ceux qui veulent une note ou une image à l\'écran pendant qu\'ils jouent.']},
+    {g:'screen',id:'nowplaying',n:['Now playing','En cours de lecture'],
+      en:['A small card on screen with the track playing on your PC. Lyrics are an option.',
+          'It is a transparent window over the game and it only reads what Windows says is playing. Lyrics are off by default. When you turn them on, they come from lrclib.net, which is one of the only two things in the app that go online.',
+          'Streamers, and people who play with music and want to see the title without leaving the game.'],
+      fr:['Une petite carte à l\'écran avec le morceau qui joue sur ton PC. Les paroles sont une option.',
+          'C\'est une fenêtre transparente au-dessus du jeu, et elle lit seulement ce que Windows indique comme lecture en cours. Les paroles sont désactivées par défaut. Si tu les actives, elles viennent de lrclib.net, une des deux seules choses de l\'appli qui se connectent à internet.',
+          'Les streamers, et ceux qui jouent avec de la musique et veulent voir le titre sans quitter le jeu.']},
+    {g:'screen',id:'quickmenu',n:['Quick menu','Menu rapide'],
+      en:['A small menu on a hotkey (F8 by default, you can change it in Settings) to switch things on and off while you play, like the stretched screen, without alt-tabbing.',
+          'It changes nothing by itself: it only flips the switches you already have. It registers a global hotkey while FastConfig runs, and it goes away when you close the app.',
+          'Anyone who wants to fix one thing mid-session without leaving the game.'],
+      fr:['Un petit menu sur un raccourci (F8 par défaut, modifiable dans les Réglages) pour allumer et éteindre des choses en jouant, comme l\'écran étiré, sans faire alt-tab.',
+          'Il ne change rien tout seul : il bascule seulement les interrupteurs que tu as déjà. Il enregistre un raccourci global tant que FastConfig tourne, et disparaît quand tu fermes l\'appli.',
+          'Ceux qui veulent corriger un truc en pleine session sans quitter le jeu.']},
+
+    {g:'tools',id:'launch',n:['Quick launch','Lancement rapide'],
+      en:['Pick a different game or preset than the one on Home. It gets applied, then the game starts.',
+          'It does what Activate does for that game and preset, so Back to normal undoes it the same way.',
+          'People who play more than one game and want one click for each.'],
+      fr:['Choisis un autre jeu ou un autre préréglage que celui de l\'accueil. Il est appliqué, puis le jeu démarre.',
+          'Elle fait ce que fait Activer pour ce jeu et ce préréglage, donc Retour à la normale l\'annule de la même façon.',
+          'Ceux qui jouent à plusieurs jeux et veulent un clic pour chacun.']},
+    {g:'tools',id:'sensitivity',n:['Sensitivity helper','Aide de sensibilité'],
+      en:['Same aim in another game: you enter your sensitivity, DPI and cm per 360 and it works out the matching numbers.',
+          'Nothing. It is a calculator, it changes no setting on your PC and in no game.',
+          'Anyone switching games who does not want to relearn their aim.'],
+      fr:['Le même aim dans un autre jeu : tu entres ta sensibilité, ton DPI et tes cm par 360, et elle calcule les valeurs équivalentes.',
+          'Rien. C\'est une calculatrice, elle ne change aucun réglage sur ton PC ni dans aucun jeu.',
+          'Ceux qui changent de jeu sans vouloir réapprendre leur visée.']},
+    {g:'tools',id:'keypresets',n:['Key presets','Préréglages de touches'],
+      en:['Save your Fortnite key bindings under a name, bring them back later, and share them as a code. Handy after a reinstall, or to try a friend\'s layout.',
+          'The app reads your bindings from Fortnite\'s own settings. Your saved sets stay in FastConfig\'s data folder, so you can always go back to one.',
+          'Fortnite players who rebind a lot, or who lose their keys when they reinstall.'],
+      fr:['Sauvegarde tes touches Fortnite sous un nom, remets-les plus tard, et partage-les par code. Pratique après une réinstallation, ou pour essayer la disposition d\'un pote.',
+          'L\'appli lit tes touches dans les réglages de Fortnite. Tes jeux sauvegardés restent dans le dossier de données de FastConfig, donc tu peux toujours revenir à l\'un d\'eux.',
+          'Les joueurs de Fortnite qui changent souvent leurs touches, ou qui les perdent à chaque réinstallation.']},
+    {g:'tools',id:'controller',n:['Controller tools','Outils manette'],
+      en:['Live stick display, a 10 second drift test, stick curves, a vibration check and advice on the dead zone to use.',
+          'It only reads what your pad reports. Fortnite keeps its controller settings in a format I cannot edit, so the dead zone advice is a number you enter yourself in the game.',
+          'Controller players with a stick that drifts, or who wonder why their aim feels off.'],
+      fr:['Affichage des sticks en direct, test de dérive de 10 secondes, courbes des sticks, test de vibration et conseil de zone morte.',
+          'Elle lit seulement ce que ta manette envoie. Fortnite garde ses réglages de manette dans un format que je ne peux pas modifier, donc le conseil de zone morte est un chiffre que tu entres toi-même dans le jeu.',
+          'Les joueurs manette dont un stick dérive, ou qui se demandent pourquoi leur visée est bizarre.']},
+    {g:'tools',id:'sharing',n:['Sharing','Partage'],
+      en:['Turn presets, crosshairs and more into a code or a file, and import the ones friends send you.',
+          'Importing only adds to your lists. There is no server: you copy a code or send a file yourself.',
+          'Friends who want to swap setups, and anyone moving a setup to another PC.'],
+      fr:['Transforme des préréglages, des viseurs et plus en code ou en fichier, et importe ceux que tes potes t\'envoient.',
+          'L\'import ajoute seulement à tes listes. Il n\'y a pas de serveur : tu copies un code ou tu envoies un fichier toi-même.',
+          'Les potes qui veulent échanger leurs réglages, et ceux qui déplacent leur setup vers un autre PC.']},
+    {g:'tools',id:'themes',n:['Themes','Thèmes'],
+      en:['Dark, light, gradients, or your own colours, with an easy theme creator.',
+          'It only changes how FastConfig itself looks. Nothing on your PC or in your games.',
+          'Anyone who wants the app to match their taste, or their eyes at 2 a.m.'],
+      fr:['Sombre, clair, dégradés, ou tes propres couleurs, avec un créateur de thème facile.',
+          'Ça change seulement l\'apparence de FastConfig. Rien sur ton PC ni dans tes jeux.',
+          'Ceux qui veulent une appli à leur goût, ou ménager leurs yeux à 2 h du matin.']},
+
+    {g:'safety',id:'accounts',n:['Account switcher','Changeur de compte'],
+      en:['Save your Epic logins and switch between them without retyping a password.',
+          'The launcher\'s remembered login is copied and kept encrypted for your Windows user only. No password is read or typed by the app. Switching closes and reopens the Epic Games Launcher. Epic can expire a saved login at any time, and then it asks for a normal sign-in once.',
+          'Fortnite players with more than one account, a main and an alt.'],
+      fr:['Garde tes connexions Epic et passe de l\'une à l\'autre sans retaper de mot de passe.',
+          'La connexion mémorisée du lanceur est copiée et gardée chiffrée pour ton utilisateur Windows seulement. Aucun mot de passe n\'est lu ni tapé par l\'appli. Le changement ferme et rouvre l\'Epic Games Launcher. Epic peut faire expirer une connexion à tout moment, et il te redemande alors une connexion normale, une fois.',
+          'Les joueurs de Fortnite avec plusieurs comptes, un principal et un secondaire.']},
+    {g:'safety',id:'backup',n:['Backup','Sauvegarde'],
+      en:['Export everything to one file, and import it back.',
+          'Exporting only writes a file where you choose. Importing replaces your FastConfig settings with the ones in the file. It does not touch your games.',
+          'Anyone about to reinstall Windows, or moving to a new PC.'],
+      fr:['Exporte tout dans un seul fichier, et réimporte-le.',
+          'L\'export écrit seulement un fichier où tu veux. L\'import remplace tes réglages FastConfig par ceux du fichier. Il ne touche pas à tes jeux.',
+          'Ceux qui vont réinstaller Windows, ou changer de PC.']},
+    {g:'safety',id:'reset',n:['Emergency reset','Reset d\'urgence'],
+      en:['A separate shortcut, FastConfig - Emergency reset, in the app folder and the Start menu. It puts the screen, the colours and the Fortnite settings back without opening the app.',
+          'It resets the resolution and colours to normal and restores Fortnite\'s original settings file from the copy kept next to it. For a full clean-up, Settings, More options, Remove my data and quit also removes the startup entry and deletes your settings.',
+          'Anyone who ends up with a black screen or an odd resolution. I wanted a way out that works even when the app itself will not open.'],
+      fr:['Un raccourci à part, FastConfig - Emergency reset, dans le dossier de l\'appli et le menu Démarrer. Il remet l\'écran, les couleurs et les réglages Fortnite sans ouvrir l\'appli.',
+          'Il remet la résolution et les couleurs à la normale et restaure le fichier de réglages d\'origine de Fortnite depuis la copie gardée à côté. Pour tout nettoyer, Réglages, Plus d\'options, Supprimer mes données et quitter retire aussi l\'entrée de démarrage et efface tes réglages.',
+          'Ceux qui se retrouvent avec un écran noir ou une résolution bizarre. Je voulais une sortie de secours qui marche même quand l\'appli ne s\'ouvre pas.']},
+    {g:'safety',id:'updates',n:['Updates','Mises à jour'],
+      en:['The app checks for a new version at launch and updates in one click. Versions with a known problem are flagged on this site with the reason, and serious ones update themselves.',
+          'It downloads a small file from GitHub and the new zip, checks the file\'s SHA-256 before installing, then replaces the app files and restarts. Your settings folder is never touched.',
+          'Everyone. It means I can fix a bug on Monday and you have it on Tuesday.'],
+      fr:['L\'appli cherche une nouvelle version au lancement et se met à jour en un clic. Les versions avec un problème connu sont signalées sur ce site avec la raison, et les graves se mettent à jour toutes seules.',
+          'Elle télécharge un petit fichier sur GitHub puis le nouveau zip, vérifie son SHA-256 avant d\'installer, remplace les fichiers de l\'appli et redémarre. Ton dossier de réglages n\'est jamais touché.',
+          'Tout le monde. Ça me permet de corriger un bug le lundi et que tu l\'aies le mardi.']}
+  ];
+  var MLAB=[['What it does','Ce que ça fait'],['What changes, and how it comes back','Ce qui change, et comment ça revient'],['Who it helps','À qui ça sert']];
+  (function(){
+    var host=document.getElementById('modlist');if(!host)return;
+    var q=document.getElementById('modq'),none=document.getElementById('modNone'),cnt=document.getElementById('modCount');
+    function plain(t){t=String(t||'').toLowerCase();try{t=t.normalize('NFD').replace(/[̀-ͯ]/g,'')}catch(e){}return t}
+    var items=[],groups=[];
+    GROUPS.forEach(function(G){
+      var sec=el('div','mgroup'),h=el('h3'),list=el('div','mlist'),n=0;
+      h.appendChild(two(G.n[0],G.n[1]));
+      var sm=el('small');sm.appendChild(two(G.d[0],G.d[1]));h.appendChild(sm);
+      sec.appendChild(h);sec.appendChild(list);
+      MODULES.forEach(function(M){
+        if(M.g!==G.id)return;
+        var d=el('details','mod'),su=el('summary');
+        d.id='mod-'+M.id;d.setAttribute('data-s',plain(M.n[0]+' '+M.n[1]));
+        su.appendChild(two(M.n[0],M.n[1]));d.appendChild(su);
+        var b=el('div','mb');
+        for(var i=0;i<3;i++){
+          var r=el('div','mr'),l=el('span','ml');l.appendChild(two(MLAB[i][0],MLAB[i][1]));
+          r.appendChild(l);r.appendChild(two(M.en[i],M.fr[i],'p'));b.appendChild(r);
+        }
+        d.appendChild(b);list.appendChild(d);items.push(d);n++;
+      });
+      if(n){host.appendChild(sec);groups.push(sec)}
+    });
+    function vis(){return items.filter(function(d){return !d.hidden})}
+    function update(){
+      var k=plain(q.value).trim(),shown=0;
+      items.forEach(function(d){var ok=!k||d.getAttribute('data-s').indexOf(k)>-1;d.hidden=!ok;if(ok)shown++});
+      groups.forEach(function(g){g.hidden=!g.querySelector('details.mod:not([hidden])')});
+      none.hidden=shown>0;
+      cnt.textContent='';
+      cnt.appendChild(two(shown===items.length?items.length+' modules':shown+' of '+items.length+' modules',shown===items.length?items.length+' modules':shown+' sur '+items.length+' modules'));
+    }
+    q.addEventListener('input',update);
+    document.getElementById('modOpen').addEventListener('click',function(){vis().forEach(function(d){d.open=true})});
+    document.getElementById('modClose').addEventListener('click',function(){items.forEach(function(d){d.open=false})});
+    function fromHash(){
+      var m=/^#(mod-[\w-]+)$/.exec(location.hash);if(!m)return;
+      var d=document.getElementById(m[1]);if(d&&d.tagName==='DETAILS'){d.hidden=false;d.open=true;d.scrollIntoView()}
+    }
+    window.addEventListener('hashchange',fromHash);
+    update();fromHash();
+  })();
+
   try{
     var mp=getManifest();
     fetch('https://api.github.com/repos/Lxpuss/fastconfig/releases?per_page=100',{headers:{Accept:'application/vnd.github+json'}})
