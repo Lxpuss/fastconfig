@@ -2,6 +2,18 @@
 
 All notable changes to FastConfig. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). FastConfig is still in beta, so versions are `0.x`.
 
+## [0.9.2] - 2026-12-12
+
+### Added
+- **Small modules.** Fortnite graphics, colours, PC boost, overlays, decor and the account switcher are split into separate modules, each with its own switch, page and explanation.
+- A Library with search, groups and a Recommended starting set.
+- Epic accounts can be renamed. Quick account switch and Launcher restart are their own settings.
+
+### Changed
+- Windowed games follow the stretched screen without a restart. Fullscreen games say clearly when they need one.
+- The app gives its memory back when hidden or idle, and starts and opens the Library faster.
+- Old presets are upgraded automatically, nothing is lost.
+
 ## [0.9.1] - 2026-12-09
 
 ### Added

@@ -466,7 +466,7 @@ html:not(.has-discord) .dc{display:none}
       <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#BEF02E"/><path d="M11.5 7.5h13.3l-1 4.3H15.7l-.7 3.1h5.3l-.9 3.9h-5.1l-1.7 7H8.3z" fill="#0a0a0b" transform="translate(.4 .2) scale(.98)"/></svg>
       FastConfig
     </a>
-    <span class="beta">Beta 0.9.1</span>
+    <span class="beta">Beta 0.9.2</span>
     <nav class="menu" aria-label="Main">
       <a href="#features"><span lang="en">What it does</span><span lang="fr">Fonctions</span></a>
       <a href="#modules">Modules</a>
@@ -514,7 +514,7 @@ html:not(.has-discord) .dc{display:none}
 </section>
 <div class="news" id="last">
   <div class="wrap"><div>
-    <p><b>0.9.1 beta</b> <span class="muted">(2026-12-09)</span> <span lang="en">Simpler Settings with a More options fold, a screen picker per preset, faster activation and start-up.</span><span lang="fr">Réglages plus simples avec un pli Plus d'options, un choix d'écran par préréglage, activation et démarrage plus rapides.</span></p>
+    <p><b>0.9.2 beta</b> <span class="muted">(2026-12-12)</span> <span lang="en">The app is split into many small modules, with a searchable Library. Lighter when hidden.</span><span lang="fr">L'appli est découpée en plein de petits modules, avec une Bibliothèque où chercher. Plus légère quand elle est cachée.</span></p>
     <a href="#devlog"><span lang="en">Read the devlog</span><span lang="fr">Lire le devlog</span></a>
   </div></div>
 </div>
@@ -586,7 +586,7 @@ html:not(.has-discord) .dc{display:none}
     <div id="modlist"></div>
     <p class="mnone" id="modNone" hidden><span lang="en">No module has that name. Try a shorter word.</span><span lang="fr">Aucun module ne porte ce nom. Essaie un mot plus court.</span></p>
     <noscript><p class="muted"><span lang="en">The module list needs JavaScript. The same list is in the </span><span lang="fr">La liste des modules demande JavaScript. La même liste est dans le </span><a href="https://github.com/Lxpuss/fastconfig">README</a>.</p></noscript>
-    <p class="mnote"><span lang="en">The download you can get today still bundles some of these together (PC boost, for example). The split arrives with the next versions. Anything drawn over a game is at your own risk, and the app shows a rules notice per game.</span><span lang="fr">Le téléchargement actuel regroupe encore certains de ces modules (le boost PC, par exemple). Le découpage arrive avec les prochaines versions. Tout ce qui est dessiné par-dessus un jeu est à tes risques, et l'appli affiche un avis de règles par jeu.</span></p>
+    <p class="mnote"><span lang="en">All of these are in the current download. Anything drawn over a game is at your own risk, and the app shows a rules notice per game.</span><span lang="fr">Tout ça est dans le téléchargement actuel. Tout ce qui se dessine par-dessus un jeu est à tes risques, et l'appli affiche un avis sur les règles pour chaque jeu.</span></p>
   </div>
 </section>
 
@@ -685,7 +685,7 @@ html:not(.has-discord) .dc{display:none}
         <div class="verify">
           <h3><span lang="en">Check the file</span><span lang="fr">Vérifie le fichier</span></h3>
           <p><span lang="en">Each release lists a SHA-256 for every file (see Versions below). Compare it with the one PowerShell gives you:</span><span lang="fr">Chaque version liste un SHA-256 pour chaque fichier (voir Versions plus bas). Compare-le avec celui que te donne PowerShell :</span></p>
-          <code class="cmd">Get-FileHash .\FastConfig-0.9.1-portable.zip</code>
+          <code class="cmd">Get-FileHash .\FastConfig-0.9.2-portable.zip</code>
           <p><span lang="en">The source is not public yet, so the README lists exactly what the app changes and how it comes back. If you are unsure, take the portable ZIP: it installs nothing.</span><span lang="fr">Le code source n'est pas public pour l'instant, donc le README liste exactement ce que l'appli change et comment ça revient. Si tu hésites, prends le ZIP portable : il n'installe rien.</span></p>
         </div>
       </div>
@@ -745,6 +745,17 @@ html:not(.has-discord) .dc{display:none}
       <p><span lang="en">The honest changelog, written by me after each release.</span><span lang="fr">Le vrai journal des changements, écrit par moi après chaque version.</span></p>
     </div>
     <div class="log">
+      <article>
+        <div class="lh"><b>0.9.2 beta</b><small>2026-12-12</small></div>
+        <div>
+          <ul>
+            <li><span lang="en"><b>Small modules.</b> Fortnite graphics, colours, PC boost, overlays, decor and the account switcher are split up. Each one has its own switch, page and plain explanation.</span><span lang="fr"><b>Petits modules.</b> Graphismes Fortnite, couleurs, boost PC, overlays, décor et changeur de compte sont découpés. Chacun a son interrupteur, sa page et une explication simple.</span></li>
+            <li><span lang="en">A Library with search, groups and a Recommended starting set. Old presets are upgraded on their own.</span><span lang="fr">Une Bibliothèque avec recherche, groupes et un lot Recommandé pour démarrer. Les anciens préréglages sont mis à niveau tout seuls.</span></li>
+            <li><span lang="en">Windowed games follow the stretched screen without a restart. Fullscreen games say plainly when they need one.</span><span lang="fr">Les jeux en fenêtre suivent l'écran étiré sans redémarrage. Les jeux en plein écran disent clairement quand il en faut un.</span></li>
+            <li><span lang="en">Lighter: memory is given back when the app is hidden, and the Library opens faster.</span><span lang="fr">Plus léger : la mémoire est rendue quand l'appli est cachée, et la Bibliothèque s'ouvre plus vite.</span></li>
+          </ul>
+        </div>
+      </article>
       <article>
         <div class="lh"><b>0.9.1 beta</b><small>2026-12-09</small></div>
         <div>
@@ -868,7 +879,7 @@ html:not(.has-discord) .dc{display:none}
       </div>
     </div>
     <div class="fine2">
-      <p><span lang="en">Beta 0.9.1. Not affiliated with Epic Games or any game publisher. Game names belong to their owners.</span><span lang="fr">Bêta 0.9.1. Non affilié à Epic Games ni à aucun éditeur. Les noms de jeux appartiennent à leurs propriétaires.</span></p>
+      <p><span lang="en">Beta 0.9.2. Not affiliated with Epic Games or any game publisher. Game names belong to their owners.</span><span lang="fr">Bêta 0.9.1. Non affilié à Epic Games ni à aucun éditeur. Les noms de jeux appartiennent à leurs propriétaires.</span></p>
       <p><span lang="en">This site has no cookies, trackers or outside scripts. It only asks GitHub for the release list and the update file.</span><span lang="fr">Ce site n'a ni cookies, ni traceurs, ni scripts externes. Il demande seulement à GitHub la liste des versions et le fichier de mise à jour.</span></p>
     </div>
   </div>

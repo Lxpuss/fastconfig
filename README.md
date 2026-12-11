@@ -30,7 +30,7 @@ A small, free Windows config for tryhards: stretched res, crosshair, key overlay
 
 </div>
 
-> **Beta 0.9.1.** It works and a few friends use it daily, but expect rough edges. If you hit one, [tell me](https://github.com/Lxpuss/fastconfig/issues/new/choose).
+> **Beta 0.9.2.** It works and a few friends use it daily, but expect rough edges. If you hit one, [tell me](https://github.com/Lxpuss/fastconfig/issues/new/choose).
 
 ## Why it exists
 
