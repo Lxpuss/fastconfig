@@ -901,7 +901,7 @@ html:not(.has-discord) .dc{display:none}
     </div>
     <div class="fine2">
       <p><span lang="en">Beta 0.9.3. Not affiliated with Epic Games or any game publisher. Game names belong to their owners.</span><span lang="fr">Bêta 0.9.3. Non affilié à Epic Games ni à aucun éditeur. Les noms de jeux appartiennent à leurs propriétaires.</span></p>
-      <p><span lang="en">This site has no cookies, trackers or outside scripts. It only asks GitHub for the release list and the update file.</span><span lang="fr">Ce site n'a ni cookies, ni traceurs, ni scripts externes. Il demande seulement à GitHub la liste des versions et le fichier de mise à jour.</span></p>
+      <p><span lang="en">This site has no cookies. It counts visits and download clicks anonymously with GoatCounter, and asks GitHub for the release list and the update file. The app itself is not concerned.</span><span lang="fr">Ce site n'a pas de cookies. Il compte les visites et les clics de téléchargement de façon anonyme avec GoatCounter, et demande à GitHub la liste des versions et le fichier de mise à jour. L'appli n'est pas concernée.</span></p>
     </div>
   </div>
 </footer>
@@ -980,8 +980,13 @@ html:not(.has-discord) .dc{display:none}
   }
   function toPick(){clearInterval(tmr);tmr=null;stage('pick');document.getElementById('optInstaller').focus()}
   function afterWarn(){
-    if(last&&last.hasAttribute('data-direct')){var h=last.href;closeDl(true);window.location.href=h}
+    if(last&&last.hasAttribute('data-direct')){var h=last.href;closeDl(true);countDl(h);window.location.href=h}
     else toPick();
+  }
+  /* anonymous download counter (GoatCounter, no cookies): one event per real file asked for */
+  function countDl(href){
+    var p=/\.exe$/i.test(href)?'download-installer':/\.zip$/i.test(href)?'download-zip':null;
+    if(p&&window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:p,title:href.split('/').pop(),event:true});
   }
   function openDl(a){
     last=a;var n=3;dlmN.textContent=n;stage('warn');dlm.hidden=false;root.classList.add('dlm-open');
@@ -1002,7 +1007,7 @@ html:not(.has-discord) .dc{display:none}
   dlm.addEventListener('click',function(e){
     if(e.target===dlm){closeDl();return}
     var l=e.target.closest&&e.target.closest('#dlmPick a[href]');
-    if(l){var anchor=(l.getAttribute('href')||'').charAt(0)==='#';setTimeout(function(){closeDl(anchor)},0)}
+    if(l){var anchor=(l.getAttribute('href')||'').charAt(0)==='#';if(l.id==='optInstaller'||l.id==='optZip')countDl(l.href);setTimeout(function(){closeDl(anchor)},0)}
   });
   document.addEventListener('keydown',function(e){
     if(dlm.hidden)return;
@@ -1458,5 +1463,6 @@ html:not(.has-discord) .dc{display:none}
   setTimeout(function(){items.forEach(show)},2500);
 })();
 </script>
+<script data-goatcounter="https://lupus.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
