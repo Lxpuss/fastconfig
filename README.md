@@ -10,7 +10,7 @@
 
 ### One button. Your whole setup.
 
-A small, free Windows config for tryhards: stretched res, crosshair, key overlays and PC boost. Made for Fortnite first, works with any game. **Activate** turns on everything you picked: stretched screen, brighter colours, Fortnite graphics, your crosshair, on-screen keys and a PC boost. **Back to normal** puts it all back.
+A free Windows app for PC gamers: stretched resolution, crosshair, key overlays and PC boost. Built around Fortnite, compatible with any game. **Activate** turns on everything you picked: stretched screen, brighter colours, Fortnite graphics, your crosshair, on-screen keys and a PC boost. **Back to normal** puts it all back.
 
 [![Latest release](https://img.shields.io/github/v/release/Lxpuss/fastconfig?style=for-the-badge&color=BEF02E&labelColor=0a0a0c&label=release)](https://github.com/Lxpuss/fastconfig/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/Lxpuss/fastconfig/total?style=for-the-badge&color=BEF02E&labelColor=0a0a0c)](https://github.com/Lxpuss/fastconfig/releases)
@@ -30,18 +30,18 @@ A small, free Windows config for tryhards: stretched res, crosshair, key overlay
 
 </div>
 
-> **Beta 0.9.2.** It works and a few friends use it daily, but expect rough edges. If you hit one, [tell me](https://github.com/Lxpuss/fastconfig/issues/new/choose).
+> **Beta 0.9.2.** FastConfig is still in development. Please [report any problem](https://github.com/Lxpuss/fastconfig/issues/new/choose).
 
-## Why it exists
+## Why FastConfig
 
-I got tired of redoing the same settings before every match: change the resolution, fix the colours, start the crosshair, close the stuff running in the background, and undo all of it afterwards. FastConfig does that with one click, and it remembers what your PC looked like before so it can put it back.
+Preparing to play often means the same chores before every session: changing the resolution, fixing the colours, starting a crosshair, closing background apps, then undoing all of it afterwards. FastConfig does this in one click, and saves your previous settings so it can restore them.
 
 ## What you get
 
 | | |
 |---|---|
 | **Stretched screen** | Pick any resolution (4:3, 5:4, 16:10 or your own) and refresh rate. Stretch to fill or keep the black bars. Live preview before you commit. |
-| **Colours** | Punchier colours while you play, only while the mode is on. |
+| **Colours** | Stronger colours while you play, only while the mode is on. |
 | **Crosshair** | 12 ready shapes plus an editor for size, thickness, gap, colour and outline. Drawn over the game. |
 | **Key overlays** | Keyboard (WASD or ZQSD), mouse and controller, with press effects. Handy for clips and streams. |
 | **PC boost** | Power plan, mouse acceleration, Game Mode, background recording, Windows Update and search indexing. Tick what you want. |
@@ -74,12 +74,12 @@ Needs Windows 10 or 11. Nothing is changed on your PC until you press Activate.
 
 ### About the Windows or Chrome warning
 
-FastConfig is **not code-signed**. A signing certificate costs real money every year and the app earns nothing, so Windows SmartScreen, Chrome and some antivirus tools flag it like any small program they have not seen much. It's a common false alarm, but being careful is fair.
+FastConfig is **not code-signed** yet: it is a free app from an independent developer. Windows SmartScreen, Chrome and some antivirus tools warn about unsigned apps that are not yet widely downloaded. Caution is sensible, so here is what to do and how to check the file.
 
 - **Chrome blocks the download:** open the three dots in the downloads list and pick *Keep*.
 - **SmartScreen says "Windows protected your PC":** click *More info*, then *Run anyway*.
 - **Your antivirus quarantines it:** restore the file and add an exception for the FastConfig folder.
-- **Want to check the file?** Each release lists a SHA256 hash. Compare it with `Get-FileHash <file>` in PowerShell. If you're still unsure, use the portable ZIP, which installs nothing.
+- **Want to check the file?** Each release lists a SHA256 hash. Compare it with `Get-FileHash <file>` in PowerShell. If you are still unsure, use the portable ZIP, which installs nothing.
 
 The source code is not published yet, so you can't read it here. See [License and usage](#license-and-usage).
 
@@ -89,7 +89,7 @@ The source code is not published yet, so you can't read it here. See [License an
 - If there is one, you see **Update available** on the Home page and in *Settings > Updates*. One click does the rest.
 - The app downloads the portable ZIP, **checks its SHA256** against the one published in `latest.json`, and only then copies it over the app folder and restarts. If any step fails, your current version stays as it is.
 - Your settings and presets live in `%APPDATA%\TryhardSwitch` and are never touched by an update.
-- If a version turns out to have a problem, I can flag it. Flags come in three sizes, and the reason is always shown to you:
+- A version found to have a problem can be flagged. There are three levels, and the reason is always shown to you:
 
 | Flag | Meaning | What the app does |
 |---|---|---|
@@ -112,7 +112,7 @@ If something ever looks wrong (black screen, odd resolution), run **FastConfig -
 
 FastConfig **injects nothing into the game and never reads its memory.** The crosshair, key overlays and other extras are separate transparent windows shown over the game (use borderless or windowed fullscreen). It changes Windows settings and a settings file, that's all.
 
-I can't promise what each publisher's anti-cheat thinks of overlays, and those rules change. **Use overlays at your own risk.** The app shows a notice per game, and only games I have really checked are marked *Checked*.
+No guarantee can be given about how each publisher's anti-cheat treats overlays, and those rules change. **Use overlays at your own risk.** The app shows a notice per game, and only games that have been verified are marked *Checked*.
 
 ## FAQ
 
@@ -125,7 +125,7 @@ The full FAQ is on the [website](https://lxpuss.github.io/fastconfig/#faq). The 
 
 ## Support the project
 
-FastConfig is free and made by one person. If it saves you time, you can leave a tip on **[Ko-fi](https://ko-fi.com/lupussse)**. It's optional and nothing is locked behind it. Telling a friend or sharing a clip helps just as much.
+FastConfig is free and made by an independent developer. You can support its development on **[Ko-fi](https://ko-fi.com/lupussse)**. It is optional, and no feature is locked behind it.
 
 ## Report a bug
 
@@ -137,8 +137,8 @@ Ideas are welcome too, through the same link. For security problems, see [SECURI
 
 ## License and usage
 
-**Free to use. The source code is not published yet.** You may download, install and use FastConfig for free, for yourself. Please don't re-upload or resell it. This repository only holds the website, docs, logos and releases. No open-source license applies to it.
+**Free to use. The source code is not published yet.** You may download, install and use FastConfig for free, for yourself. Re-uploading or reselling it is not permitted. This repository only holds the website, docs, logos and releases. No open-source license applies to it.
 
 <div align="center">
-<sub>Made by <a href="https://github.com/Lxpuss">Lxpuss</a>. FastConfig is not affiliated with or endorsed by Epic Games. Fortnite is a trademark of Epic Games.</sub>
+<sub>Developed by <a href="https://github.com/Lxpuss">Lxpuss</a>. FastConfig is not affiliated with or endorsed by Epic Games. Fortnite is a trademark of Epic Games.</sub>
 </div>

@@ -32,7 +32,7 @@ All notable changes to FastConfig. The format follows [Keep a Changelog](https:/
 
 ## [0.9.0] - 2026-12-08
 
-First beta, sent to a few friends. Almost everything the app does was already in it.
+First beta. It already included most of what the app does today.
 
 ### Added
 - One **Activate** button and one **Back to normal**. Activate turns on everything you picked, Back to normal puts back what was there before.
@@ -47,12 +47,12 @@ First beta, sent to a few friends. Almost everything the app does was already in
 - A portable ZIP and an installer.
 
 ### Known issues
-- Chrome flagged the unsigned installer for some people. The ZIP worked.
+- In some cases Chrome flagged the unsigned installer. The ZIP was not affected.
 - No automatic updates yet (added in 0.9.1).
 
 ## Known problem versions
 
-Versions I have flagged. The app reads this list from `latest.json` and tells you if the version you run is on it. Severity is `minor`, `major` or `extreme`, and the reason is always shown.
+Flagged versions. The app reads this list from `latest.json` and tells you if the version you run is on it. Severity is `minor`, `major` or `extreme`, and the reason is always shown.
 
 | Version | Severity | Reason | Fixed in |
 |---|---|---|---|
