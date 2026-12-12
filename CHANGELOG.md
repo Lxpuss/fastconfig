@@ -2,6 +2,20 @@
 
 All notable changes to FastConfig. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). FastConfig is still in beta, so versions are `0.x`.
 
+## [0.9.3] - 2026-12-12
+
+New modules in this version are beta: most of them have not been tried in a real game yet.
+
+### Added
+- Clips (keep the last seconds), Screen recording and Screenshot, each on its own shortcut, with an "As on screen (stretched)" option.
+- In-game stats (CPU, GPU, RAM, ping; FPS needs administrator rights) and per-app volume.
+- Session recap: a card with your play time when the game closes.
+- A choice between automatic updates and never connecting to the internet.
+- A warning at launch to read your game's rules.
+
+### Changed
+- The Library is sorted into five groups. "Input overlays" is now "On-screen keys", "Hotkey" is now "Shortcut".
+
 ## [0.9.2.1] - 2026-12-12
 
 ### Changed

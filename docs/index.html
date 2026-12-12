@@ -460,7 +460,7 @@ html:not(.has-discord) .dc{display:none}
       <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#BEF02E"/><path d="M11.5 7.5h13.3l-1 4.3H15.7l-.7 3.1h5.3l-.9 3.9h-5.1l-1.7 7H8.3z" fill="#0a0a0b" transform="translate(.4 .2) scale(.98)"/></svg>
       FastConfig
     </a>
-    <span class="beta">Beta 0.9.2.1</span>
+    <span class="beta">Beta 0.9.3</span>
     <nav class="menu" aria-label="Main">
       <a href="#features"><span lang="en">What it does</span><span lang="fr">Fonctions</span></a>
       <a href="#modules">Modules</a>
@@ -513,7 +513,7 @@ html:not(.has-discord) .dc{display:none}
 </section>
 <div class="news" id="last">
   <div class="wrap"><div>
-    <p><b>0.9.2.1 beta</b> <span class="muted">(2026-12-12)</span> <span lang="en">Fewer, fuller modules, a smoother app and fixed stretched screen bugs.</span><span lang="fr">Des modules regroupés et complets, une appli plus fluide et les bugs d'écran étiré corrigés.</span></p>
+    <p><b>0.9.3 beta</b> <span class="muted">(2026-12-12)</span> <span lang="en">Clips, screen recording, screenshots, in-game stats, app volume and session recap. You choose whether it uses the internet.</span><span lang="fr">Clips, enregistrement d'écran, captures, stats en jeu, volume par appli et bilan de session. Tu choisis si elle utilise internet.</span></p>
     <a href="#devlog"><span lang="en">Read the devlog</span><span lang="fr">Lire le devlog</span></a>
   </div></div>
 </div>
@@ -684,7 +684,7 @@ html:not(.has-discord) .dc{display:none}
         <div class="verify">
           <h3><span lang="en">Check the file</span><span lang="fr">Vérifie le fichier</span></h3>
           <p><span lang="en">Each release lists a SHA-256 for every file (see Versions below). Compare it with the one PowerShell gives you:</span><span lang="fr">Chaque version liste un SHA-256 pour chaque fichier (voir Versions plus bas). Compare-le avec celui que te donne PowerShell :</span></p>
-          <code class="cmd">Get-FileHash .\FastConfig-0.9.2.1-portable.zip</code>
+          <code class="cmd">Get-FileHash .\FastConfig-0.9.3-portable.zip</code>
           <p><span lang="en">The source code is not public yet. The README lists what the app changes and how each change is restored. If in doubt, choose the portable ZIP, which installs nothing.</span><span lang="fr">Le code source n'est pas encore public. Le README liste ce que l'application change et comment chaque changement est restauré. En cas de doute, choisis le ZIP portable, qui n'installe rien.</span></p>
         </div>
       </div>
@@ -722,7 +722,7 @@ html:not(.has-discord) .dc{display:none}
         <ul>
           <li><span lang="en">No admin for the basics. A few PC boost options (pausing Windows Update and indexing) ask for it, only if you switch them on.</span><span lang="fr">Pas d'admin pour l'essentiel. Quelques options du boost PC (pause de Windows Update et de l'indexation) en demandent, seulement si tu les actives.</span></li>
           <li><span lang="en">No account, no telemetry. Settings live in <code>%APPDATA%\TryhardSwitch</code>.</span><span lang="fr">Pas de compte, pas de télémétrie. Les réglages sont dans <code>%APPDATA%\TryhardSwitch</code>.</span></li>
-          <li><span lang="en">The app goes online in two cases: the update check (a small file from GitHub), and lyrics in Now playing from lrclib.net, which are off by default.</span><span lang="fr">L'appli se connecte dans deux cas : la recherche de mise à jour (un petit fichier sur GitHub), et les paroles de En lecture depuis lrclib.net, désactivées par défaut.</span></li>
+          <li><span lang="en">You choose whether the app may use the internet. If you say no, it never connects. If you say yes, it checks GitHub for a new version; lyrics (lrclib.net) and ping in In-game stats use it only if you turn them on.</span><span lang="fr">Tu choisis si l'appli peut utiliser internet. Si tu dis non, elle ne se connecte jamais. Si tu dis oui, elle cherche les nouvelles versions sur GitHub ; les paroles (lrclib.net) et le ping des Stats ne l'utilisent que si tu les actives.</span></li>
         </ul>
       </div>
       <div>
@@ -744,6 +744,17 @@ html:not(.has-discord) .dc{display:none}
       <p><span lang="en">What changed in each release, newest first.</span><span lang="fr">Ce qui change à chaque version, de la plus récente à la plus ancienne.</span></p>
     </div>
     <div class="log">
+      <article>
+        <div class="lh"><b>0.9.3 beta</b><small>2026-12-12</small></div>
+        <div>
+          <ul>
+            <li><span lang="en"><b>New (beta).</b> Clips, screen recording, screenshots, in-game stats, app volume and session recap. Most have not been tried in a real game yet.</span><span lang="fr"><b>Nouveau (bêta).</b> Clips, enregistrement d'écran, captures, stats en jeu, volume par appli et bilan de session. La plupart n'ont pas encore été essayés en vraie partie.</span></li>
+            <li><span lang="en"><b>You choose the internet.</b> Automatic updates, or the app never connects.</span><span lang="fr"><b>Internet, c'est toi qui choisis.</b> Mises à jour automatiques, ou l'appli ne se connecte jamais.</span></li>
+            <li><span lang="en">The Library is sorted into five groups, with clearer words.</span><span lang="fr">La Bibliothèque est rangée en cinq groupes, avec des mots plus clairs.</span></li>
+            <li><span lang="en">A warning at launch: read your game's rules.</span><span lang="fr">Un avertissement au lancement : lis les règles de ton jeu.</span></li>
+          </ul>
+        </div>
+      </article>
       <article>
         <div class="lh"><b>0.9.2.1 beta</b><small>2026-12-12</small></div>
         <div>
@@ -889,7 +900,7 @@ html:not(.has-discord) .dc{display:none}
       </div>
     </div>
     <div class="fine2">
-      <p><span lang="en">Beta 0.9.2.1. Not affiliated with Epic Games or any game publisher. Game names belong to their owners.</span><span lang="fr">Bêta 0.9.2.1. Non affilié à Epic Games ni à aucun éditeur. Les noms de jeux appartiennent à leurs propriétaires.</span></p>
+      <p><span lang="en">Beta 0.9.3. Not affiliated with Epic Games or any game publisher. Game names belong to their owners.</span><span lang="fr">Bêta 0.9.3. Non affilié à Epic Games ni à aucun éditeur. Les noms de jeux appartiennent à leurs propriétaires.</span></p>
       <p><span lang="en">This site has no cookies, trackers or outside scripts. It only asks GitHub for the release list and the update file.</span><span lang="fr">Ce site n'a ni cookies, ni traceurs, ni scripts externes. Il demande seulement à GitHub la liste des versions et le fichier de mise à jour.</span></p>
     </div>
   </div>
@@ -1140,7 +1151,7 @@ html:not(.has-discord) .dc{display:none}
   /* ---------- MODULES ----------
      Screenshots are optional. Each card looks for img/mod/<id>.jpg (16:10, any size, JPG). If the file is missing, a lime-bordered
      tile with the module's initial and name shows instead. To add a screenshot, just drop the file in docs/img/mod/ with the id as name.
-     Expected ids: stretched colours gfx gfxperf boostcpu boostwin boostnet crosshair overlays decor nowplaying game launch
+     Expected ids: stretched colours gfx gfxperf boostcpu boostwin boostnet crosshair overlays decor nowplaying stats recap clips screenrec screenshot appvolume game launch
        quickmenu sensitivity keypresets controller sharing themes accounts backup reset updates
      To add a module: add one m(...) line to MODULES (group id, id, name, one line, what it does, what it changes and how it comes back, who it is for).
        Every text is an [English, French] pair. Keep the one line under about 12 words.
@@ -1151,6 +1162,8 @@ html:not(.has-discord) .dc{display:none}
     {id:'fngfx',n:['Fortnite graphics','Graphismes Fortnite'],d:['Two modules, each with all its settings on one page. Both write to Fortnite\'s own settings file, and a copy of the original is kept. Fortnite is only closed or restarted when a setting really changes, and never without asking.','Deux modules, chacun avec tous ses réglages sur une page. Les deux écrivent dans le fichier de réglages de Fortnite, et une copie de l\'original est gardée. Fortnite n\'est fermé ou relancé que si un réglage change vraiment, et jamais sans te demander.']},
     {id:'boost',n:['PC boost','Boost PC'],d:['Three modules of small Windows switches. Every value is saved first, changed only while you play, and put back on Back to normal, on quit and after a crash. Expect modest gains at most.','Trois modules de petits réglages Windows. Chaque valeur est sauvée avant, changée seulement pendant que tu joues, et remise par Retour à la normale, à la fermeture et après un plantage. Les gains restent modestes.']},
     {id:'onscreen',n:['On screen','À l\'écran'],d:['Transparent windows drawn over the game. Nothing is injected and the game\'s memory is never read. Use borderless or windowed fullscreen. Anti-cheat rules change, so this is at your own risk.','Des fenêtres transparentes dessinées par-dessus le jeu. Rien n\'est injecté et la mémoire du jeu n\'est jamais lue. Utilise le plein écran fenêtré ou sans bordure. Les règles anti-triche changent : c\'est à tes risques.']},
+    {id:'capture',n:['Capture','Capture'],d:['Videos and pictures of your games, made by the app itself with what Windows already has. New and still beta.','Des vidéos et des images de tes parties, faites par l\'appli avec ce que Windows a déjà. Nouveau, encore en bêta.']},
+    {id:'sound',n:['Sound','Son'],d:['The volume of each app, without leaving your game.','Le volume de chaque appli, sans quitter ton jeu.']},
     {id:'play',n:['Play and launch','Jouer et lancer'],d:['How the app starts things and reacts to your game.','Comment l\'appli lance les choses et réagit à ton jeu.']},
     {id:'tools',n:['Handy tools','Outils pratiques'],d:['Open one, use it, close it. Nothing keeps running.','Tu en ouvres un, tu l\'utilises, tu le fermes. Rien ne tourne en continu.']},
     {id:'safety',n:['Account and safety','Compte et sécurité'],d:['Logins, backups, going back, updates.','Connexions, sauvegardes, retour en arrière, mises à jour.']}
@@ -1203,7 +1216,7 @@ html:not(.has-discord) .dc{display:none}
     ['12 ready shapes and a layer editor: size, thickness, gap, colour, outline. Share yours as a code.','12 modèles prêts et un éditeur à calques : taille, épaisseur, écart, couleur, contour. Partage le tien par code.'],
     SHOWB,
     ['Players who want the same crosshair in every game.','Ceux qui veulent le même viseur dans tous les jeux.']);
-  m('onscreen','overlays',['Input overlays','Overlays de touches'],['Keyboard, WASD, mouse and controller on screen.','Clavier, ZQSD, souris et manette à l’écran.'],
+  m('onscreen','overlays',['On-screen keys','Touches à l\'écran'],['Keyboard, WASD, mouse and controller on screen.','Clavier, ZQSD, souris et manette à l’écran.'],
     [['Turn on the ones you want, pick their colours, then place and resize them.','Active ceux que tu veux, choisis leurs couleurs, puis place-les et redimensionne-les.'],
     ['A transparent window over the game. Switch it off and it is gone. Some games forbid overlays, so check yours.','Une fenêtre transparente au-dessus du jeu. Tu l’éteins et elle disparaît. Certains jeux interdisent les overlays, vérifie le tien.'],
     ['Streamers, clip makers and coaches.','Les streamers, les faiseurs de clips et les coachs.']]);
@@ -1217,6 +1230,31 @@ html:not(.has-discord) .dc{display:none}
     ['Streamers, and anyone who plays with music.','Les streamers, et ceux qui jouent avec de la musique.']);
 
   /* play and launch */
+  m('onscreen','stats',['In-game stats','Stats en jeu'],['FPS, CPU, GPU, RAM and ping in a corner.','FPS, processeur, carte graphique, RAM et ping dans un coin.'],
+    [['A small overlay with the numbers you choose, with alerts and a history.','Un petit overlay avec les chiffres que tu choisis, avec alertes et historique.'],
+    ['The FPS number needs administrator rights, and a number that cannot be read shows --. Ping uses the internet. Game safety hides the overlay while Fortnite runs.','Le chiffre des FPS demande les droits administrateur, et un chiffre illisible affiche --. Le ping utilise internet. La sécurité de jeu cache l’overlay quand Fortnite tourne.'],
+    ['Players who want to watch their PC while they play.','Ceux qui veulent surveiller leur PC en jouant.']]);
+  m('onscreen','recap',['Session recap','Bilan de session'],['How long you played, when you close the game.','Combien de temps tu as joué, quand tu fermes le jeu.'],
+    [['When the game closes, a card shows the session time, today’s total and, when available, your clips and screenshots.','Quand le jeu se ferme, une carte montre la durée de la session, le total du jour et, s’il y en a, tes clips et captures.'],
+    ['FastConfig checks which games are running. The history stays on your PC.','FastConfig regarde quels jeux tournent. L’historique reste sur ton PC.'],
+    ['Players who lose track of time.','Ceux qui ne voient pas le temps passer.']]);
+  m('capture','clips',['Clips','Clips'],['Save the last seconds as a video.','Garde les dernières secondes en vidéo.'],
+    [['It keeps the last seconds in memory, and a shortcut saves them. Stretched screens can be saved as you see them.','Elle garde les dernières secondes en mémoire, et un raccourci les enregistre. L’écran étiré peut être gardé comme tu le vois.'],
+    ['Made with Windows\' own capture and encoder: nothing is injected into the game. Beta: it has not been tried in every game, and it costs some performance.','Fait avec la capture et l’encodeur de Windows : rien n’est injecté dans le jeu. Bêta : pas encore essayé dans tous les jeux, et ça coûte un peu de performance.'],
+    ['Players who want the good moment after it happened.','Ceux qui veulent le bon moment après coup.']]);
+  m('capture','screenrec',['Screen recording','Enregistrement d’écran'],['Start and stop a video with one shortcut.','Lance et arrête une vidéo avec un raccourci.'],
+    [['Records your screen or the game window, with sound and, if you want, your microphone.','Enregistre ton écran ou la fenêtre du jeu, avec le son et, si tu veux, ton micro.'],
+    ['“Everything the PC plays” includes your voice chat and music. A recording is lost if the app is force-closed.','« Tout ce que le PC joue » inclut ton vocal et ta musique. Un enregistrement est perdu si l’appli est fermée de force.'],
+    ['People who make videos.','Ceux qui font des vidéos.']]);
+  m('capture','screenshot',['Screenshot','Capture d’écran'],['A shortcut saves your screen as a picture.','Un raccourci enregistre ton écran en image.'],
+    [['A PNG of your screen in the folder you choose.','Une image PNG de ton écran dans le dossier de ton choix.'],
+    ['It only takes a picture when you press your shortcut.','Elle ne prend une image que quand tu appuies sur ton raccourci.'],
+    ['Anyone who wants to keep a moment.','Ceux qui veulent garder un moment.']]);
+  m('sound','appvolume',['App volume','Volume par appli'],['Volume and mute for each app.','Volume et muet pour chaque appli.'],
+    [['A slider per app that makes sound, shortcuts, and an optional level while you play.','Un curseur par appli qui fait du son, des raccourcis, et un niveau pendant le jeu si tu veux.'],
+    ['It uses the Windows volume mixer. Levels set for play are put back afterwards.','Elle utilise le mélangeur de volume de Windows. Les niveaux pour le jeu sont remis après.'],
+    ['Players whose music or voice chat covers the game.','Ceux dont la musique ou le vocal couvre le jeu.']]);
+
   m('play','game',['Game page','Page du jeu'],['One page per game: preset, launch, hands-off mode.','Une page par jeu : préréglage, lancement, mode automatique.'],
     ['You choose the preset, whether FastConfig launches the game, and whether it activates when the game starts and goes back when it closes. For Fortnite it also holds Repair.','Tu choisis le préréglage, si FastConfig lance le jeu, et s\'il active au démarrage du jeu et revient à la fermeture. Pour Fortnite, elle contient aussi Réparer.'],
     ['It changes nothing until you set it up. Then it watches the game\'s .exe, and Back to normal runs when the game closes.','Elle ne change rien tant que tu ne l\'as pas réglée. Ensuite elle surveille le .exe du jeu, et Retour à la normale se lance à sa fermeture.'],
@@ -1266,7 +1304,7 @@ html:not(.has-discord) .dc{display:none}
     ['It resets resolution and colours and restores Fortnite\'s original settings file from the copy kept beside it. Remove my data and quit, in Settings, does a full clean-up.','Il remet résolution et couleurs et restaure le fichier d\'origine de Fortnite depuis la copie gardée à côté. Supprimer mes données et quitter, dans les Réglages, effectue un nettoyage complet.'],
     ['Anyone with a black screen or an odd resolution.','Ceux qui ont un écran noir ou une résolution bizarre.']);
   m('safety','updates',['Updates','Mises à jour'],['The app updates itself.','L\'appli se met à jour toute seule.'],
-    ['It checks for a new version at every launch and installs it on its own. You can switch that off in Settings.','Elle cherche une nouvelle version à chaque lancement et l\'installe toute seule. Tu peux le désactiver dans les Réglages.'],
+    ['You choose at first launch: automatic updates, or the app never connects to the internet. You can change it in Settings.','Tu choisis au premier lancement : mises à jour automatiques, ou l\'appli ne se connecte jamais à internet. Tu peux changer dans les Réglages.'],
     ['It downloads a small file and the new zip from GitHub, checks the SHA-256, then replaces the app files and restarts. Your settings folder is never touched.','Elle télécharge un petit fichier et le nouveau zip sur GitHub, vérifie le SHA-256, remplace les fichiers de l\'appli et redémarre. Ton dossier de réglages n\'est jamais touché.'],
     ['Everyone who wants fixes as soon as they are released.','Tous ceux qui veulent les correctifs dès leur sortie.']);
 

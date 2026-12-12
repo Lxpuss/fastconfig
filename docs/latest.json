@@ -1,8 +1,8 @@
 {
-    "version":  "0.9.2.1",
-    "zip":  "https://github.com/Lxpuss/fastconfig/releases/download/v0.9.2.1/FastConfig-0.9.2.1-portable.zip",
-    "sha256":  "1993bd69d52a4c28e169060f261289f0f993997f89cdba801d07b7b11b991b98",
-    "notes":  "Fuller modules, smoother app, stretched screen and overlay fixes.",
+    "version":  "0.9.3",
+    "zip":  "https://github.com/Lxpuss/fastconfig/releases/download/v0.9.3/FastConfig-0.9.3-portable.zip",
+    "sha256":  "9676bb7ae99c6b50a06866d573c837bb914cee295ee0479fa09fbdb3b295fdc2",
+    "notes":  "Clips, recording, screenshots, in-game stats, app volume, session recap, internet choice (beta).",
     "flagged":  [
                     {
                         "version":  "0.9.0",
