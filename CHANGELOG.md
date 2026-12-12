@@ -2,6 +2,19 @@
 
 All notable changes to FastConfig. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). FastConfig is still in beta, so versions are `0.x`.
 
+## [0.9.2.1] - 2026-12-12
+
+### Changed
+- Fewer, fuller modules: Fortnite graphics is one module with its whole list, PC boost is three. Every module page has its own settings.
+- Updates install on their own (can be switched off in Settings). The app checks at every launch and remembers an update it found.
+
+### Fixed
+- Sliders and clicks answer much faster.
+- No more old Windows title bar drawn over the maximised window.
+- Fortnite in exclusive fullscreen no longer makes the screen flip between two sizes; FastConfig says which setting to change.
+- Overlays stay on screen after a resolution change, and Reset position works.
+- The window keeps its place when the screen is stretched.
+
 ## [0.9.2] - 2026-12-12
 
 ### Added

@@ -460,7 +460,7 @@ html:not(.has-discord) .dc{display:none}
       <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#BEF02E"/><path d="M11.5 7.5h13.3l-1 4.3H15.7l-.7 3.1h5.3l-.9 3.9h-5.1l-1.7 7H8.3z" fill="#0a0a0b" transform="translate(.4 .2) scale(.98)"/></svg>
       FastConfig
     </a>
-    <span class="beta">Beta 0.9.2</span>
+    <span class="beta">Beta 0.9.2.1</span>
     <nav class="menu" aria-label="Main">
       <a href="#features"><span lang="en">What it does</span><span lang="fr">Fonctions</span></a>
       <a href="#modules">Modules</a>
@@ -513,7 +513,7 @@ html:not(.has-discord) .dc{display:none}
 </section>
 <div class="news" id="last">
   <div class="wrap"><div>
-    <p><b>0.9.2 beta</b> <span class="muted">(2026-12-12)</span> <span lang="en">A modular app with a searchable Library, and lighter when hidden.</span><span lang="fr">Une application modulaire avec une Bibliothèque consultable, plus légère en arrière-plan.</span></p>
+    <p><b>0.9.2.1 beta</b> <span class="muted">(2026-12-12)</span> <span lang="en">Fewer, fuller modules, a smoother app and fixed stretched screen bugs.</span><span lang="fr">Des modules regroupés et complets, une appli plus fluide et les bugs d'écran étiré corrigés.</span></p>
     <a href="#devlog"><span lang="en">Read the devlog</span><span lang="fr">Lire le devlog</span></a>
   </div></div>
 </div>
@@ -570,7 +570,7 @@ html:not(.has-discord) .dc{display:none}
     </div>
     <div class="starter" id="modStarter">
       <b><span lang="en">Starter set</span><span lang="fr">Pour commencer</span></b><span class="sl" style="display:contents"></span>
-      <small><span lang="en">Six modules to start with. Select one to open it.</span><span lang="fr">Six modules pour commencer. Sélectionnes-en un pour l'ouvrir.</span></small>
+      <small><span lang="en">Five modules to start with. Select one to open it.</span><span lang="fr">Cinq modules pour commencer. Sélectionnes-en un pour l'ouvrir.</span></small>
     </div>
     <div class="mtools" style="margin-top:26px">
       <div class="msearch">
@@ -684,7 +684,7 @@ html:not(.has-discord) .dc{display:none}
         <div class="verify">
           <h3><span lang="en">Check the file</span><span lang="fr">Vérifie le fichier</span></h3>
           <p><span lang="en">Each release lists a SHA-256 for every file (see Versions below). Compare it with the one PowerShell gives you:</span><span lang="fr">Chaque version liste un SHA-256 pour chaque fichier (voir Versions plus bas). Compare-le avec celui que te donne PowerShell :</span></p>
-          <code class="cmd">Get-FileHash .\FastConfig-0.9.2-portable.zip</code>
+          <code class="cmd">Get-FileHash .\FastConfig-0.9.2.1-portable.zip</code>
           <p><span lang="en">The source code is not public yet. The README lists what the app changes and how each change is restored. If in doubt, choose the portable ZIP, which installs nothing.</span><span lang="fr">Le code source n'est pas encore public. Le README liste ce que l'application change et comment chaque changement est restauré. En cas de doute, choisis le ZIP portable, qui n'installe rien.</span></p>
         </div>
       </div>
@@ -744,6 +744,17 @@ html:not(.has-discord) .dc{display:none}
       <p><span lang="en">What changed in each release, newest first.</span><span lang="fr">Ce qui change à chaque version, de la plus récente à la plus ancienne.</span></p>
     </div>
     <div class="log">
+      <article>
+        <div class="lh"><b>0.9.2.1 beta</b><small>2026-12-12</small></div>
+        <div>
+          <ul>
+            <li><span lang="en"><b>Fewer, fuller modules.</b> Each module has all its settings on its own page.</span><span lang="fr"><b>Des modules regroupés et complets.</b> Chaque module a tous ses réglages sur sa propre page.</span></li>
+            <li><span lang="en"><b>Smoother.</b> Sliders and clicks respond much faster.</span><span lang="fr"><b>Plus fluide.</b> Les curseurs et les clics répondent bien plus vite.</span></li>
+            <li><span lang="en">Updates install on their own (can be switched off).</span><span lang="fr">Les mises à jour s'installent toutes seules (désactivable).</span></li>
+            <li><span lang="en">Fixed: screen flipping with Fortnite in exclusive fullscreen, overlays lost off screen, window moving, an old Windows title bar drawn over the app.</span><span lang="fr">Corrigé : l'écran qui bascule avec Fortnite en plein écran exclusif, les overlays hors de l'écran, la fenêtre qui bouge, une vieille barre Windows dessinée par-dessus l'appli.</span></li>
+          </ul>
+        </div>
+      </article>
       <article>
         <div class="lh"><b>0.9.2 beta</b><small>2026-12-12</small></div>
         <div>
@@ -878,7 +889,7 @@ html:not(.has-discord) .dc{display:none}
       </div>
     </div>
     <div class="fine2">
-      <p><span lang="en">Beta 0.9.2. Not affiliated with Epic Games or any game publisher. Game names belong to their owners.</span><span lang="fr">Bêta 0.9.2. Non affilié à Epic Games ni à aucun éditeur. Les noms de jeux appartiennent à leurs propriétaires.</span></p>
+      <p><span lang="en">Beta 0.9.2.1. Not affiliated with Epic Games or any game publisher. Game names belong to their owners.</span><span lang="fr">Bêta 0.9.2.1. Non affilié à Epic Games ni à aucun éditeur. Les noms de jeux appartiennent à leurs propriétaires.</span></p>
       <p><span lang="en">This site has no cookies, trackers or outside scripts. It only asks GitHub for the release list and the update file.</span><span lang="fr">Ce site n'a ni cookies, ni traceurs, ni scripts externes. Il demande seulement à GitHub la liste des versions et le fichier de mise à jour.</span></p>
     </div>
   </div>
@@ -1129,28 +1140,22 @@ html:not(.has-discord) .dc{display:none}
   /* ---------- MODULES ----------
      Screenshots are optional. Each card looks for img/mod/<id>.jpg (16:10, any size, JPG). If the file is missing, a lime-bordered
      tile with the module's initial and name shows instead. To add a screenshot, just drop the file in docs/img/mod/ with the id as name.
-     Expected ids (52):
-       screen:    stretched colbright colcontrast colgamma colvibrance
-       fngfx:     gfxquality gfxview gfxshadows gfxaa gfxtextures gfxeffects gfxpost gfxfoliage gfxresolution gfxfps gfxvsync gfxblur gfxrenderer gfxwindow
-       boost:     power cpuclocks cpucores usbpower mouseaccel gamemode bgrecording winupdate searchindex dnd cpupriority fastdns closeapps
-       onscreen:  crosshair overkeys overwasd overmouse overpad decorpics decortext nowplaying
-       play:      game launch quickmenu
-       tools:     sensitivity keypresets controller sharing themes
-       safety:    accounts backup reset updates
+     Expected ids: stretched colours gfx gfxperf boostcpu boostwin boostnet crosshair overlays decor nowplaying game launch
+       quickmenu sensitivity keypresets controller sharing themes accounts backup reset updates
      To add a module: add one m(...) line to MODULES (group id, id, name, one line, what it does, what it changes and how it comes back, who it is for).
        Every text is an [English, French] pair. Keep the one line under about 12 words.
      To add a group: add it to GROUPS. Search, filters, counts and expand all pick it up by themselves.
      STARTER = ids of the recommended starter set (they must exist in MODULES). */
   var GROUPS=[
     {id:'screen',n:['Screen and colours','Écran et couleurs'],d:['Your resolution and your colours while you play. Both come back with Back to normal.','Ta résolution et tes couleurs pendant que tu joues. Tout revient avec Retour à la normale.']},
-    {id:'fngfx',n:['Fortnite graphics','Graphismes Fortnite'],d:['One module per setting, so only what you choose changes. All of them write to Fortnite\'s own settings file, and a copy of the original is kept. Fortnite is only closed or restarted when a setting really changes, and never without asking.','Un module par réglage, pour ne changer que ce que tu choisis. Tous écrivent dans le fichier de réglages de Fortnite, et une copie de l\'original est gardée. Fortnite n\'est fermé ou relancé que si un réglage change vraiment, et jamais sans te demander.']},
-    {id:'boost',n:['PC boost','Boost PC'],d:['Small Windows switches, one module each. Every value is saved first, changed only while you play, and put back on Back to normal, on quit and after a crash. Expect modest gains at most.','De petits réglages Windows, un module chacun. Chaque valeur est sauvée avant, changée seulement pendant que tu joues, et remise par Retour à la normale, à la fermeture et après un plantage. Les gains restent modestes.']},
+    {id:'fngfx',n:['Fortnite graphics','Graphismes Fortnite'],d:['Two modules, each with all its settings on one page. Both write to Fortnite\'s own settings file, and a copy of the original is kept. Fortnite is only closed or restarted when a setting really changes, and never without asking.','Deux modules, chacun avec tous ses réglages sur une page. Les deux écrivent dans le fichier de réglages de Fortnite, et une copie de l\'original est gardée. Fortnite n\'est fermé ou relancé que si un réglage change vraiment, et jamais sans te demander.']},
+    {id:'boost',n:['PC boost','Boost PC'],d:['Three modules of small Windows switches. Every value is saved first, changed only while you play, and put back on Back to normal, on quit and after a crash. Expect modest gains at most.','Trois modules de petits réglages Windows. Chaque valeur est sauvée avant, changée seulement pendant que tu joues, et remise par Retour à la normale, à la fermeture et après un plantage. Les gains restent modestes.']},
     {id:'onscreen',n:['On screen','À l\'écran'],d:['Transparent windows drawn over the game. Nothing is injected and the game\'s memory is never read. Use borderless or windowed fullscreen. Anti-cheat rules change, so this is at your own risk.','Des fenêtres transparentes dessinées par-dessus le jeu. Rien n\'est injecté et la mémoire du jeu n\'est jamais lue. Utilise le plein écran fenêtré ou sans bordure. Les règles anti-triche changent : c\'est à tes risques.']},
     {id:'play',n:['Play and launch','Jouer et lancer'],d:['How the app starts things and reacts to your game.','Comment l\'appli lance les choses et réagit à ton jeu.']},
     {id:'tools',n:['Handy tools','Outils pratiques'],d:['Open one, use it, close it. Nothing keeps running.','Tu en ouvres un, tu l\'utilises, tu le fermes. Rien ne tourne en continu.']},
     {id:'safety',n:['Account and safety','Compte et sécurité'],d:['Logins, backups, going back, updates.','Connexions, sauvegardes, retour en arrière, mises à jour.']}
   ];
-  var STARTER=['gfxquality','gfxrenderer','gfxwindow','colcontrast','colgamma','overkeys'];
+  var STARTER=['stretched','colours','gfx','crosshair','overlays'];
   var MODULES=[];
   function m(g,id,n,d,a,b,c){MODULES.push({g:g,id:id,n:n,d:d,w:[a,b,c]})}
   var COLB=['It sets your screen\'s colour ramp through standard Windows calls, only while the mode is on. Back to normal restores the one you had. Some screens refuse it (HDR on, some laptop drivers), and the app tells you.','Elle règle la rampe de couleurs de ton écran par les appels Windows standard, seulement quand le mode est actif. Retour à la normale remet celle d\'avant. Certains écrans la refusent (HDR activé, certains pilotes de portable), et l\'appli te le dit.'];
@@ -1164,147 +1169,48 @@ html:not(.has-discord) .dc{display:none}
     ['Pick a resolution (4:3, 5:4, 16:10 or your own) and a refresh rate. Stretch to fill, or keep the black bars.','Choisis une résolution (4:3, 5:4, 16:10 ou la tienne) et une fréquence. Étire pour remplir, ou garde les bandes noires.'],
     ['It changes your Windows resolution while active, and Back to normal restores the old one. If your driver refuses to stretch, you get black bars and the app tells you.','Elle change ta résolution Windows tant qu\'elle est active, et Retour à la normale remet l\'ancienne. Si ton pilote refuse l\'étirement, tu as des bandes noires et l\'appli te le dit.'],
     ['Players who like a 4:3 or 5:4 look, or want bigger targets.','Ceux qui aiment le 4:3 ou le 5:4, ou veulent des cibles plus grosses.']);
-  m('screen','colbright',['Brightness','Luminosité'],['Make the picture brighter or darker while you play.','Un écran plus clair ou plus sombre quand tu joues.'],
-    ['A slider for the brightness of your screen while the mode is on.','Un curseur pour la luminosité de ton écran quand le mode est actif.'],
-    COLB,
-    ['Anyone whose game looks too dark or too washed out.','Ceux dont le jeu paraît trop sombre ou trop délavé.']);
-  m('screen','colcontrast',['Contrast','Contraste'],['Push light and dark apart so enemies stand out.','Écarte clairs et sombres pour que les ennemis ressortent.'],
-    ['A slider for contrast while the mode is on.','Un curseur de contraste quand le mode est actif.'],
-    COLB,
-    ['Players who lose enemies against dull maps.','Ceux qui perdent les ennemis sur des cartes ternes.']);
-  m('screen','colgamma',['Gamma','Gamma'],['Lift the dark areas without washing out the rest.','Éclaircis les zones sombres sans délaver le reste.'],
-    ['A gamma slider while the mode is on. It lifts or lowers the mid-tones.','Un curseur de gamma quand le mode est actif. Il remonte ou baisse les tons moyens.'],
-    COLB,
-    ['People who struggle to see into dark corners.','Ceux qui peinent à voir dans les coins sombres.']);
-  m('screen','colvibrance',['Digital vibrance','Vibrance numérique'],['Stronger colours, set with a slider.','Des couleurs plus fortes, réglées au curseur.'],
-    ['A digital vibrance slider: stronger or softer colours while the mode is on.','Un curseur de vibrance numérique : des couleurs plus fortes ou plus douces quand le mode est actif.'],
-    ['It goes through your graphics driver, only while active. Back to normal puts your value back.','Elle passe par ton pilote graphique, seulement quand elle est active. Retour à la normale remet ta valeur.'],
-    ['Anyone who wants punchier colours in game.','Ceux qui veulent des couleurs plus punchy en jeu.']);
+  m('screen','colours',['Colours','Couleurs'],['Brightness, contrast, gamma and vibrance while you play.','Luminosité, contraste, gamma et vibrance pendant que tu joues.'],
+    [['Four sliders, each with its own switch: brightness, contrast, gamma and digital vibrance, with a before and after preview.','Quatre curseurs, chacun avec son interrupteur : luminosité, contraste, gamma et vibrance numérique, avec un aperçu avant / après.'],
+    ['It sets your screen colours through Windows and your graphics driver, only while the mode is on. Back to normal restores what you had. Some screens refuse it (HDR on, some laptop drivers), and the app tells you.','Elle règle les couleurs de ton écran par Windows et ton pilote graphique, seulement quand le mode est actif. Retour à la normale remet ce que tu avais. Certains écrans refusent (HDR activé, certains pilotes de portable), et l’appli te le dit.'],
+    ['Anyone whose game looks too dark or too washed out.','Ceux dont le jeu paraît trop sombre ou trop délavé.']]);
 
   /* fortnite graphics */
-  m('fngfx','gfxquality',['Graphics quality','Qualité graphique'],['The overall quality level of Fortnite.','Le niveau de qualité général de Fortnite.'],
-    ['Sets Fortnite\'s overall quality level from your preset.','Règle le niveau de qualité général de Fortnite selon ton préréglage.'],GFXB,
-    ['Anyone who wants to stop resetting quality after every update or reinstall.','Ceux qui ne veulent plus refaire la qualité après chaque mise à jour ou réinstallation.']);
-  m('fngfx','gfxview',['View distance','Distance d\'affichage'],['How far away Fortnite draws the world.','Jusqu\'où Fortnite dessine le monde.'],
-    ['Sets how far Fortnite draws the world around you.','Règle jusqu\'où Fortnite dessine le monde autour de toi.'],GFXB,
-    ['Players who trade distance for frames, or the other way round.','Ceux qui échangent de la distance contre des images, ou l\'inverse.']);
-  m('fngfx','gfxshadows',['Shadows','Ombres'],['How detailed Fortnite\'s shadows are.','Le niveau de détail des ombres de Fortnite.'],
-    ['Sets the shadow quality.','Règle la qualité des ombres.'],GFXB,
-    ['Players who want less clutter, or more frames.','Ceux qui veulent un écran moins chargé, ou plus d\'images.']);
-  m('fngfx','gfxaa',['Anti-aliasing','Anti-aliasing'],['Smooths the jagged edges of objects.','Lisse les bords crénelés des objets.'],
-    ['Sets the anti-aliasing level, the smoothing of jagged edges.','Règle le niveau d\'anti-aliasing, le lissage des bords crénelés.'],GFXB,
-    ['Players who care about a clean image.','Ceux qui tiennent à une image propre.']);
-  m('fngfx','gfxtextures',['Textures','Textures'],['How sharp surfaces look.','La netteté des surfaces.'],
-    ['Sets the texture quality.','Règle la qualité des textures.'],GFXB,
-    ['Players who want sharp surfaces, or need to ease the load on their graphics card.','Ceux qui veulent des surfaces nettes, ou qui doivent soulager leur carte graphique.']);
-  m('fngfx','gfxeffects',['Effects','Effets'],['Quality of explosions, smoke and other effects.','La qualité des explosions, de la fumée et des autres effets.'],
-    ['Sets the effects quality.','Règle la qualité des effets.'],GFXB,
-    ['Players who find busy fights hard to read.','Ceux qui trouvent les gros combats difficiles à lire.']);
-  m('fngfx','gfxpost',['Post-processing','Post-traitement'],['The filters Fortnite adds on top of the picture.','Les filtres que Fortnite ajoute par-dessus l\'image.'],
-    ['Sets the post-processing quality: the filters applied after the scene is drawn.','Règle la qualité du post-traitement : les filtres appliqués après le dessin de la scène.'],GFXB,
-    ['Players who want a cleaner picture.','Ceux qui veulent une image plus propre.']);
-  m('fngfx','gfxfoliage',['Foliage','Végétation'],['How much grass and greenery is drawn.','La quantité d\'herbe et de verdure dessinée.'],
-    ['Sets the foliage quality.','Règle la qualité de la végétation.'],GFXB,
-    ['Players who find grass and bushes distracting, or want more frames.','Ceux que l\'herbe et les buissons distraient, ou qui veulent plus d\'images.']);
-  m('fngfx','gfxresolution',['3D resolution','Résolution 3D'],['How sharp Fortnite draws the 3D world.','La netteté avec laquelle Fortnite dessine le monde 3D.'],
-    ['Sets the resolution Fortnite draws the 3D world at, apart from your screen resolution.','Règle la résolution à laquelle Fortnite dessine le monde 3D, à part de la résolution de ton écran.'],GFXB,
-    ['Players who trade sharpness for frames.','Ceux qui échangent de la netteté contre des images.']);
-  m('fngfx','gfxfps',['Frame rate cap','Limite d\'images par seconde'],['A cap on how many frames per second Fortnite draws.','Une limite d\'images par seconde pour Fortnite.'],
-    ['Sets Fortnite\'s frame rate limit.','Règle la limite d\'images par seconde de Fortnite.'],GFXB,
-    ['Players with a high refresh rate screen, or who want steadier frames.','Ceux qui ont un écran à haute fréquence, ou qui veulent des images plus régulières.']);
-  m('fngfx','gfxvsync',['V-Sync','V-Sync'],['Sync frames to your screen to stop tearing.','Synchronise les images avec l\'écran contre le tearing.'],
-    ['Turns V-Sync on or off.','Active ou coupe la V-Sync.'],GFXB,
-    ['Players bothered by screen tearing, or who prefer it off.','Ceux que le tearing gêne, ou qui préfèrent la couper.']);
-  m('fngfx','gfxblur',['Motion blur','Flou de mouvement'],['Turn off the blur when you move the camera fast.','Coupe le flou quand tu bouges vite la caméra.'],
-    ['Turns Fortnite\'s motion blur on or off.','Active ou coupe le flou de mouvement de Fortnite.'],GFXB,
-    ['Players who want a sharp picture while turning.','Ceux qui veulent une image nette quand ils tournent.']);
-  m('fngfx','gfxrenderer',['Renderer','Moteur de rendu'],['Which rendering mode Fortnite uses.','Le mode de rendu utilisé par Fortnite.'],
-    ['Picks the renderer Fortnite draws with.','Choisit le moteur de rendu avec lequel Fortnite dessine.'],GFXB,
-    ['Players who want the same renderer every time.','Ceux qui veulent le même moteur de rendu à chaque fois.']);
-  m('fngfx','gfxwindow',['Window mode','Mode d\'affichage'],['Fullscreen, windowed or borderless.','Plein écran, fenêtré ou sans bordure.'],
-    ['Picks Fortnite\'s window mode.','Choisit le mode d\'affichage de Fortnite.'],
-    ['Written into the same settings file, so the same copy brings it back. It works together with the separate Stretched screen module.','Écrit dans le même fichier de réglages, donc la même copie le remet. Il marche avec le module Écran étiré, qui reste à part.'],
-    ['Players who stretch the screen or use overlays, which need borderless or windowed fullscreen.','Ceux qui étirent l\'écran ou utilisent des overlays, qui demandent le plein écran fenêtré ou sans bordure.']);
+  m('fngfx','gfx',['Fortnite graphics','Graphismes Fortnite'],['Every quality setting of Fortnite in one list.','Tous les réglages de qualité de Fortnite dans une seule liste.'],
+    [['A quality preset sets everything at once, then each line has its own switch and level: lighting, view distance, shadows, anti-aliasing, textures, effects, post-processing, foliage and 3D resolution.','Un niveau global règle tout d’un coup, puis chaque ligne a son interrupteur et son niveau : éclairage, distance d’affichage, ombres, anti-aliasing, textures, effets, post-traitement, végétation et résolution 3D.'],
+    ['Only the lines switched on are written to Fortnite’s own settings file, when you press Activate. The original file is copied first and put back.','Seules les lignes activées sont écrites dans le fichier de réglages de Fortnite, quand tu appuies sur Activer. Le fichier d’origine est copié avant, puis remis.'],
+    ['Fortnite players who want the same graphics every time.','Les joueurs de Fortnite qui veulent les mêmes graphismes à chaque fois.']]);
+  m('fngfx','gfxperf',['Fortnite performance','Performance Fortnite'],['Frame cap, V-Sync, motion blur, renderer and window mode.','Limite d’images, V-Sync, flou, moteur de rendu et mode d’affichage.'],
+    [['Set the frame rate cap, V-Sync, motion blur, the renderer and the window mode, each with its own switch.','Règle la limite d’images, la V-Sync, le flou de mouvement, le moteur de rendu et le mode d’affichage, chacun avec son interrupteur.'],
+    ['Written into the same settings file, with the same copy to go back.','Écrit dans le même fichier de réglages, avec la même copie pour revenir.'],
+    ['Players who want steadier frames, or who stretch the screen and use overlays.','Ceux qui veulent des images régulières, ou qui étirent l’écran et utilisent des overlays.']]);
 
   /* pc boost */
-  m('boost','power',['High performance power plan','Plan d\'alimentation performance'],['Use the fastest Windows power plan while you play.','Le plan d\'alimentation le plus rapide de Windows pendant que tu joues.'],
-    ['Switches to the High performance power plan during Activate.','Passe au plan d\'alimentation Performances élevées pendant Activer.'],
-    ['It changes the active power plan, then goes back to yours.','Elle change le plan d\'alimentation actif, puis revient au tien.'],
-    ['Anyone who left Windows on a balanced or power-saving plan.','Ceux qui ont laissé Windows sur un plan équilibré ou économe.']);
-  m('boost','cpuclocks',['Keep CPU clocks up','Fréquence CPU maintenue'],['Stop the CPU from slowing down mid-game.','Empêche le CPU de ralentir en pleine partie.'],
-    ['Sets the minimum processor state to 100 %, so the CPU keeps its clocks up.','Met l\'état minimal du processeur à 100 %, pour que le CPU garde ses fréquences hautes.'],
-    ['It changes one value of your power plan, saved first and put back after.','Elle change une valeur de ton plan d\'alimentation, sauvée avant et remise après.'],
-    ['Players whose frames dip when the CPU clocks down.','Ceux dont les images chutent quand le CPU baisse ses fréquences.']);
-  m('boost','cpucores',['Wake all CPU cores','Réveiller tous les cœurs'],['Keep every CPU core ready.','Garde chaque cœur du CPU prêt.'],
-    ['Turns off core parking, so Windows does not put cores to sleep.','Coupe le parking des cœurs, pour que Windows n\'en endorme aucun.'],
-    ['It changes one value of your power plan, saved first and put back after.','Elle change une valeur de ton plan d\'alimentation, sauvée avant et remise après.'],
-    ['Players who want every core ready while they play.','Ceux qui veulent tous leurs cœurs prêts pendant qu\'ils jouent.']);
-  m('boost','usbpower',['USB power saving off','Économie d\'énergie USB coupée'],['Stop Windows from putting USB devices to sleep.','Empêche Windows de mettre les périphériques USB en veille.'],
-    ['Turns off USB selective suspend, so your USB mouse and keyboard stay awake.','Coupe la suspension sélective USB, pour que ta souris et ton clavier USB restent éveillés.'],
-    ['It changes one power plan setting, saved first and put back after.','Elle change un réglage du plan d\'alimentation, sauvé avant et remis après.'],
-    ['Anyone with a USB mouse or keyboard who wants it always ready.','Ceux qui ont une souris ou un clavier USB et les veulent toujours prêts.']);
-  m('boost','mouseaccel',['No mouse acceleration','Pas d\'accélération de souris'],['Make the pointer follow your hand exactly.','Le pointeur suit exactement ta main.'],
-    ['Turns off Enhance pointer precision, the Windows mouse acceleration.','Coupe Améliorer la précision du pointeur, l\'accélération de souris de Windows.'],
-    ['It changes that Windows mouse setting while active, then restores it.','Elle change ce réglage de souris de Windows tant qu\'elle est active, puis le remet.'],
-    ['Anyone who wants the same mouse distance every time.','Ceux qui veulent la même distance de souris à chaque fois.']);
-  m('boost','gamemode',['Game Mode on','Mode Jeu activé'],['Turn on Windows Game Mode.','Active le Mode Jeu de Windows.'],
-    ['Turns on Windows Game Mode while you play.','Active le Mode Jeu de Windows pendant que tu joues.'],
-    ['It changes a setting of your Windows user, saved first and put back after.','Elle change un réglage de ton utilisateur Windows, sauvé avant et remis après.'],
-    ['Anyone who has it switched off.','Ceux qui l\'ont désactivé.']);
-  m('boost','bgrecording',['Background recording off','Enregistrement en arrière-plan coupé'],['Stop Xbox Game Bar from recording in the background.','Empêche la Xbox Game Bar d\'enregistrer en arrière-plan.'],
-    ['Turns off Game Bar background recording while you play.','Coupe l\'enregistrement en arrière-plan de la Game Bar pendant que tu joues.'],
-    ['It changes settings of your Windows user, saved first and put back after.','Elle change des réglages de ton utilisateur Windows, sauvés avant et remis après.'],
-    ['Players who do not use background clips.','Ceux qui n\'utilisent pas les clips en arrière-plan.']);
-  m('boost','winupdate',['Pause Windows Update','Pause de Windows Update'],['Pause Windows Update while you play.','Met Windows Update en pause pendant que tu joues.'],
-    ['Stops the Windows Update services that were running.','Arrête les services Windows Update qui tournaient.'],
-    ['It needs admin rights, and the app asks only when you switch it on. The services are put back after.','Elle demande les droits admin, et l\'appli ne les demande que si tu l\'actives. Les services sont remis après.'],
-    ['Anyone who had an update start mid-match.','Ceux qui ont eu une mise à jour lancée en pleine partie.']);
-  m('boost','searchindex',['Pause search indexing','Pause de l\'indexation'],['Pause Windows Search indexing while you play.','Met l\'indexation de Windows Search en pause pendant que tu joues.'],
-    ['Stops the Windows Search service while you play.','Arrête le service Windows Search pendant que tu joues.'],
-    ['It needs admin rights, and the app asks only when you switch it on. The service is put back after.','Elle demande les droits admin, et l\'appli ne les demande que si tu l\'actives. Le service est remis après.'],
-    ['Anyone who sees disk activity from indexing while they play.','Ceux qui voient l\'indexation travailler sur le disque pendant qu\'ils jouent.']);
-  m('boost','dnd',['Do not disturb','Ne pas déranger'],['Hide notification banners while you play.','Cache les bannières de notification pendant que tu joues.'],
-    ['Turns on Do not disturb so banners do not pop up over your game.','Active Ne pas déranger pour que les bannières n\'apparaissent pas sur ton jeu.'],
-    ['It changes the Windows notification setting, saved first and put back after.','Elle change le réglage de notifications de Windows, sauvé avant et remis après.'],
-    ['Anyone who wants no pop-ups mid-match.','Ceux qui ne veulent aucune fenêtre surgissante en pleine partie.']);
-  m('boost','cpupriority',['High CPU priority for the game','Priorité CPU haute pour le jeu'],['Give your game a higher CPU priority.','Donne à ton jeu une priorité CPU plus haute.'],
-    ['Sets the priority of the game process to High.','Met la priorité du processus du jeu sur Haute.'],
-    ['It changes the priority of the running game while active, then lets it go back.','Elle change la priorité du jeu en cours tant qu\'elle est active, puis la laisse revenir.'],
-    ['Players who keep other things running while they play.','Ceux qui laissent d\'autres choses tourner pendant qu\'ils jouent.']);
-  m('boost','fastdns',['Fast DNS','DNS rapide'],['Use a fast public DNS while you play.','Utilise un DNS public rapide pendant que tu joues.'],
-    ['Switches your DNS to Cloudflare, Google or Quad9, whichever you pick.','Passe ton DNS sur Cloudflare, Google ou Quad9, selon ton choix.'],
-    ['It needs admin rights. Your own DNS settings are saved first and put back after.','Elle demande les droits admin. Tes réglages DNS sont sauvés avant et remis après.'],
-    ['Players who want to try another DNS for game connections.','Ceux qui veulent essayer un autre DNS pour leurs connexions de jeu.']);
-  m('boost','closeapps',['Close apps while playing','Fermer des applis pendant le jeu'],['Close the apps on your list while you play.','Ferme les applis de ta liste pendant que tu joues.'],
-    ['Closes the apps from a list you make, and can reopen them when you are done.','Ferme les applis d\'une liste que tu fais, et peut les rouvrir quand tu as fini.'],
-    ['It only touches the apps you listed. You choose whether to reopen them and whether to force close.','Elle ne touche que les applis de ta liste. Tu choisis si on les rouvre et si on force la fermeture.'],
-    ['Players with heavy apps running in the background.','Ceux qui ont des applis lourdes qui tournent en arrière-plan.']);
+  m('boost','boostcpu',['Power and processor','Alimentation et processeur'],['Power plan, processor clocks and cores, USB power saving.','Plan d’alimentation, fréquences et cœurs, économie d’énergie USB.'],
+    [['High performance plan, processor clocks kept up, all cores awake, USB power saving off and high CPU priority for the game. Each line has its own switch.','Plan performances élevées, fréquences maintenues, tous les cœurs réveillés, économie USB coupée et priorité haute pour le jeu. Chaque ligne a son interrupteur.'],
+    ['Every value is saved first, changed only while you play, and put back on Back to normal, on quit and after a crash.','Chaque valeur est sauvée avant, changée seulement pendant que tu joues, et remise par Retour à la normale, à la fermeture et après un plantage.'],
+    ['Players whose frames dip when the processor slows down. Expect modest gains.','Ceux dont les images chutent quand le processeur ralentit. Les gains restent modestes.']]);
+  m('boost','boostwin',['Windows and mouse','Windows et souris'],['No mouse acceleration, no pop-ups, no background recording.','Sans accélération de souris, sans notifications, sans enregistrement en fond.'],
+    [['Mouse acceleration off, Game Mode on, background recording off, do not disturb, and pauses for Windows Update and search indexing.','Accélération de souris coupée, Mode Jeu activé, enregistrement en arrière-plan coupé, ne pas déranger, et pause de Windows Update et de l’indexation.'],
+    ['Every value is saved first, changed only while you play, and put back on Back to normal, on quit and after a crash. The two pauses need admin rights.','Chaque valeur est sauvée avant, changée seulement pendant que tu joues, et remise par Retour à la normale, à la fermeture et après un plantage. Les deux pauses demandent les droits admin.'],
+    ['Anyone who wants no interruption mid-match.','Ceux qui ne veulent aucune interruption en pleine partie.']]);
+  m('boost','boostnet',['Network and apps','Réseau et applis'],['A fast public DNS and apps closed while you play.','Un DNS public rapide et des applis fermées pendant le jeu.'],
+    [['Pick Cloudflare, Google or Quad9, and make the list of apps to close while you play.','Choisis Cloudflare, Google ou Quad9, et la liste des applis à fermer pendant que tu joues.'],
+    ['Changing the DNS needs admin rights. Your own DNS is saved first and put back. Closed apps can be reopened, and unsaved work in them is lost.','Changer le DNS demande les droits admin. Ton DNS est sauvé avant puis remis. Les applis fermées peuvent être rouvertes, et leur travail non enregistré est perdu.'],
+    ['Players with heavy apps running in the background.','Ceux qui ont des applis lourdes qui tournent en arrière-plan.']]);
 
   /* on screen */
   m('onscreen','crosshair',['Crosshair studio','Studio de viseur'],['Your own crosshair, drawn over any game.','Ton propre viseur, dessiné par-dessus n\'importe quel jeu.'],
     ['12 ready shapes and a layer editor: size, thickness, gap, colour, outline. Share yours as a code.','12 modèles prêts et un éditeur à calques : taille, épaisseur, écart, couleur, contour. Partage le tien par code.'],
     SHOWB,
     ['Players who want the same crosshair in every game.','Ceux qui veulent le même viseur dans tous les jeux.']);
-  m('onscreen','overkeys',['Keyboard overlay','Clavier à l\'écran'],['Show the keys you press on screen.','Affiche à l\'écran les touches que tu presses.'],
-    ['Shows your keyboard with press effects and colours you pick. You place and resize it.','Affiche ton clavier avec des effets d\'appui et les couleurs que tu choisis. Tu le places et le redimensionnes.'],
-    SHOWB,STREAM);
-  m('onscreen','overwasd',['WASD overlay','ZQSD / WASD à l\'écran'],['Just the four movement keys on screen.','Juste les quatre touches de déplacement à l\'écran.'],
-    ['A small overlay with only the movement keys, WASD or ZQSD.','Un petit overlay avec seulement les touches de déplacement, ZQSD ou WASD.'],
-    SHOWB,STREAM);
-  m('onscreen','overmouse',['Mouse overlay','Souris à l\'écran'],['Show your mouse buttons on screen.','Affiche les boutons de ta souris à l\'écran.'],
-    ['Shows your mouse clicks with press effects and your colours.','Affiche tes clics de souris avec des effets d\'appui et tes couleurs.'],
-    SHOWB,STREAM);
-  m('onscreen','overpad',['Controller overlay','Manette à l\'écran'],['Show your controller on screen.','Affiche ta manette à l\'écran.'],
-    ['Shows the buttons and sticks of your controller as you press them.','Affiche les boutons et les sticks de ta manette quand tu les presses.'],
-    SHOWB,STREAM);
-  m('onscreen','decorpics',['Pictures and GIFs','Images et GIF'],['Put a picture or GIF anywhere on your screen.','Place une image ou un GIF où tu veux sur l\'écran.'],
-    ['Place pictures and GIFs where you want: a logo, a reminder, a small animation.','Place des images et des GIF où tu veux : un logo, un pense-bête, une petite animation.'],
-    ['A transparent window over the game, gone when you switch it off. Your files stay where they are, FastConfig only displays them.','Une fenêtre transparente au-dessus du jeu, qui disparaît quand tu l\'éteins. Tes fichiers restent où ils sont, FastConfig ne fait que les afficher.'],
-    ['Streamers, and anyone who wants a picture on screen while they play.','Les streamers, et tous ceux qui veulent une image à l\'écran pendant qu\'ils jouent.']);
-  m('onscreen','decortext',['Text on screen','Texte à l\'écran'],['Pin a note or a label on your screen.','Épingle une note ou une étiquette sur ton écran.'],
-    ['Write some text and put it where you want it.','Écris un texte et place-le où tu veux.'],
-    ['A transparent window over the game, gone when you switch it off.','Une fenêtre transparente au-dessus du jeu, qui disparaît quand tu l\'éteins.'],
-    ['Anyone who wants a reminder in view while they play.','Ceux qui veulent un pense-bête sous les yeux pendant qu\'ils jouent.']);
+  m('onscreen','overlays',['Input overlays','Overlays de touches'],['Keyboard, WASD, mouse and controller on screen.','Clavier, ZQSD, souris et manette à l’écran.'],
+    [['Turn on the ones you want, pick their colours, then place and resize them.','Active ceux que tu veux, choisis leurs couleurs, puis place-les et redimensionne-les.'],
+    ['A transparent window over the game. Switch it off and it is gone. Some games forbid overlays, so check yours.','Une fenêtre transparente au-dessus du jeu. Tu l’éteins et elle disparaît. Certains jeux interdisent les overlays, vérifie le tien.'],
+    ['Streamers, clip makers and coaches.','Les streamers, les faiseurs de clips et les coachs.']]);
+  m('onscreen','decor',['Decor','Décor'],['Pictures, GIFs and text on your screen.','Images, GIF et texte sur ton écran.'],
+    [['Put pictures, GIFs or a line of text where you want: a logo, a reminder, a small animation.','Place des images, des GIF ou un texte où tu veux : un logo, un pense-bête, une petite animation.'],
+    ['A transparent window over the game, gone when you switch it off. Your files stay where they are.','Une fenêtre transparente au-dessus du jeu, qui disparaît quand tu l’éteins. Tes fichiers restent où ils sont.'],
+    ['Streamers, and anyone who wants something in view while they play.','Les streamers, et ceux qui veulent quelque chose sous les yeux en jouant.']]);
   m('onscreen','nowplaying',['Now playing','En cours de lecture'],['A small card with the song playing on your PC.','Une petite carte avec le morceau qui joue sur ton PC.'],
     ['Shows the track playing on your PC. Lyrics are an option.','Affiche le morceau qui joue sur ton PC. Les paroles sont une option.'],
     ['It only reads what Windows says is playing. Lyrics are off by default, and when you turn them on they come from lrclib.net.','Elle lit seulement ce que Windows indique comme lecture en cours. Les paroles sont coupées par défaut, et si tu les actives elles viennent de lrclib.net.'],
@@ -1359,8 +1265,8 @@ html:not(.has-discord) .dc{display:none}
     ['A separate shortcut, in the app folder and the Start menu. It puts the screen, colours and Fortnite settings back without opening the app.','Un raccourci à part, dans le dossier de l\'appli et le menu Démarrer. Il remet écran, couleurs et réglages Fortnite sans ouvrir l\'appli.'],
     ['It resets resolution and colours and restores Fortnite\'s original settings file from the copy kept beside it. Remove my data and quit, in Settings, does a full clean-up.','Il remet résolution et couleurs et restaure le fichier d\'origine de Fortnite depuis la copie gardée à côté. Supprimer mes données et quitter, dans les Réglages, effectue un nettoyage complet.'],
     ['Anyone with a black screen or an odd resolution.','Ceux qui ont un écran noir ou une résolution bizarre.']);
-  m('safety','updates',['Updates','Mises à jour'],['The app updates itself in one click.','L\'appli se met à jour en un clic.'],
-    ['It checks for a new version at launch and updates in one click. Versions with a known problem are flagged on this site, and serious ones update themselves.','Elle cherche une nouvelle version au lancement et se met à jour en un clic. Les versions avec un problème connu sont signalées sur ce site, et les graves se mettent à jour toutes seules.'],
+  m('safety','updates',['Updates','Mises à jour'],['The app updates itself.','L\'appli se met à jour toute seule.'],
+    ['It checks for a new version at every launch and installs it on its own. You can switch that off in Settings.','Elle cherche une nouvelle version à chaque lancement et l\'installe toute seule. Tu peux le désactiver dans les Réglages.'],
     ['It downloads a small file and the new zip from GitHub, checks the SHA-256, then replaces the app files and restarts. Your settings folder is never touched.','Elle télécharge un petit fichier et le nouveau zip sur GitHub, vérifie le SHA-256, remplace les fichiers de l\'appli et redémarre. Ton dossier de réglages n\'est jamais touché.'],
     ['Everyone who wants fixes as soon as they are released.','Tous ceux qui veulent les correctifs dès leur sortie.']);
 
