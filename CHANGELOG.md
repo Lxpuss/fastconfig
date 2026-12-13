@@ -2,6 +2,19 @@
 
 All notable changes to FastConfig. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). FastConfig is still in beta, so versions are `0.x`.
 
+## [0.9.4] - 2026-12-13
+
+### Changed
+- Fortnite and Epic Games features are now a plugin, added from the Library. Existing Fortnite users get it automatically. The plugin lives in [fastconfig-plugins](https://github.com/Lxpuss/fastconfig-plugins).
+- Simpler navigation: a fixed sidebar, one Fortnite page, one Screen and colours page, one PC boost page. A shorter first setup.
+- Rendering mode (Performance or DirectX) is chosen on Home and stays.
+
+### Fixed
+- The stretched screen, vibrance and Fortnite graphics settings no longer switch off on their own.
+- Overlays come back above the taskbar and Start menu.
+- A "What's new" window after an update.
+- Missing French texts.
+
 ## [0.9.3] - 2026-12-12
 
 New modules in this version are beta: most of them have not been tried in a real game yet.

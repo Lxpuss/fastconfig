@@ -1,8 +1,8 @@
 {
-    "version":  "0.9.3",
-    "zip":  "https://github.com/Lxpuss/fastconfig/releases/download/v0.9.3/FastConfig-0.9.3-portable.zip",
-    "sha256":  "9676bb7ae99c6b50a06866d573c837bb914cee295ee0479fa09fbdb3b295fdc2",
-    "notes":  "Clips, recording, screenshots, in-game stats, app volume, session recap, internet choice (beta).",
+    "version":  "0.9.4",
+    "zip":  "https://github.com/Lxpuss/fastconfig/releases/download/v0.9.4/FastConfig-0.9.4-portable.zip",
+    "sha256":  "33654a84a75c64484ebca4c9592be60c2ed2c7b51b03eb893d657a51afba6953",
+    "notes":  "A simpler app, Fortnite as a plugin, fixes for settings that switched off on their own (beta).",
     "flagged":  [
                     {
                         "version":  "0.9.0",
@@ -10,5 +10,19 @@
                         "severity":  "minor",
                         "fixedIn":  "0.9.1"
                     }
-                ]
+                ],
+    "releases":  [
+                     {
+                         "version":  "0.9.3",
+                         "zip":  "https://github.com/Lxpuss/fastconfig/releases/download/v0.9.3/FastConfig-0.9.3-portable.zip",
+                         "sha256":  "9676bb7ae99c6b50a06866d573c837bb914cee295ee0479fa09fbdb3b295fdc2",
+                         "notes":  "Clips, recording, screenshots, in-game stats, app volume, session recap, internet choice (beta)."
+                     },
+                     {
+                         "version":  "0.9.4",
+                         "zip":  "https://github.com/Lxpuss/fastconfig/releases/download/v0.9.4/FastConfig-0.9.4-portable.zip",
+                         "sha256":  "33654a84a75c64484ebca4c9592be60c2ed2c7b51b03eb893d657a51afba6953",
+                         "notes":  "A simpler app, Fortnite as a plugin, fixes for settings that switched off on their own (beta)."
+                     }
+                 ]
 }

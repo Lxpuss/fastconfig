@@ -30,7 +30,7 @@ A free Windows app for PC gamers: stretched resolution, crosshair, key overlays 
 
 </div>
 
-> **Beta 0.9.3.** FastConfig is still in development. Please [report any problem](https://github.com/Lxpuss/fastconfig/issues/new/choose).
+> **Beta 0.9.4.** FastConfig is still in development. Please [report any problem](https://github.com/Lxpuss/fastconfig/issues/new/choose).
 
 ## Why FastConfig
 
