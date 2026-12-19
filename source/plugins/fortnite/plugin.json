@@ -1,0 +1,11 @@
+{
+  "id": "fortnite",
+  "version": "0.9.4",
+  "name": { "en": "Fortnite", "fr": "Fortnite" },
+  "description": {
+    "en": "Fortnite graphics with your presets, rendering mode, Epic Games launch and accounts, your Fortnite keys on screen.",
+    "fr": "Graphismes Fortnite avec tes presets, mode de rendu, lancement Epic Games et comptes, tes touches Fortnite à l’écran."
+  },
+  "core": [ "FortniteGfx", "FortniteService", "FortniteSettings", "FortniteKeys", "Accounts", "Part" ],
+  "app": [ "FortnitePage", "GraphicsPanel", "AccountsPage", "FirstRunSteps" ]
+}

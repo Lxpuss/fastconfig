@@ -1,0 +1,38 @@
+{
+  "version": "0.9.4",
+  "date": "2026-12-13",
+  "items": [
+    {
+      "title": "Fortnite is a plugin now.",
+      "text": "It is in the Library. If you use it, FastConfig installs it for you. Settings are kept."
+    },
+    {
+      "title": "A simpler sidebar.",
+      "text": "Home, your game, Screen and colours, On screen, PC boost. The Library adds the rest."
+    },
+    {
+      "title": "One Fortnite page.",
+      "text": "Rendering mode, FPS, quality and window together. Leave as is = not touched."
+    },
+    {
+      "title": "One switch: With Activate.",
+      "text": "On screen modules: With Activate, Always or No. No more On Home heart."
+    },
+    {
+      "title": "Rendering mode and play on Home.",
+      "text": "Performance or DirectX stays chosen. With Launch after Activate, one button does both."
+    },
+    {
+      "title": "Nothing switches off by itself.",
+      "text": "Stretch and vibrance are put back. Only an automatic Activate is undone."
+    },
+    {
+      "title": "Shorter first setup.",
+      "text": "Six steps. Settings are in a new order."
+    },
+    {
+      "title": "Automatic is on Home.",
+      "text": "Both switches at the top. Home also says Active, or waiting for the game to close."
+    }
+  ]
+}

@@ -1,0 +1,398 @@
+[
+  {
+    "id": "fortnite",
+    "name": "Fortnite",
+    "processNames": [
+      "FortniteClient-Win64-Shipping.exe"
+    ],
+    "confirmed": true,
+    "block": [
+      "crosshair",
+      "inputOverlay",
+      "otherOverlays"
+    ],
+    "warn": [
+      "colors",
+      "stretched",
+      "configEdit",
+      "quickMenu",
+      "boost"
+    ],
+    "warning": "Epic has not approved these features, and its ranked and tournament modes force a 16:9 picture.",
+    "sources": [
+      "https://legal.epicgames.com/epicgames/tos?lang=en-US",
+      "https://legal.epicgames.com/epicgames/community-rules?lang=en-US",
+      "https://www.epicgames.com/help/en-US/c-202300000001636/c-202300000001722/a202300000017571",
+      "https://www.fortnite.com/competitive/rules-guidelines/rules-library/fortnite-championship-series-fncs-2026-official-rules"
+    ]
+  },
+  {
+    "id": "valorant",
+    "name": "Valorant",
+    "processNames": [
+      "VALORANT-Win64-Shipping.exe"
+    ],
+    "confirmed": true,
+    "block": [
+      "crosshair",
+      "inputOverlay",
+      "otherOverlays"
+    ],
+    "warn": [
+      "colors",
+      "stretched",
+      "configEdit",
+      "quickMenu",
+      "boost"
+    ],
+    "warning": "Riot has not approved these features and has removed a stretched-view trick from Valorant.",
+    "sources": [
+      "https://www.riotgames.com/en/terms-of-service",
+      "https://support.riotgames.com/en-us/riot/events/third-party-applications",
+      "https://developer.riotgames.com/docs/valorant",
+      "https://support.riotgames.com/en-us/valorant/support-tools/supported-resolutions-in-valorant",
+      "https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-9-09/",
+      "https://support.riotgames.com/en-us/riot/performance/game-memory-access-removed-for-third-party-apps",
+      "https://support.riotgames.com/en-us/riot/security/configure-your-firewall"
+    ]
+  },
+  {
+    "id": "cs2",
+    "name": "Counter-Strike 2",
+    "processNames": [
+      "cs2.exe"
+    ],
+    "confirmed": true,
+    "block": [
+      "crosshair",
+      "inputOverlay",
+      "otherOverlays"
+    ],
+    "warn": [
+      "colors",
+      "stretched",
+      "configEdit",
+      "quickMenu",
+      "boost"
+    ],
+    "warning": "Valve has not approved these features, and FACEIT or tournaments may have stricter rules.",
+    "sources": [
+      "https://help.steampowered.com/en/faqs/view/09A0-4879-4353-EF95",
+      "https://store.steampowered.com/subscriber_agreement/english/",
+      "https://developer.valvesoftware.com/wiki/Counter-Strike_2/Dedicated_Servers"
+    ]
+  },
+  {
+    "id": "apex",
+    "name": "Apex Legends",
+    "processNames": [
+      "r5apex.exe"
+    ],
+    "confirmed": true,
+    "block": [
+      "crosshair",
+      "inputOverlay",
+      "otherOverlays"
+    ],
+    "warn": [
+      "colors",
+      "stretched",
+      "configEdit",
+      "quickMenu",
+      "boost"
+    ],
+    "warning": "EA bans unauthorised programs that change the game experience and has not approved these features.",
+    "sources": [
+      "https://www.ea.com/legal/user-agreement",
+      "https://help.ea.com/en/articles/apex-legends/play-by-the-rules/",
+      "https://help.ea.com/en/articles/apex-legends/error-codes/",
+      "https://www.ea.com/games/apex-legends/apex-legends/news/javelin-anticheat-announcement",
+      "https://algs.ea.com/year-5-rules.pdf"
+    ]
+  },
+  {
+    "id": "cod",
+    "name": "Call of Duty",
+    "processNames": [],
+    "block": [
+      "crosshair",
+      "inputOverlay",
+      "otherOverlays"
+    ],
+    "warn": [
+      "colors",
+      "stretched",
+      "configEdit",
+      "quickMenu",
+      "boost"
+    ],
+    "warning": "Activision bans unauthorised software, and its anti-cheat watches the apps running while you play.",
+    "sources": [
+      "https://support.activision.com/articles/call-of-duty-security-and-enforcement-policy",
+      "https://www.activision.com/legal/terms-of-use",
+      "https://www.callofduty.com/values"
+    ]
+  },
+  {
+    "id": "r6",
+    "name": "Rainbow Six Siege",
+    "processNames": [],
+    "block": [
+      "crosshair",
+      "inputOverlay",
+      "otherOverlays"
+    ],
+    "warn": [
+      "colors",
+      "stretched",
+      "configEdit",
+      "quickMenu",
+      "boost"
+    ],
+    "warning": "Ubisoft bans unauthorised tools and macros and has not approved these features.",
+    "sources": [
+      "https://www.ubisoft.com/en-us/game/rainbow-six/siege/news-updates/4h4MEtQwhxnOtNrH6KGMi2/rainbow-six-siege-code-of-conduct",
+      "https://www.ubisoft.com/legal/documents/termsofuse/en-INTL",
+      "https://www.ubisoft.com/en-us/game/rainbow-six/siege/news-updates/1JLAM9uc3HwK5N04IgR5pI/r6-shieldguard-antitoxicity-y10s2-update"
+    ]
+  },
+  {
+    "id": "overwatch2",
+    "name": "Overwatch 2",
+    "processNames": [],
+    "block": [
+      "crosshair",
+      "inputOverlay",
+      "otherOverlays"
+    ],
+    "warn": [
+      "colors",
+      "stretched",
+      "configEdit",
+      "quickMenu",
+      "boost"
+    ],
+    "warning": "Blizzard does not support third-party overlays and bans tools that give an advantage.",
+    "sources": [
+      "https://www.blizzard.com/en-us/legal/fba4d00f-c7e4-4883-b8b9-1b4500a402ea/blizzard-end-user-license-agreement",
+      "https://www.blizzard.com/en-us/legal/simple/cd5930c0-2784-420c-a23d-1e0d6ff8599b/anti-cheating-agreement",
+      "https://us.forums.blizzard.com/en/overwatch/t/does-a-custom-crosshair-violate-any-rules-of-the-game/217990"
+    ]
+  },
+  {
+    "id": "pubg",
+    "name": "PUBG",
+    "processNames": [],
+    "block": [
+      "crosshair",
+      "inputOverlay",
+      "otherOverlays",
+      "configEdit"
+    ],
+    "warn": [
+      "colors",
+      "stretched",
+      "quickMenu",
+      "boost"
+    ],
+    "warning": "PUBG forbids editing .ini files and bans unauthorised programs that may affect gameplay.",
+    "sources": [
+      "https://pubg.com/en/clause/rules_of_conduct",
+      "https://www.pubg.com/en/clause/term_of_service",
+      "https://pubg.com/en/news/10338?category=dev_notes"
+    ]
+  },
+  {
+    "id": "rocketleague",
+    "name": "Rocket League",
+    "processNames": [],
+    "block": [
+      "crosshair",
+      "inputOverlay",
+      "otherOverlays"
+    ],
+    "warn": [
+      "colors",
+      "stretched",
+      "configEdit",
+      "quickMenu",
+      "boost"
+    ],
+    "warning": "Rocket League uses Easy Anti-Cheat and has not approved these features.",
+    "sources": [
+      "https://www.rocketleague.com/news/easy-anti-cheat-comes-to-rocket-league-on-pc-today",
+      "https://www.rocketleague.com/code-of-conduct",
+      "https://legal.epicgames.com/epicgames/tos?lang=en-US"
+    ]
+  },
+  {
+    "id": "lol",
+    "name": "League of Legends",
+    "processNames": [
+      "League of Legends.exe"
+    ],
+    "confirmed": true,
+    "block": [
+      "crosshair",
+      "inputOverlay",
+      "otherOverlays"
+    ],
+    "warn": [
+      "colors",
+      "stretched",
+      "configEdit",
+      "quickMenu",
+      "boost"
+    ],
+    "warning": "Riot has not approved these features and does not accept apps that give players an advantage.",
+    "sources": [
+      "https://www.riotgames.com/en/terms-of-service",
+      "https://support.riotgames.com/en-us/riot/events/third-party-applications",
+      "https://developer.riotgames.com/docs/lol",
+      "https://support.riotgames.com/en-us/riot/security/configure-your-firewall"
+    ]
+  },
+  {
+    "id": "marvelrivals",
+    "name": "Marvel Rivals",
+    "processNames": [
+      "Marvel-Win64-Shipping.exe"
+    ],
+    "confirmed": true,
+    "block": [
+      "crosshair",
+      "inputOverlay",
+      "otherOverlays",
+      "configEdit"
+    ],
+    "warn": [
+      "colors",
+      "stretched",
+      "quickMenu",
+      "boost"
+    ],
+    "warning": "Marvel Rivals forbids editing graphics .ini files and bans third-party plugins while the game runs.",
+    "sources": [
+      "https://www.marvelrivals.com/guide/20250226/41348_1214569.html",
+      "https://www.marvelrivals.com/announcements/20261015/40955_1316797.html",
+      "https://www.marvelrivals.com/announcements/20260525/40955_1301465.html",
+      "https://protocol.unisdk.easebar.com/release/latest_v487.html",
+      "https://www.marvelrivals.com/guide/20241201/41348_1197223.html"
+    ]
+  },
+  {
+    "id": "thefinals",
+    "name": "THE FINALS",
+    "processNames": [],
+    "block": [
+      "crosshair",
+      "inputOverlay",
+      "otherOverlays",
+      "quickMenu"
+    ],
+    "warn": [
+      "colors",
+      "stretched",
+      "configEdit",
+      "boost"
+    ],
+    "warning": "THE FINALS forbids third-party overlays and may refuse to start while one is running.",
+    "sources": [
+      "https://www.reachthefinals.com/patchnotes/11-00",
+      "https://id.embark.games/the-finals/support/faq/200-ban-enforcement-policy",
+      "https://m.nexon.com/terms/825"
+    ]
+  },
+  {
+    "id": "tarkov",
+    "name": "Escape from Tarkov",
+    "processNames": [],
+    "block": [
+      "crosshair",
+      "inputOverlay",
+      "otherOverlays"
+    ],
+    "warn": [
+      "colors",
+      "stretched",
+      "configEdit",
+      "quickMenu",
+      "boost"
+    ],
+    "warning": "Escape from Tarkov forbids unapproved software that makes the game easier.",
+    "sources": [
+      "https://www.escapefromtarkov.com/legals/license_agreement",
+      "https://forum.escapefromtarkov.com/topic/157871-regarding-third-party-software/",
+      "https://insider-gaming.com/tarkov-devs-block-filters/"
+    ]
+  },
+  {
+    "id": "rust",
+    "name": "Rust",
+    "processNames": [
+      "RustClient.exe"
+    ],
+    "confirmed": true,
+    "block": [
+      "inputOverlay",
+      "otherOverlays"
+    ],
+    "warn": [
+      "colors",
+      "stretched",
+      "configEdit",
+      "quickMenu",
+      "boost"
+    ],
+    "warning": "Facepunch says third-party crosshairs are allowed, but it has not approved the other features.",
+    "sources": [
+      "https://support.facepunchstudios.com/hc/en-us/articles/6142365522577-Can-I-use-third-party-crosshairs-in-Rust",
+      "https://support.facepunchstudios.com/hc/en-us/articles/24444483513373-Failed-to-initialize-Reshade",
+      "https://facepunch.com/legal/tos",
+      "https://wiki.facepunch.com/rust/FAQ_and_Troubleshooting"
+    ]
+  },
+  {
+    "id": "minecraft",
+    "name": "Minecraft",
+    "processNames": [],
+    "block": [],
+    "warn": [
+      "crosshair",
+      "inputOverlay",
+      "otherOverlays",
+      "colors",
+      "stretched",
+      "configEdit",
+      "quickMenu",
+      "boost"
+    ],
+    "warning": "Rules depend on the server, and Hypixel treats modifications it does not list as not allowed.",
+    "sources": [
+      "https://www.minecraft.net/en-us/eula",
+      "https://support.hypixel.net/hc/en-us/articles/6472550754962-Hypixel-Allowed-Modifications"
+    ]
+  },
+  {
+    "id": "roblox",
+    "name": "Roblox",
+    "processNames": [],
+    "block": [],
+    "warn": [
+      "crosshair",
+      "inputOverlay",
+      "otherOverlays",
+      "colors",
+      "stretched",
+      "configEdit",
+      "quickMenu",
+      "boost"
+    ],
+    "warning": "Roblox bans cheating and has not approved these features.",
+    "sources": [
+      "https://about.roblox.com/community-standards",
+      "https://devforum.roblox.com/t/an-update-on-automated-action-against-modified-clients/3640609",
+      "https://devforum.roblox.com/t/allowlist-for-local-client-configuration-via-fast-flags/3966569"
+    ]
+  }
+]

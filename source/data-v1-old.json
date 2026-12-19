@@ -1,0 +1,48 @@
+{
+  "version": 2,
+  "presets": [
+    { "name": "Mine", "res": "1440x1080", "bri": 5, "con": 110, "gam": 120, "gq": 1, "g3d": 80, "gfps": 240, "mStretch": true, "mColors": true, "mGfx": true, "mBoost": false, "game": "" },
+    { "name": "Other", "res": "1680x1050", "gq": 3, "mStretch": false, "mColors": true, "mGfx": false, "game": "" }
+  ],
+  "macros": [],
+  "snapshot": null,
+  "working": { "name": "Mine", "res": "1440x1080", "bri": 5, "con": 110, "gam": 120, "gq": 1, "g3d": 80, "gfps": 240, "mStretch": true, "mColors": true, "mGfx": true, "mCross": true },
+  "state": { "active": false },
+  "settings": {
+    "launchAfter": false,
+    "stretch": false,
+    "closeToTray": false,
+    "autoRevert": true,
+    "launchDelay": 7,
+    "streamOverlays": false,
+    "launchAccount": "acc1",
+    "startWithWindows": true,
+    "startOnGame": false,
+    "autoDetectGame": false,
+    "lastPreset": "Mine",
+    "boostCores": true,
+    "optHistory": true,
+    "extraOverlays": true,
+    "extraCrosshair": true,
+    "extraPerf": true,
+    "uiRevision2": true,
+    "autoSwitchV1": true,
+    "firstRunDone": true,
+    "games": [ "fortnite" ],
+    "activeGame": "fortnite",
+    "gamesVersion": 1,
+    "presetsVersion": 1,
+    "gameProfiles": [
+      { "id": "fortnite", "name": "Fortnite", "path": "", "preset": "Mine", "mStretch": true, "mColors": true, "mGfx": true, "modules": [ "crosshair", "overlays" ] }
+    ],
+    "modulesVersion": 3,
+    "modulesOn": [ "overlays", "optimization", "crosshair" ],
+    "modulesOff": [ "stats" ],
+    "modulesFav": [ "screen", "game", "crosshair", "optimization", "controller" ],
+    "modulesActive": [ "crosshair", "optimization" ],
+    "modulesMemo": { "overlays": [ "wasd" ], "optimization": { "boostCores": true } },
+    "modulesSeen": [ "stats", "optimization" ],
+    "menuOrder": [ "screen", "game", "controller", "crosshair", "optimization" ],
+    "activateModules": [ "crosshair" ]
+  }
+}
