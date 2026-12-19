@@ -3,371 +3,298 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FastConfig: your whole gaming setup, one button</title>
-<meta name="description" content="FastConfig is a free Windows app for PC gamers. One button applies your stretched resolution, colours, crosshair and key overlays; another restores everything. Beta.">
+<title>FastConfig: apply and restore your game setup (free Windows beta)</title>
+<meta name="description" content="FastConfig is a free Windows app for PC gamers. One button applies a stretched resolution, screen colours, a crosshair and key overlays; another puts everything back. Beta.">
 <meta name="theme-color" content="#0d0e0c">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FastConfig">
-<meta property="og:title" content="FastConfig: one button, your whole setup">
-<meta property="og:description" content="A free Windows app for PC gamers. One button applies your stretched screen, colours, crosshair, key overlays and PC boost. Another restores everything.">
+<meta property="og:title" content="FastConfig, a free Windows app to apply and restore your game setup">
+<meta property="og:description" content="Free beta for Windows. Applies a stretched screen, colours, a crosshair, key overlays and PC options, and restores them afterwards.">
 <meta property="og:url" content="https://lxpuss.github.io/fastconfig/">
 <meta property="og:image" content="https://lxpuss.github.io/fastconfig/img/og.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="FastConfig: one button, your whole setup">
-<meta name="twitter:description" content="A free Windows app for PC gamers. Stretched screen, crosshair, key overlays and PC boost with one button.">
+<meta name="twitter:title" content="FastConfig, a free Windows app to apply and restore your game setup">
+<meta name="twitter:description" content="Free beta for Windows. Applies a stretched screen, crosshair, key overlays and PC options, and restores them afterwards.">
 <meta name="twitter:image" content="https://lxpuss.github.io/fastconfig/img/og.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
 :root{
-  --bg:#101110; --bg2:#141513; --panel:#1a1b19; --panel2:#222420; --line:#2e302b; --line2:#3d4038;
-  --text:#eceee7; --muted:#aeb2a6; --accent:#BEF02E; --accent2:#d6f26e; --ink:#11140a; --warn:#ffb45a; --red:#ff6b6b;
-  --max:1160px;
+  --bg:#101110; --bg2:#141513; --panel:#1a1b19; --panel2:#222420; --line:#2e302b; --line2:#42453d;
+  --text:#eceee7; --muted:#b0b4a8; --accent:#BEF02E; --accent2:#d6f26e; --ink:#11140a; --warn:#ffb45a; --red:#ff7a7a;
+  --max:1080px;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:72px;
   --head:"Bahnschrift","Segoe UI Variable Display","Segoe UI","Helvetica Neue",Arial,sans-serif;
-  --disp:"Bahnschrift SemiBold Condensed","Bahnschrift Condensed","Bahnschrift","Segoe UI Variable Display","Segoe UI","Helvetica Neue",Arial,sans-serif;
   --body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.62 var(--body);-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:var(--accent);text-underline-offset:3px}
 a:hover{color:var(--accent2)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--s5)}
 .skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:var(--ink);padding:8px 14px;z-index:100;font-weight:700}
 .skip:focus{left:8px}
 html[lang="en"] [lang="fr"],html[lang="fr"] [lang="en"]{display:none!important}
 [hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-h1,h2,h3,h4{font-family:var(--head);font-style:italic;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
-h1,h2{font-family:var(--disp);letter-spacing:-.01em}
-h1{font-size:clamp(40px,4.7vw,66px);line-height:1.02}
-h1 em{display:block;color:var(--accent);font-style:inherit}
-h2{font-size:clamp(34px,4.8vw,56px)}
-h3{font-size:21px;line-height:1.2}
-p{margin:0 0 14px}
+h1,h2,h3,h4{font-family:var(--head);font-weight:700;line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.15}
+h2{font-size:clamp(26px,3vw,34px)}
+h3{font-size:19px}
+p{margin:0 0 var(--s3)}
 .muted{color:var(--muted)}
-.tag{display:inline-block;font:700 12px/1 var(--head);font-style:normal;letter-spacing:.14em;text-transform:uppercase;background:var(--accent);color:var(--ink);padding:6px 14px 6px 9px;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%);margin-bottom:16px}
-.tag.w{background:var(--warn)}
-code,kbd{font:600 .88em ui-monospace,Consolas,monospace;background:#0b0c0b;border:1px solid var(--line);padding:1px 6px;color:#dfe6c8;word-break:break-word}
-.sec{padding:clamp(60px,8.5vw,104px) 0}
-.alt{background:var(--bg2);border-block:2px solid var(--line)}
-.shead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px 60px;align-items:end;margin-bottom:clamp(28px,4vw,46px)}
-.shead p{margin:0;color:var(--muted);font-size:17px;max-width:34em}
+code,kbd{font:600 .88em ui-monospace,Consolas,monospace;background:#0b0c0b;border:1px solid var(--line);border-radius:3px;padding:1px 6px;color:#dfe6c8;word-break:break-word}
+.sec{padding:var(--s8) 0}
+.alt{background:var(--bg2);border-block:1px solid var(--line)}
+.shead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s4) var(--s7);align-items:end;margin-bottom:var(--s6)}
+.shead p{margin:0;color:var(--muted);max-width:34em}
 
-/* skewed buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 30px;border:0;cursor:pointer;font:700 17px var(--head);font-style:italic;text-decoration:none;transform:skewX(-9deg);transition:transform .12s,background .12s,box-shadow .12s}
-.btn>span{display:inline-block;transform:skewX(9deg)}
-.btn svg{width:20px;height:20px;flex:none;transform:skewX(9deg)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:44px;padding:0 var(--s5);border:1px solid transparent;border-radius:6px;cursor:pointer;font:600 16px var(--head);text-decoration:none}
+.btn svg{width:18px;height:18px;flex:none}
 .btn.primary,.btn.primary:hover{color:var(--ink)}
-.btn.primary{background:var(--accent);box-shadow:6px 6px 0 #4b5a14}
-.btn.primary:hover{background:var(--accent2);transform:skewX(-9deg) translate(-2px,-2px);box-shadow:8px 8px 0 #4b5a14}
-.btn.primary:active{transform:skewX(-9deg) translate(3px,3px);box-shadow:2px 2px 0 #4b5a14}
+.btn.primary{background:var(--accent)}
+.btn.primary:hover{background:var(--accent2)}
 .btn.ghost,.btn.ghost:hover{color:var(--text)}
-.btn.ghost{background:var(--panel2);box-shadow:6px 6px 0 #0a0b0a}
-.btn.ghost:hover{background:#2c2e29}
-.btn.kofi,.btn.kofi:hover{color:#1d0606}
-.btn.kofi{background:var(--red);box-shadow:6px 6px 0 #6a2525}
-.btn.kofi:hover{background:#ff8585;transform:skewX(-9deg) translate(-2px,-2px)}
-.btn.small{min-height:42px;padding:0 20px;font-size:15px;box-shadow:4px 4px 0 #0a0b0a}
-.btn.small.primary{box-shadow:4px 4px 0 #4b5a14}
-.btn.small svg{width:17px;height:17px}
+.btn.ghost{background:transparent;border-color:var(--line2)}
+.btn.ghost:hover{background:var(--panel2)}
+.btn.small{min-height:36px;padding:0 var(--s4);font-size:15px}
+.btn.small svg{width:16px;height:16px}
 
-/* header: lime rule */
-header.top{position:sticky;top:0;z-index:50;background:#101110;border-bottom:2px solid var(--accent)}
-.bar{display:flex;align-items:center;gap:14px;min-height:58px}
-.brand{display:flex;align-items:center;gap:9px;color:var(--text);text-decoration:none;font:700 20px var(--head);font-style:italic}
+/* header */
+header.top{position:sticky;top:0;z-index:50;background:#101110;border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:var(--s4);min-height:56px}
+.brand{display:flex;align-items:center;gap:var(--s2);color:var(--text);text-decoration:none;font:700 19px var(--head)}
 .brand:hover{color:var(--text)}
-.brand svg{width:28px;height:28px;flex:none}
-.beta{font:700 11px/1 var(--head);letter-spacing:.12em;color:var(--ink);background:var(--warn);padding:5px 8px;transform:skewX(-9deg)}
-nav.menu{margin-left:auto;display:flex;gap:2px;align-items:center}
-nav.menu a{color:var(--muted);text-decoration:none;padding:8px 9px;font-size:15px;font-weight:600;position:relative;white-space:nowrap}
-nav.menu a:hover{color:var(--text)}
-nav.menu a[aria-current="true"]{color:var(--text)}
-nav.menu a[aria-current="true"]::after{content:"";position:absolute;left:10px;right:10px;bottom:1px;height:3px;background:var(--accent);transform:skewX(-20deg)}
-.lang{display:flex;margin-left:8px}
-.lang button{background:var(--panel2);border:0;color:var(--muted);font:700 13px var(--body);padding:7px 11px;cursor:pointer;min-width:40px;transform:skewX(-9deg)}
-.lang button+button{margin-left:2px}
-.lang button span{display:inline-block;transform:skewX(9deg)}
+.brand svg{width:26px;height:26px;flex:none}
+.beta{font:600 12px/1 var(--head);color:var(--warn);border:1px solid #6e4c1c;border-radius:4px;padding:4px 7px}
+nav.menu{margin-left:auto;display:flex;gap:var(--s1);align-items:center}
+nav.menu a{color:var(--muted);text-decoration:none;padding:var(--s2);font-size:15px;white-space:nowrap}
+nav.menu a:hover,nav.menu a[aria-current="true"]{color:var(--text)}
+nav.menu a[aria-current="true"]{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:8px}
+.lang{display:flex;gap:var(--s1)}
+.lang button{background:transparent;border:1px solid var(--line2);border-radius:4px;color:var(--muted);font:600 13px var(--body);padding:5px 10px;cursor:pointer;min-width:38px}
 .lang button:hover{color:var(--text)}
-.lang button[aria-pressed="true"]{background:var(--accent);color:var(--ink)}
+.lang button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--ink)}
 
 /* hero */
-.hero{padding:clamp(40px,6vw,76px) 0 0;position:relative;overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.15fr);gap:clamp(32px,5vw,64px);align-items:center}
-.hero .sub{font-size:19px;color:var(--muted);max-width:30em;margin:22px 0 28px}
-.cta{display:flex;flex-wrap:wrap;gap:18px 24px;align-items:center}
-.cta .alt2{font-weight:600}
-.fine{margin:18px 0 0;font-size:14.5px;color:var(--muted);max-width:38em}
+.hero{padding:var(--s8) 0 var(--s7)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:var(--s7);align-items:center}
+.hero .sub{font-size:18px;color:var(--muted);max-width:30em;margin:var(--s4) 0 var(--s5)}
+.cta{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s5);align-items:center}
+.fine{margin:var(--s4) 0 0;font-size:14.5px;color:var(--muted);max-width:38em}
 .fine b{color:var(--text)}
-.hero-shot{position:relative;padding:0 20px 56px 0}
-.frame{--r:0deg;background:var(--panel);border:2px solid #000;box-shadow:14px 14px 0 var(--accent);overflow:hidden;transform:rotate(var(--r))}
-.frame .bar-t{display:flex;align-items:center;gap:8px;height:30px;padding:0 12px;background:#0b0c0b;border-bottom:2px solid #000;font:600 12px var(--body);color:var(--muted)}
-.frame .bar-t i{width:10px;height:10px;background:var(--accent);transform:skewX(-9deg)}
-.ph{position:relative;aspect-ratio:3/2;background:#0a0b09;overflow:hidden}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top}
-.hero-shot .frame.mini{--r:0deg;position:absolute;left:-30px;bottom:0;width:44%;box-shadow:8px 8px 0 #000}
-.hero-shot .frame{animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards}
-.hero-shot .frame.mini{animation-delay:.18s}
-@keyframes rise{from{opacity:0;transform:translateY(22px) rotate(var(--r))}}
-.strip{background:var(--accent);color:var(--ink);margin:clamp(40px,6vw,64px) 0 24px}
-.strip ul{list-style:none;margin-block:0;padding-block:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 18px;font:700 14px var(--head)}
-.strip li{display:flex;align-items:center;gap:10px}
-.strip li::before{content:"";width:12px;height:8px;background:var(--ink);transform:skewX(-20deg);flex:none}
-.news{background:var(--bg);padding:0 0 clamp(8px,2vw,20px)}
-.news .wrap>div{border:2px solid var(--line);border-left:6px solid var(--accent);background:var(--panel);padding:16px 22px;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;justify-content:space-between}
+.shot{border:1px solid var(--line2);border-radius:8px;overflow:hidden;background:#0a0b09}
+.shot img{width:100%;height:auto}
+.news{padding:0 0 var(--s6)}
+.news .wrap>div{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:var(--s3) 0;display:flex;flex-wrap:wrap;gap:var(--s1) var(--s5);align-items:baseline;justify-content:space-between}
 .news p{margin:0;font-size:15.5px;max-width:52em}
-.news b{font:700 17px var(--head);font-style:italic}
 
-/* what it does: hard cards */
-.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
-.t{background:var(--panel);border:2px solid var(--line);overflow:hidden;display:flex;flex-direction:column;grid-column:span 2;transition:border-color .15s,transform .15s}
-.t:hover{border-color:#5a6a1c;transform:translateY(-2px)}
-.t .ph{border-bottom:2px solid var(--line)}
-.t .tx{padding:20px 22px 24px;flex:1}
-.t h3{margin-bottom:8px}
-.t p{margin:0;color:var(--muted);font-size:15.5px;max-width:34em}
-.t.w4{grid-column:span 4}
-.t.w6{grid-column:span 6}
-.t.row{flex-direction:row}
-.t.row .ph{flex:0 0 56%;aspect-ratio:auto;min-height:250px;border-bottom:0;border-right:2px solid var(--line)}
-.t.row.rev{flex-direction:row-reverse}
-.t.row.rev .ph{border-right:0;border-left:2px solid var(--line)}
-.t.row .tx{display:flex;flex-direction:column;justify-content:center;padding:28px}
-.t.row h3{font-size:28px}
-.t.lime{background:var(--accent);border-color:#000;color:var(--ink)}
-.t.lime p{color:#2a3310}
-.t.lime .ph{border-color:#0004}
-.t.lime:hover{border-color:#000}
-.tnote{margin:22px 0 0;color:var(--muted);font-size:15px;max-width:50em}
+/* features */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s5)}
+.t .shot{margin-bottom:var(--s3)}
+.t h3{margin-bottom:var(--s1)}
+.t p{margin:0;color:var(--muted);font-size:15.5px}
+.tnote{margin:var(--s5) 0 0;color:var(--muted);font-size:15px;max-width:50em}
 
 /* modules */
-.mtools{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center;margin:0 0 14px}
+.mtools{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;margin:var(--s5) 0 var(--s3)}
 .msearch{flex:1 1 260px;max-width:380px}
-.msearch input{width:100%;min-height:46px;background:var(--panel);border:2px solid var(--line2);color:var(--text);padding:0 14px;font:600 15px var(--body);transition:border-color .15s}
+.msearch input{width:100%;min-height:42px;background:var(--panel);border:1px solid var(--line2);border-radius:6px;color:var(--text);padding:0 var(--s3);font:15px var(--body)}
 .msearch input::placeholder{color:#8f9485;opacity:1}
-.msearch input:hover{border-color:#5b6050}
-.msearch input:focus-visible{border-color:var(--accent);outline:3px solid #BEF02E55;outline-offset:0}
-.tbtn{min-height:46px;padding:0 16px;background:var(--panel2);color:var(--text);border:2px solid var(--line2);font:700 14px var(--body);cursor:pointer;transition:background .15s}
-.tbtn:hover{background:#2c2e29}
+.msearch input:focus-visible{border-color:var(--accent);outline:2px solid #BEF02E55;outline-offset:0}
+.tbtn{min-height:42px;padding:0 var(--s4);background:transparent;color:var(--text);border:1px solid var(--line2);border-radius:6px;font:600 14px var(--body);cursor:pointer}
+.tbtn:hover{background:var(--panel2)}
 .mcount{margin:0 0 0 auto;font-size:14px;color:var(--muted)}
-.chips{display:flex;flex-wrap:wrap;gap:8px 10px;margin:0 0 6px;padding:0;list-style:none}
-.chip{background:var(--panel2);color:var(--text);border:0;min-height:40px;padding:0 15px;font:700 14px var(--body);cursor:pointer;transform:skewX(-9deg);transition:background .12s}
-.chip>span{display:inline-block;transform:skewX(9deg)}
-.chip:hover{background:#2f322b}
-.chip[aria-pressed="true"]{background:var(--accent);color:var(--ink)}
-.chip small{font-weight:600;opacity:.65;margin-left:6px}
-.starter{margin:18px 0 0;border:2px solid var(--accent);background:#161a0e;padding:14px 18px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
-.starter b{font:700 19px var(--head);font-style:italic;color:var(--accent);margin-right:6px}
+.chips{display:flex;flex-wrap:wrap;gap:var(--s2);margin:0;padding:0;list-style:none}
+.chip{background:transparent;color:var(--text);border:1px solid var(--line2);border-radius:999px;min-height:34px;padding:0 var(--s3);font:600 14px var(--body);cursor:pointer}
+.chip:hover{background:var(--panel2)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+.chip small{font-weight:600;opacity:.7;margin-left:6px}
+.starter{margin:var(--s4) 0 0;border-left:3px solid var(--accent);padding:var(--s1) var(--s4);display:flex;flex-wrap:wrap;gap:var(--s2) var(--s3);align-items:center}
+.starter b{margin-right:var(--s1)}
 .starter small{flex-basis:100%;color:var(--muted);font-size:14px}
-.chipl{display:inline-block;background:var(--panel2);color:var(--text);text-decoration:none;font:700 14px var(--body);padding:8px 14px;border-left:3px solid var(--accent);transform:skewX(-9deg)}
-.chipl>span{display:inline-block;transform:skewX(9deg)}
-.chipl:hover{background:#2f322b;color:var(--text)}
-.mgroup{margin-top:48px}
-.mgh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;border-bottom:2px solid var(--line);padding-bottom:12px;margin-bottom:18px}
-.mgh h3{font-size:clamp(26px,3vw,34px)}
-.mgh .gc{font:700 13px var(--head);color:var(--ink);background:var(--accent);padding:3px 10px;font-style:italic;transform:skewX(-9deg)}
-.mgh p{flex-basis:100%;margin:4px 0 0;color:var(--muted);font-size:15.5px;max-width:52em}
-.mlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
-details.mod{background:var(--panel);border:2px solid var(--line);position:relative;transition:border-color .15s,transform .15s}
-details.mod:hover{border-color:#5a6a1c}
-details.mod[open]{grid-column:1/-1;border-color:var(--accent);box-shadow:8px 8px 0 #000a}
+.chipl{display:inline-block;border:1px solid var(--line2);border-radius:6px;color:var(--text);text-decoration:none;font:600 14px var(--body);padding:5px 12px}
+.chipl:hover{background:var(--panel2);color:var(--text)}
+.mgroup{margin-top:var(--s7)}
+.mgh{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s1) var(--s3);border-bottom:1px solid var(--line);padding-bottom:var(--s3);margin-bottom:var(--s4)}
+.mgh h3{font-size:22px}
+.mgh .gc{font:600 13px var(--body);color:var(--muted)}
+.mgh p{flex-basis:100%;margin:var(--s1) 0 0;color:var(--muted);font-size:15px;max-width:52em}
+.mlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:var(--s4)}
+details.mod{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+details.mod:hover{border-color:var(--line2)}
+details.mod[open]{grid-column:1/-1;border-color:var(--accent)}
 details.mod:target{border-color:var(--accent)}
 details.mod>summary{display:flex;flex-direction:column;cursor:pointer;list-style:none;position:relative}
 details.mod>summary::-webkit-details-marker{display:none}
-details.mod>summary:focus-visible{outline-offset:-5px}
-details.mod>summary::after{content:"+";position:absolute;right:10px;top:10px;width:30px;height:30px;display:grid;place-items:center;background:var(--accent);color:var(--ink);font:700 22px/1 var(--head);transform:skewX(-9deg);z-index:2}
+details.mod>summary:focus-visible{outline-offset:-4px}
+details.mod>summary::after{content:"+";position:absolute;right:var(--s3);top:var(--s3);width:26px;height:26px;display:grid;place-items:center;background:#101110e6;border:1px solid var(--line2);border-radius:4px;color:var(--text);font:600 18px/1 var(--head);z-index:2}
 details.mod[open]>summary::after{content:"\2212"}
-.mt{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0b0c0b;border-bottom:2px solid var(--line)}
+.mt{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0b0c0b;border-bottom:1px solid var(--line)}
 .mt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.mt .pt{position:absolute;inset:10px;border:2px solid var(--accent);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;padding:8px;background:repeating-linear-gradient(-45deg,#12140e 0 10px,#0e100b 10px 20px);overflow:hidden}
-.mt .pt b{font:700 clamp(40px,6vw,64px)/1 var(--disp);font-style:italic;color:var(--accent)}
-.mt .pt>span{font:600 13px/1.2 var(--body);color:var(--muted);max-width:100%;overflow-wrap:anywhere}
-.mtx{padding:14px 16px 18px}
-.mtx h4{font-size:18px;margin-bottom:6px}
+.mt .pt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:var(--s3);color:var(--muted);font:600 14px var(--body)}
+.mtx{padding:var(--s3) var(--s4) var(--s4)}
+.mtx h4{font-size:17px;margin-bottom:var(--s1)}
 .mtx p{margin:0;font-size:14.5px;line-height:1.45;color:var(--muted)}
-details.mod[open]>summary .mtx h4{color:var(--accent);font-size:26px}
+details.mod[open]>summary .mtx h4{font-size:22px}
 details.mod[open]>summary .mtx p{font-size:16px}
-details.mod .mb{padding:18px 20px 22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 30px;border-top:2px solid var(--line)}
-details.mod .ml{display:inline-block;font:700 12px/1 var(--head);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background:var(--accent);padding:5px 10px 5px 8px;clip-path:polygon(0 0,100% 0,calc(100% - 6px) 100%,0 100%)}
-details.mod .mr p{margin:10px 0 0;font-size:15px;color:var(--text)}
-.mnone{margin-top:30px;color:var(--muted);border-left:6px solid var(--line2);padding:6px 16px}
-.mnote{margin-top:34px;font-size:14.5px;color:var(--muted);max-width:52em}
+details.mod .mb{padding:var(--s4) var(--s5) var(--s5);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4) var(--s6);border-top:1px solid var(--line)}
+details.mod .ml{display:block;font:600 13px/1.3 var(--body);color:var(--muted)}
+details.mod .mr p{margin:var(--s1) 0 0;font-size:15px;color:var(--text)}
+.mnone{margin-top:var(--s6);color:var(--muted);border-left:3px solid var(--line2);padding:var(--s1) var(--s4)}
+.mnote{margin-top:var(--s6);font-size:14.5px;color:var(--muted);max-width:52em}
 
 /* games */
-.fn-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(30px,5vw,60px);align-items:center}
-.more{margin:18px 0 0;font:700 19px var(--head);font-style:italic;color:var(--accent)}
-.tw{overflow-x:auto;border:2px solid #000}
+.fn-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:var(--s7);align-items:start}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
 table{width:100%;border-collapse:collapse;font-size:15px;min-width:340px;background:var(--panel)}
-th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--line)}
-thead th{font:700 13px var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:#161715;border-bottom:2px solid var(--accent)}
-tbody th{font:600 15px var(--body);color:var(--text)}
+th,td{padding:var(--s3) var(--s4);text-align:left;border-bottom:1px solid var(--line)}
+thead th{font:600 13px var(--body);color:var(--muted);background:#161715}
+tbody th{font:400 15px var(--body);color:var(--text)}
 td{white-space:nowrap}
 tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
-i.y,i.o{display:inline-block;vertical-align:middle;margin-right:9px;transform:skewX(-20deg)}
-i.y{width:14px;height:10px;background:var(--accent)}
-i.o{width:14px;height:4px;background:#4a4e43;margin-bottom:1px}
-.yn{font:700 13px var(--head);letter-spacing:.06em;vertical-align:middle}
-.yn.yes{color:var(--accent)}
-.yn.no{color:#9b9f92}
+td.y{color:var(--accent)}
+td.n{color:var(--muted)}
 
 /* why */
-.why{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(30px,6vw,90px);align-items:start}
-.why h2{margin-bottom:28px}
-.me{border-left:6px solid var(--accent);padding:4px 0 4px 20px;max-width:24em}
-.me b{display:block;font:700 22px var(--head);font-style:italic;margin-bottom:6px}
-.me p{margin:0;color:var(--muted)}
-.story p{font-size:clamp(18px,1.6vw,20px);line-height:1.6;margin:0 0 20px;max-width:34em}
-.story p:first-child{font-size:clamp(21px,2vw,25px);line-height:1.45;font-weight:600}
+.why{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s7);align-items:start}
+.story p{font-size:17px;line-height:1.65;margin:0 0 var(--s4);max-width:36em}
 
 /* install */
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;list-style:none;padding:0;margin:0;counter-reset:s}
-.steps li{counter-increment:s;padding:0 28px 0 0}
-.steps li+li{padding-left:28px;border-left:2px solid var(--line)}
-.steps li::before{content:counter(s);display:block;font:700 76px/1 var(--disp);font-style:italic;color:var(--accent);margin-bottom:6px}
-.steps h3{margin-bottom:8px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s5);list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;border-top:1px solid var(--line2);padding-top:var(--s3)}
+.steps li::before{content:counter(s) ".";display:block;font:700 15px var(--head);color:var(--accent);margin-bottom:var(--s1)}
+.steps h3{margin-bottom:var(--s2)}
 .steps p{color:var(--muted);font-size:15.5px;margin:0}
-.dl{margin-top:48px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0;background:var(--panel);border:2px solid #000;box-shadow:10px 10px 0 #000a}
-.dl>div{padding:28px 30px}
-.dl>div+div{background:#1d1c15;border-left:4px solid var(--warn)}
-.dl h3{margin-bottom:8px}
-.dl ul{padding-left:18px;margin:12px 0 0;color:var(--muted);font-size:15px}
+.dl{margin-top:var(--s7);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:var(--s6)}
+.dl>div+div{border-left:3px solid var(--warn);padding-left:var(--s5)}
+.dl h3{margin-bottom:var(--s2)}
+.dl ul{padding-left:18px;margin:var(--s3) 0 0;color:var(--muted);font-size:15px}
 .dl li{margin-bottom:6px}
-.dl .cta{margin-top:22px}
+.dl .cta{margin-top:var(--s5)}
 
 /* warning */
-.warn-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(30px,5vw,60px);align-items:start}
-.warn-grid h2{margin-bottom:22px}
-.warn-grid .big{font-size:18.5px;line-height:1.6;max-width:32em}
-.verify{margin-top:26px;background:var(--panel);border:2px solid var(--line);border-left:6px solid var(--accent);padding:20px 22px}
-.verify h3{font-size:19px;margin-bottom:8px}
-.verify p{margin:0 0 10px;color:var(--muted);font-size:15.5px}
+.warn-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--s7);align-items:start}
+.warn-grid h2{margin-bottom:var(--s4)}
+.warn-grid .big{font-size:17px;max-width:32em}
+.verify{margin-top:var(--s5);border-left:3px solid var(--accent);padding:var(--s1) 0 var(--s1) var(--s4)}
+.verify h3{font-size:17px;margin-bottom:var(--s2)}
+.verify p{margin:0 0 var(--s2);color:var(--muted);font-size:15.5px}
 .verify p:last-child{margin:0}
-.cmd{display:block;font:600 14px ui-monospace,Consolas,monospace;background:#0b0c0b;border:1px solid var(--line);padding:10px 14px;color:var(--accent);margin:4px 0 12px;overflow-x:auto;white-space:nowrap}
-.clk{margin:0;padding:0;list-style:none;counter-reset:w;display:grid;gap:0}
-.clk li{counter-increment:w;position:relative;padding:0 0 16px 48px;margin-bottom:16px;border-bottom:1px solid #3a3322}
-.clk li::before{content:counter(w);position:absolute;left:0;top:-2px;width:32px;height:32px;display:grid;place-items:center;background:var(--warn);color:var(--ink);font:700 17px var(--head);font-style:italic;transform:skewX(-9deg)}
+.cmd{display:block;font:600 14px ui-monospace,Consolas,monospace;background:#0b0c0b;border:1px solid var(--line);border-radius:4px;padding:10px 14px;color:var(--accent);margin:4px 0 var(--s3);overflow-x:auto;white-space:nowrap}
+.clk{margin:0;padding:0;list-style:none;counter-reset:w}
+.clk li{counter-increment:w;position:relative;padding:0 0 var(--s3) 36px;margin-bottom:var(--s3);border-bottom:1px solid var(--line)}
+.clk li:last-child{border-bottom:0}
+.clk li::before{content:counter(w);position:absolute;left:0;top:0;width:24px;height:24px;display:grid;place-items:center;border:1px solid var(--warn);border-radius:50%;color:var(--warn);font:600 13px var(--head)}
 .clk b{display:block;margin-bottom:2px}
 .clk span{color:var(--muted);font-size:15px}
-.clkh{font-size:26px;margin-bottom:18px}
-.safe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:clamp(36px,5vw,56px);border:2px solid var(--line)}
-.safe>div{padding:24px 26px;border-bottom:2px solid var(--line)}
-.safe>div:nth-child(odd){border-right:2px solid var(--line)}
-.safe>div:nth-last-child(-n+2){border-bottom:0}
-.safe h3{margin-bottom:6px}
-.safe ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:15.5px}
-.safe li{margin-bottom:8px}
-.safeh{font-size:clamp(28px,3.4vw,42px);margin-top:clamp(52px,7vw,80px);max-width:20em}
+.clk span b{display:inline;color:var(--text)}
+.clkh{font-size:19px;margin-bottom:var(--s4)}
+.safe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s6) var(--s7);margin-top:var(--s5)}
+.safe h3{margin-bottom:var(--s2);font-size:17px}
+.safe ul{margin:0;padding-left:18px;color:var(--muted);font-size:15.5px}
+.safe li{margin-bottom:var(--s2)}
+.safeh{margin-top:var(--s8)}
 
 /* devlog */
-.log{max-width:900px}
-.log article{display:grid;grid-template-columns:170px minmax(0,1fr);border-top:2px solid var(--line);padding:28px 0}
-.log article:last-child{border-bottom:2px solid var(--line)}
-.log .lh b{display:block;font:700 30px var(--head);font-style:italic;color:var(--accent)}
+.log{max-width:860px}
+.log article{display:grid;grid-template-columns:150px minmax(0,1fr);border-top:1px solid var(--line);padding:var(--s5) 0}
+.log article:last-child{border-bottom:1px solid var(--line)}
+.log .lh b{display:block;font:700 19px var(--head)}
 .log .lh small{color:var(--muted)}
-.log p{font-size:17px;margin-bottom:10px}
+.log p{margin-bottom:var(--s2)}
 .log ul{margin:0;padding-left:20px;color:var(--muted);font-size:15.5px}
-.log li{margin-bottom:9px}
-.log li b{color:var(--text)}
+.log li{margin-bottom:var(--s2)}
 
 /* versions */
-.total{font:700 15px var(--head);font-style:italic;color:var(--ink);background:var(--accent);padding:9px 16px;transform:skewX(-9deg);display:inline-block;margin-top:18px}
-.total>span{display:inline-block;transform:skewX(9deg)}
-.total b{font-size:26px;margin-right:4px}
-.rel{background:var(--panel);border:2px solid #000;margin-bottom:18px;display:grid;grid-template-columns:160px minmax(0,1fr)}
-.rel .meta{padding:20px;border-right:2px solid var(--line);background:#161715}
-.rel .meta b{display:block;font:700 24px var(--head);font-style:italic;word-break:break-word}
+.total{font-size:14.5px;color:var(--muted);margin-top:var(--s3)}
+.total b{color:var(--text)}
+.rel{border:1px solid var(--line);border-radius:8px;margin-bottom:var(--s4);display:grid;grid-template-columns:150px minmax(0,1fr);background:var(--panel)}
+.rel .meta{padding:var(--s4);border-right:1px solid var(--line)}
+.rel .meta b{display:block;font:700 19px var(--head);word-break:break-word}
 .rel .meta small{color:var(--muted);display:block}
-.rel .pre{display:inline-block;margin-top:8px;font:700 11px var(--head);letter-spacing:.1em;background:var(--warn);color:var(--ink);padding:3px 8px;transform:skewX(-9deg)}
-.rel .body{padding:20px;min-width:0}
-.rel pre{margin:0 0 14px;white-space:pre-wrap;word-wrap:break-word;font:14.5px/1.55 var(--body);color:var(--muted);max-height:220px;overflow:auto}
-.assets{display:flex;flex-wrap:wrap;gap:10px}
-.assets a{display:inline-block;background:var(--panel2);color:var(--text);text-decoration:none;padding:8px 14px;font-size:14px;font-weight:600;border-left:3px solid var(--accent)}
-.assets a:hover{background:#2c2e29}
+.rel .pre{display:inline-block;margin-top:var(--s2);font:600 11px var(--head);color:var(--warn);border:1px solid #6e4c1c;border-radius:3px;padding:2px 6px}
+.rel .body{padding:var(--s4);min-width:0}
+.rel pre{margin:0 0 var(--s3);white-space:pre-wrap;word-wrap:break-word;font:14.5px/1.55 var(--body);color:var(--muted);max-height:220px;overflow:auto}
+.assets{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.assets a{display:inline-block;border:1px solid var(--line2);border-radius:6px;color:var(--text);text-decoration:none;padding:6px 12px;font-size:14px;font-weight:600}
+.assets a:hover{background:var(--panel2)}
 .assets small{color:var(--muted);font-weight:400}
-.sha{margin-top:12px;font-size:12px;color:var(--muted);word-break:break-all}
+.sha{margin-top:var(--s3);font-size:12px;color:var(--muted);word-break:break-all}
 .sha code{font-size:11px}
-#vfallback{color:var(--muted);border-left:6px solid var(--line2);padding:6px 16px}
+#vfallback{color:var(--muted);border-left:3px solid var(--line2);padding:var(--s1) var(--s4)}
 .rel.flagged{border-color:#7a3333}
-.rel.flagged .meta{background:#211313;border-right-color:#5a2222}
+.rel.flagged .meta{border-right-color:#5a2222}
 .rel.flagged .meta b{color:#ffb7b7}
-.rel.flagged .assets a{border-left-color:var(--red)}
-.kp{margin:0 0 14px;padding:12px 14px;background:#2a1515;border-left:6px solid var(--red);color:#ffd9d9;font-size:15px;line-height:1.5}
-.kp .kpl{display:inline-block;font:700 12px/1 var(--head);background:var(--red);color:#2a0808;padding:5px 9px;margin-right:8px;vertical-align:middle;transform:skewX(-9deg)}
-.kp .kps{font-size:13px;color:inherit;opacity:.9;vertical-align:middle}
+.kp{margin:0 0 var(--s3);padding:var(--s3) var(--s4);background:#2a1515;border-left:4px solid var(--red);color:#ffd9d9;font-size:15px;line-height:1.5}
+.kp .kpl{font-weight:700;margin-right:var(--s2)}
+.kp .kps{font-size:13px;opacity:.9}
 .rel.sev-minor{border-color:#6e4c1c}
-.rel.sev-minor .meta{background:#211a10;border-right-color:#5a3a12}
+.rel.sev-minor .meta{border-right-color:#5a3a12}
 .rel.sev-minor .meta b{color:#ffd9a3}
-.rel.sev-minor .assets a{border-left-color:#ffb45a}
-.rel.sev-minor .kp{background:#2a2010;border-left-color:#ffb45a;color:#ffe6c4}
-.rel.sev-minor .kp .kpl{background:#ffb45a;color:#2a1a04}
+.rel.sev-minor .kp{background:#2a2010;border-left-color:var(--warn);color:#ffe6c4}
 .rel.sev-extreme{border-color:#ff2d2d}
-.rel.sev-extreme .meta{background:#2a0c0c;border-right-color:#7a1010}
+.rel.sev-extreme .meta{border-right-color:#7a1010}
 .rel.sev-extreme .meta b{color:#ff9a9a}
-.rel.sev-extreme .assets a{border-left-color:#ff2d2d}
-.rel.sev-extreme .kp{background:#3a0f0f;border-left-width:10px;border-left-color:#ff2d2d;color:#ffe0e0}
-.rel.sev-extreme .kp .kpl{background:#ff2d2d;color:#fff}
+.rel.sev-extreme .kp{background:#3a0f0f;border-left-color:#ff2d2d;color:#ffe0e0}
 .kp a,.rel.sev-minor .kp a,.rel.sev-extreme .kp a{color:#fff;font-weight:700}
 .kp a:hover{color:#ffd9d9}
-.kp .kpr{display:block;margin-top:8px}
-.vmore{font-size:14.5px;margin-top:16px}
+.kp .kpr{display:block;margin-top:var(--s2)}
+.vmore{font-size:14.5px;margin-top:var(--s4)}
 
 /* faq */
-.faqg{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:start}
-.faqg .side p{color:var(--muted);margin-top:16px;max-width:20em}
-details.q{border-top:2px solid var(--line)}
-details.q:last-child{border-bottom:2px solid var(--line)}
-details.q summary{cursor:pointer;list-style:none;padding:18px 48px 18px 0;font-weight:700;font-size:17px;position:relative}
+.faqg{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:var(--s7);align-items:start}
+.faqg .side p{color:var(--muted);margin-top:var(--s3);max-width:20em}
+details.q{border-top:1px solid var(--line)}
+details.q:last-child{border-bottom:1px solid var(--line)}
+details.q summary{cursor:pointer;list-style:none;padding:var(--s4) 40px var(--s4) 0;font-weight:600;position:relative}
 details.q summary::-webkit-details-marker{display:none}
-details.q summary::after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);color:var(--accent);font:700 28px var(--head)}
+details.q summary::after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);color:var(--muted);font:400 22px var(--head)}
 details.q[open] summary::after{content:"\2212"}
-details.q[open] summary,details.q summary:hover{color:var(--accent)}
-details.q>div{padding:0 0 18px;color:var(--muted);max-width:42em}
+details.q>div{padding:0 0 var(--s4);color:var(--muted);max-width:42em}
 details.q>div p:last-child{margin-bottom:0}
 
 /* support */
-.support{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px 40px;align-items:center;background:var(--panel);border:2px solid #000;box-shadow:10px 10px 0 #6a2525;padding:clamp(26px,4vw,44px)}
-.support h2{font-size:clamp(30px,3.6vw,46px)}
-.support p{color:var(--muted);margin:14px 0 0;max-width:36em}
-.support .btn{justify-self:start}
+.support{border-top:1px solid var(--line);padding-top:var(--s6);display:flex;flex-wrap:wrap;gap:var(--s4) var(--s6);align-items:center;justify-content:space-between}
+.support h2{font-size:24px}
+.support p{color:var(--muted);margin:var(--s2) 0 0;max-width:40em}
 
 /* footer */
-footer{background:#0b0c0b;border-top:2px solid var(--accent);padding:44px 0 44px;color:var(--muted);font-size:14.5px}
-.frow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:30px 40px}
-footer h2{font:700 15px var(--head);font-style:italic;color:var(--text);margin:0 0 12px}
+footer{background:#0b0c0b;border-top:1px solid var(--line);padding:var(--s7) 0;color:var(--muted);font-size:14.5px}
+.frow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:var(--s6)}
+footer h2{font:700 15px var(--head);color:var(--text);margin:0 0 var(--s3)}
 footer a{color:var(--muted);text-decoration:none}
 footer a:hover{color:var(--accent);text-decoration:underline}
-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-footer p{margin:10px 0 0;max-width:42ch}
-.fine2{margin:34px 0 0;padding-top:20px;border-top:1px solid var(--line);font-size:13.5px;display:grid;gap:6px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2)}
+footer p{margin:var(--s3) 0 0;max-width:42ch}
+.fine2{margin:var(--s6) 0 0;padding-top:var(--s4);border-top:1px solid var(--line);font-size:13.5px;display:grid;gap:6px}
 .fine2 p{margin:0;max-width:80ch}
-.totop{display:inline-block;margin-top:14px;font-weight:600}
+.totop{display:inline-block;margin-top:var(--s3)}
 
 /* download chooser */
-.dlm{position:fixed;inset:0;z-index:200;background:#000d;display:grid;place-items:center;padding:20px;overflow:auto}
-.dlm>.dlbox{background:var(--panel);border:2px solid #000;box-shadow:10px 10px 0 var(--accent);padding:28px;max-width:520px;width:100%;max-height:calc(100vh - 40px);overflow:auto}
-.dlm h3{color:var(--warn);margin-bottom:10px;font-size:26px}
-.dlm h3.pick{color:var(--accent)}
-.dlm .count{margin:16px 0 20px;font:700 15px var(--head);color:var(--muted)}
-.dlm .count b{font-size:40px;color:var(--accent);margin-right:8px;vertical-align:middle}
-.dlm .bar2{height:6px;background:#2a2c28;overflow:hidden;margin-bottom:22px}
-.dlm .bar2 i{display:block;height:100%;background:var(--accent);width:100%;transform-origin:left;transform:scaleX(1)}
-.dlrow{display:flex;flex-wrap:wrap;gap:14px}
-.dlv{margin:-2px 0 0;font-size:13px;color:var(--muted)}
-.opts{display:grid;gap:14px;margin:18px 0 14px}
-.opt{display:block;text-decoration:none;color:var(--text);background:var(--panel2);border:2px solid var(--line2);padding:16px 18px 17px;transition:background .15s,transform .15s}
-.opt:hover{background:#2c2e29;color:var(--text);transform:translate(-2px,-2px)}
-.opt.rec,.opt.rec:hover{color:var(--ink)}
-.opt.rec{background:var(--accent);border-color:#000}
-.opt.rec:hover{background:var(--accent2)}
-.opt .ot{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font:700 21px var(--head);font-style:italic}
-.opt .badge{font:700 12px/1 var(--head);font-style:normal;background:var(--ink);color:var(--accent);padding:5px 9px;transform:skewX(-9deg)}
-.opt .od{display:block;margin-top:7px;font-size:14.5px;line-height:1.45;color:var(--muted)}
-.opt.rec .od{color:#27300c}
-.opt .of{display:block;margin-top:6px;font-size:12px;opacity:.8;word-break:break-all}
-.dlm .small{font-size:14px;color:var(--muted);margin:0 0 16px}
+.dlm{position:fixed;inset:0;z-index:200;background:#000c;display:grid;place-items:center;padding:20px;overflow:auto}
+.dlm>.dlbox{background:var(--panel);border:1px solid var(--line2);border-radius:10px;padding:var(--s5);max-width:520px;width:100%;max-height:calc(100vh - 40px);overflow:auto}
+.dlm h3{margin-bottom:var(--s3);font-size:22px}
+.dlm .count{margin:var(--s4) 0;font-size:15px;color:var(--muted)}
+.dlm .count b{font-size:28px;color:var(--text);margin-right:var(--s2);vertical-align:middle}
+.dlm .bar2{height:4px;background:#2a2c28;overflow:hidden;margin-bottom:var(--s5)}
+.dlm .bar2 i{display:block;height:100%;background:var(--accent);width:100%;transform-origin:left}
+.dlrow{display:flex;flex-wrap:wrap;gap:var(--s3)}
+.dlv{margin:0;font-size:13px;color:var(--muted)}
+.opts{display:grid;gap:var(--s3);margin:var(--s4) 0}
+.opt{display:block;text-decoration:none;color:var(--text);background:transparent;border:1px solid var(--line2);border-radius:8px;padding:var(--s3) var(--s4)}
+.opt:hover{background:var(--panel2);color:var(--text)}
+.opt.rec{border-color:var(--accent)}
+.opt .ot{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);align-items:center;font:700 18px var(--head)}
+.opt .badge{font:600 12px/1 var(--body);color:var(--accent);border:1px solid var(--accent);border-radius:3px;padding:3px 6px}
+.opt .od{display:block;margin-top:6px;font-size:14.5px;line-height:1.45;color:var(--muted)}
+.opt .of{display:block;margin-top:6px;font-size:12px;color:var(--muted);word-break:break-all}
+.dlm .small{font-size:14px;color:var(--muted);margin:0 0 var(--s4)}
 html.dlm-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.dlm .bar2{display:none}}
 
@@ -375,80 +302,59 @@ html.dlm-open{overflow:hidden}
 a[href="DISCORD_URL"],li:has(>a[href="DISCORD_URL"]){display:none!important}
 html:not(.has-discord) .dc{display:none}
 
-/* reveal: only when JS is on and motion is allowed */
-.js-rv .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
-.js-rv .rv.in{opacity:1;transform:none}
-
 @media (max-width:1180px){.beta{display:none}}
 @media (max-width:1000px){
   .bar{flex-wrap:wrap;row-gap:0;padding-top:6px}
   nav.menu{order:5;flex:1 0 100%;margin-left:-8px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;padding:4px 6px 8px}
   nav.menu::-webkit-scrollbar{display:none}
   .bar .lang{margin-left:auto}
-  html{scroll-padding-top:108px}
-  .hero-grid,.shead,.fn-grid,.why,.warn-grid,.faqg,.support,.dl{grid-template-columns:minmax(0,1fr)}
+  html{scroll-padding-top:104px}
+  .hero-grid,.shead,.fn-grid,.why,.warn-grid,.faqg,.dl,.safe{grid-template-columns:minmax(0,1fr)}
   .shead{align-items:start}
-  .hero-shot{padding-right:14px}
-  .hero-shot .frame.mini{left:8px}
-  .t,.t.w4{grid-column:span 3}
-  .t.row,.t.row.rev{flex-direction:column}
-  .t.row .ph,.t.row.rev .ph{flex:none;aspect-ratio:3/2;min-height:0;border:0;border-bottom:2px solid var(--line)}
-  .t.w6{grid-column:span 6}
-  .t.row .tx{padding:22px 24px 26px}
-  .t.row h3{font-size:23px}
-  .dl>div+div{border-left:0;border-top:4px solid var(--warn)}
-  .steps{grid-template-columns:minmax(0,1fr);gap:26px}
-  .steps li,.steps li+li{padding:0;border-left:0}
+  .grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dl>div+div{border-left:0;padding-left:0;border-top:3px solid var(--warn);padding-top:var(--s4)}
+  .steps{grid-template-columns:minmax(0,1fr)}
   details.mod .mb{grid-template-columns:minmax(0,1fr)}
   .frow{grid-template-columns:1fr 1fr}
   .frow>div:first-child{grid-column:1/-1}
-  .log article{grid-template-columns:minmax(0,1fr);gap:8px}
+  .log article{grid-template-columns:minmax(0,1fr);gap:var(--s2)}
 }
 @media (min-width:700px){
   details.mod[open]>summary{flex-direction:row;align-items:stretch}
-  details.mod[open]>summary .mt{flex:0 0 min(44%,460px);border-bottom:0;border-right:2px solid var(--line)}
-  details.mod[open]>summary .mtx{padding:26px 60px 22px 28px;align-self:center}
+  details.mod[open]>summary .mt{flex:0 0 min(44%,460px);border-bottom:0;border-right:1px solid var(--line)}
+  details.mod[open]>summary .mtx{padding:var(--s5) 56px var(--s5) var(--s5);align-self:center}
 }
 @media (max-width:680px){
   details.mod:not([open])>summary{flex-direction:row;align-items:stretch}
-  details.mod:not([open]) .mt{flex:0 0 40%;aspect-ratio:auto;min-height:92px;border-bottom:0;border-right:2px solid var(--line)}
-  details.mod:not([open]) .mt .pt{inset:6px;padding:2px}
-  details.mod:not([open]) .mt .pt>span{display:none}
-  details.mod:not([open]) .mt .pt b{font-size:38px}
-  details.mod:not([open]) .mtx{padding:12px 46px 12px 14px;align-self:center}
-  details.mod:not([open])>summary::after{top:8px;right:8px;width:28px;height:28px}
-  .wrap{padding:0 18px}
-  .bento{grid-template-columns:minmax(0,1fr)}
-  .t,.t.w4,.t.w6{grid-column:auto}
-  .safe{grid-template-columns:minmax(0,1fr)}
-  .safe>div,.safe>div:nth-child(odd){border-right:0;border-bottom:2px solid var(--line)!important}
-  .safe>div:last-child{border-bottom:0!important}
+  details.mod:not([open]) .mt{flex:0 0 40%;aspect-ratio:auto;min-height:88px;border-bottom:0;border-right:1px solid var(--line)}
+  details.mod:not([open]) .mtx{padding:var(--s3) 44px var(--s3) var(--s3);align-self:center}
+  details.mod:not([open])>summary::after{top:var(--s2);right:var(--s2)}
+  .wrap{padding:0 var(--s4)}
+  .sec{padding:var(--s7) 0}
+  .hero{padding:var(--s6) 0}
+  .grid3{grid-template-columns:minmax(0,1fr)}
   .btn{width:100%}
   .cta{flex-direction:column;align-items:stretch}
   .cta .alt2{text-align:center}
   .btn.small{width:auto}
-  .beta,.bar>.btn{display:none}
-  .hero-shot .frame.mini{display:none}
-  .hero-shot{padding:0 12px 14px 0}
-  .frame{box-shadow:8px 8px 0 var(--accent)}
+  .bar>.btn{display:none}
   .rel{grid-template-columns:minmax(0,1fr)}
-  .rel .meta{border-right:0!important;border-bottom:2px solid var(--line)}
+  .rel .meta{border-right:0!important;border-bottom:1px solid var(--line)}
   .mcount{margin-left:0;flex-basis:100%}
   .msearch{max-width:none}
   .tbtn{flex:1 1 auto}
   .mlist{grid-template-columns:minmax(0,1fr)}
   .frow{grid-template-columns:minmax(0,1fr)}
-  .strip ul{flex-direction:column;justify-content:flex-start}
-  .strip{margin:36px 0 20px}
-  .dlm>.dlbox{padding:22px 18px;box-shadow:6px 6px 0 var(--accent)}
+  .dlm>.dlbox{padding:var(--s4)}
   .dlm .btn{width:auto}
   .dlm .dlrow .btn{flex:1 1 auto}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .js-rv .rv{opacity:1;transform:none}
 }
+.verify ol.plain{margin:0 0 var(--s2);padding-left:20px;color:var(--muted);font-size:15.5px}
+.verify ol.plain li{margin-bottom:var(--s1)}
+.mt .pt b{display:none}
 </style>
 </head>
 <body>
@@ -464,7 +370,7 @@ html:not(.has-discord) .dc{display:none}
     <nav class="menu" aria-label="Main">
       <a href="#features"><span lang="en">What it does</span><span lang="fr">Fonctions</span></a>
       <a href="#modules">Modules</a>
-      <a href="#why"><span lang="en">Why FastConfig</span><span lang="fr">Pourquoi</span></a>
+      <a href="#why"><span lang="en">Why</span><span lang="fr">Pourquoi</span></a>
       <a href="#install"><span lang="en">Install</span><span lang="fr">Installer</span></a>
       <a href="#warning"><span lang="en">Is it safe?</span><span lang="fr">Sécurité</span></a>
       <a href="#devlog">Devlog</a>
@@ -472,10 +378,10 @@ html:not(.has-discord) .dc{display:none}
       <a href="#faq">FAQ</a>
     </nav>
     <div class="lang" role="group" aria-label="Language / Langue">
-      <button type="button" data-set-lang="en" aria-pressed="true"><span>EN</span></button>
-      <button type="button" data-set-lang="fr" aria-pressed="false"><span>FR</span></button>
+      <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-set-lang="fr" aria-pressed="false">FR</button>
     </div>
-    <a class="btn primary small" data-dl href="https://github.com/Lxpuss/fastconfig/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg><span><span lang="en">Download</span><span lang="fr">Télécharger</span></span></a>
+    <a class="btn primary small" data-dl href="https://github.com/Lxpuss/fastconfig/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg><span><span lang="en">Download</span><span lang="fr">Télécharger</span></span></a>
   </div>
 </header>
 
@@ -484,80 +390,69 @@ html:not(.has-discord) .dc{display:none}
 <section class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
-      <span class="tag"><span lang="en">Free beta for Windows</span><span lang="fr">Bêta gratuite pour Windows</span></span>
-      <h1><span lang="en">Your whole setup. <em>One button.</em></span><span lang="fr">Tout ton setup. <em>En un bouton.</em></span></h1>
+      <h1><span lang="en">Apply your game setup in one click, undo it in another.</span><span lang="fr">Applique ton setup de jeu en un clic, annule-le en un autre.</span></h1>
       <p class="sub">
-        <span lang="en">FastConfig applies your stretched resolution, colours, crosshair and key overlays in one click, then restores everything just as easily. Built around Fortnite, compatible with any game.</span><span lang="fr">FastConfig applique ta résolution étirée, tes couleurs, ton viseur et tes touches à l'écran en un clic, puis restaure tout aussi simplement. Pensé pour Fortnite, compatible avec tous les jeux.</span>
+        <span lang="en">A free Windows app. It sets a stretched resolution, screen colours and a few PC options, shows a crosshair and your keys over the game, and puts everything back when you press Back to normal. Made around Fortnite; the rest works with any game.</span><span lang="fr">Une appli Windows gratuite. Elle règle une résolution étirée, les couleurs de l'écran et quelques options du PC, affiche un viseur et tes touches par-dessus le jeu, et remet tout comme avant quand tu appuies sur Retour à la normale. Faite autour de Fortnite ; le reste marche avec n'importe quel jeu.</span>
       </p>
       <div class="cta">
         <a class="btn primary" id="dl" data-dl href="https://github.com/Lxpuss/fastconfig/releases/latest">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
           <span><span lang="en">Download for Windows</span><span lang="fr">Télécharger pour Windows</span></span>
         </a>
-        <a class="alt2" href="#warning"><span lang="en">Seeing a Windows warning?</span><span lang="fr">Un avertissement Windows ?</span></a>
+        <a class="alt2" href="#warning"><span lang="en">What to expect when you run it</span><span lang="fr">À quoi s'attendre au lancement</span></a>
       </div>
-      <p class="fine"><span lang="en"><b>Free.</b> Windows 10 or 11. Installer or portable ZIP. The app is not code-signed yet, so Windows may show a warning on first launch. <a href="#warning">Details below</a>.</span><span lang="fr"><b>Gratuit.</b> Windows 10 ou 11. Installateur ou ZIP portable. L'application n'est pas encore signée : Windows peut afficher un avertissement au premier lancement. <a href="#warning">Détails plus bas</a>.</span></p>
+      <p class="fine"><span lang="en">Free, Windows 10 or 11, installer or portable ZIP. The app is not code-signed, so Windows may show a blue SmartScreen screen the first time: click <b>More info</b>, then <b>Run anyway</b>. <a href="#warning">Why, and how to check the file</a>.</span><span lang="fr">Gratuit, Windows 10 ou 11, installateur ou ZIP portable. L'application n'est pas signée : Windows peut afficher un écran bleu SmartScreen la première fois. Clique sur <b>Informations complémentaires</b>, puis <b>Exécuter quand même</b>. <a href="#warning">Pourquoi, et comment vérifier le fichier</a>.</span></p>
     </div>
-    <div class="hero-shot">
-      <div class="frame"><div class="bar-t"><i></i><span>FastConfig</span></div><div class="ph"><img src="img/home.jpg" width="1040" height="700" alt="FastConfig home screen in Active mode: stretched 1440 by 1080, with the list of what Activate turns on" data-alt-fr="Écran d'accueil de FastConfig en mode Actif : écran étiré 1440 par 1080, avec la liste de ce qu'Activer met en route" fetchpriority="high"></div></div>
-      <div class="frame mini"><div class="ph"><img src="img/crosshair.jpg" width="1040" height="700" alt="Crosshair page: ready shapes and the style editor" data-alt-fr="Page Réticule : modèles prêts et éditeur de style"></div></div>
-    </div>
+    <div class="shot"><img src="img/home.jpg" width="1040" height="700" alt="FastConfig home screen in Active mode: stretched 1440 by 1080, with the list of what Activate turns on" data-alt-fr="Écran d'accueil de FastConfig en mode Actif : écran étiré 1440 par 1080, avec la liste de ce qu'Activer met en route" fetchpriority="high"></div>
   </div>
-  <div class="strip"><ul class="wrap">
-    <li><span lang="en">One button to apply, one to restore</span><span lang="fr">Un bouton pour appliquer, un pour restaurer</span></li>
-    <li><span lang="en">Original settings backed up</span><span lang="fr">Réglages d'origine sauvegardés</span></li>
-    <li><span lang="en">No account, no telemetry</span><span lang="fr">Sans compte, sans télémétrie</span></li>
-    <li><span lang="en">Free, no ads</span><span lang="fr">Gratuit, sans pub</span></li>
-    <li><span lang="en">One-click updates</span><span lang="fr">Mise à jour en un clic</span></li>
-  </ul></div>
 </section>
 <div class="news" id="last">
   <div class="wrap"><div>
-    <p><b>0.9.4 beta</b> <span class="muted">(2026-12-13)</span> <span lang="en">A simpler app, Fortnite as a plugin, and fixes for settings that switched off on their own.</span><span lang="fr">Une appli plus simple, Fortnite en plugin, et des corrections pour les réglages qui sautaient tout seuls.</span></p>
-    <a href="#devlog"><span lang="en">Read the devlog</span><span lang="fr">Lire le devlog</span></a>
+    <p><b>0.9.4 beta</b> <span class="muted">(2026-12-13)</span> <span lang="en">Fortnite features moved to a plugin, the app is simpler, and settings that switched off on their own are fixed.</span><span lang="fr">Les fonctions Fortnite passent en plugin, l'appli est plus simple, et les réglages qui se désactivaient tout seuls sont corrigés.</span></p>
+    <a href="#devlog"><span lang="en">Release notes</span><span lang="fr">Notes de version</span></a>
   </div></div>
 </div>
 
-<!-- FEATURES: bento -->
+<!-- FEATURES -->
 <section class="sec" id="features">
   <div class="wrap">
-    <div class="shead rv">
-      <div><span class="tag"><span lang="en">What it does</span><span lang="fr">Ce que ça fait</span></span><h2><span lang="en">The essentials, handled for you</span><span lang="fr">L'essentiel, géré pour toi</span></h2></div>
-      <p><span lang="en">Everything you would otherwise set by hand before a session. Screenshots are from the app itself, and every module is detailed below.</span><span lang="fr">Tout ce que tu réglerais à la main avant une session. Les captures viennent de l'application, et chaque module est détaillé plus bas.</span></p>
+    <div class="shead">
+      <div><h2><span lang="en">What it does</span><span lang="fr">Ce que ça fait</span></h2></div>
+      <p><span lang="en">The main parts, with screenshots from the app. Every module is described further down.</span><span lang="fr">Les parties principales, avec des captures de l'application. Chaque module est décrit plus bas.</span></p>
     </div>
-    <div class="bento">
-      <article class="t w4 row rv lime">
-        <div class="ph"><img loading="lazy" src="img/screen.jpg" width="1040" height="700" alt="Presets page: 4:3 format, 1440 by 1080, stretch to fill, live preview" data-alt-fr="Page Préréglages : format 4:3, 1440 par 1080, étirer pour remplir, aperçu"></div>
-        <div class="tx"><h3><span lang="en">Stretched screen</span><span lang="fr">Écran étiré</span></h3>
-        <p><span lang="en">Pick a resolution and a refresh rate, then stretch to fill or keep the black bars. You see a preview first. Back to normal restores the res you had.</span><span lang="fr">Choisis une résolution et une fréquence, puis étire pour remplir ou garde les bandes noires. Tu vois un aperçu avant. Retour à la normale remet ta résolution d'avant.</span></p></div>
+    <div class="grid3">
+      <article class="t">
+        <div class="shot"><img loading="lazy" src="img/screen.jpg" width="1040" height="700" alt="Presets page: 4:3 format, 1440 by 1080, stretch to fill, live preview" data-alt-fr="Page Préréglages : format 4:3, 1440 par 1080, étirer pour remplir, aperçu"></div>
+        <h3><span lang="en">Stretched screen</span><span lang="fr">Écran étiré</span></h3>
+        <p><span lang="en">Pick a resolution and a refresh rate, then stretch to fill or keep the black bars. There is a preview first. Back to normal restores the resolution you had.</span><span lang="fr">Choisis une résolution et une fréquence, puis étire pour remplir ou garde les bandes noires. Il y a un aperçu avant. Retour à la normale remet la résolution d'avant.</span></p>
       </article>
-      <article class="t rv" style="--d:.08s">
-        <div class="ph"><img loading="lazy" src="img/home.jpg" width="1040" height="700" alt="Home page: stretched 1440 by 1080, with the modules you picked" data-alt-fr="Page d'accueil : écran étiré 1440 par 1080, avec les modules choisis"></div>
-        <div class="tx"><h3><span lang="en">Colours</span><span lang="fr">Couleurs</span></h3>
-        <p><span lang="en">Punchier colours while you play, set with sliders. Only while the mode is on.</span><span lang="fr">Des couleurs plus punchy en jeu, réglées au curseur. Seulement quand le mode est actif.</span></p></div>
+      <article class="t">
+        <div class="shot"><img loading="lazy" src="img/mod/colours.jpg" width="1040" height="650" alt="Colours page: sliders for brightness, contrast, gamma and digital vibrance, with a before and after preview" data-alt-fr="Page Couleurs : curseurs de luminosité, contraste, gamma et vibrance numérique, avec un aperçu avant / après"></div>
+        <h3><span lang="en">Colours</span><span lang="fr">Couleurs</span></h3>
+        <p><span lang="en">Brightness, contrast, gamma and vibrance, each with its own switch. Only applied while the mode is on.</span><span lang="fr">Luminosité, contraste, gamma et vibrance, chacun avec son interrupteur. Appliqué seulement quand le mode est actif.</span></p>
       </article>
-      <article class="t rv">
-        <div class="ph"><img loading="lazy" src="img/game.jpg" width="1040" height="700" alt="Game page: preset, launch, activate when the game starts" data-alt-fr="Page du jeu : préréglage, lancement, activer au démarrage du jeu"></div>
-        <div class="tx"><h3><span lang="en">Fortnite graphics</span><span lang="fr">Graphismes Fortnite</span></h3>
-        <p><span lang="en">A graphics preset written to Fortnite's own settings file. A backup copy is kept, and Repair restores it.</span><span lang="fr">Un préréglage graphique écrit dans le fichier de réglages de Fortnite. Une copie de secours est gardée, et Réparer la restaure.</span></p></div>
+      <article class="t">
+        <div class="shot"><img loading="lazy" src="img/mod/gfx.jpg" width="1040" height="650" alt="Fortnite graphics page: a quality preset and one line per setting" data-alt-fr="Page Graphismes Fortnite : un niveau global et une ligne par réglage"></div>
+        <h3><span lang="en">Fortnite graphics</span><span lang="fr">Graphismes Fortnite</span></h3>
+        <p><span lang="en">Written to Fortnite's own settings file. A copy of the original is kept, and Repair puts it back. This part is in the Fortnite plugin.</span><span lang="fr">Écrits dans le fichier de réglages de Fortnite. Une copie de l'original est gardée, et Réparer la remet. Cette partie est dans le plugin Fortnite.</span></p>
       </article>
-      <article class="t rv" style="--d:.08s">
-        <div class="ph"><img loading="lazy" src="img/crosshair.jpg" width="1040" height="700" alt="Crosshair page: ready shapes and the style editor" data-alt-fr="Page Réticule : modèles prêts et éditeur de style"></div>
-        <div class="tx"><h3><span lang="en">Crosshair studio</span><span lang="fr">Studio de viseur</span></h3>
-        <p><span lang="en">12 ready shapes and a layer editor. Share yours as a code, or import one.</span><span lang="fr">12 modèles prêts et un éditeur à calques. Partage le tien par code, ou importes-en un.</span></p></div>
+      <article class="t">
+        <div class="shot"><img loading="lazy" src="img/crosshair.jpg" width="1040" height="700" alt="Crosshair page: ready shapes and the style editor" data-alt-fr="Page Viseur : modèles prêts et éditeur de style"></div>
+        <h3><span lang="en">Crosshair</span><span lang="fr">Viseur</span></h3>
+        <p><span lang="en">12 ready shapes and a layer editor. Share yours as a code, or import one.</span><span lang="fr">12 modèles prêts et un éditeur à calques. Partage le tien par code, ou importes-en un.</span></p>
       </article>
-      <article class="t rv" style="--d:.16s">
-        <div class="ph"><img loading="lazy" src="img/overlays.jpg" width="1040" height="700" alt="Input overlays page: keyboard, WASD, mouse and controller with press effects" data-alt-fr="Page Touches à l'écran : clavier, ZQSD, souris et manette avec effets d'appui"></div>
-        <div class="tx"><h3><span lang="en">Key overlays</span><span lang="fr">Touches à l'écran</span></h3>
-        <p><span lang="en">Keyboard, mouse and controller on screen, with press effects. Handy for clips and streams.</span><span lang="fr">Clavier, souris et manette à l'écran, avec effets d'appui. Pratique pour les clips et le stream.</span></p></div>
+      <article class="t">
+        <div class="shot"><img loading="lazy" src="img/overlays.jpg" width="1040" height="700" alt="Input overlays page: keyboard, WASD, mouse and controller with press effects" data-alt-fr="Page Touches à l'écran : clavier, ZQSD, souris et manette avec effets d'appui"></div>
+        <h3><span lang="en">Keys on screen</span><span lang="fr">Touches à l'écran</span></h3>
+        <p><span lang="en">Keyboard, mouse and controller shown over the game, for clips and streams.</span><span lang="fr">Clavier, souris et manette affichés par-dessus le jeu, pour les clips et le stream.</span></p>
       </article>
-      <article class="t w6 row rev rv">
-        <div class="ph"><img loading="lazy" src="img/boost.jpg" width="1040" height="700" alt="PC boost page: options to tick, Recommended, Undo all" data-alt-fr="Page Boost PC : options à cocher, Recommandé, Tout annuler"></div>
-        <div class="tx"><h3><span lang="en">PC boost</span><span lang="fr">Boost PC</span></h3>
-        <p><span lang="en">Windows settings you choose one by one: power plan, mouse acceleration, Game Mode and more. Each value is saved first and restored afterwards, even after a crash. No FPS gain is promised.</span><span lang="fr">Des réglages Windows à activer un par un : plan d'alimentation, accélération de la souris, Mode Jeu et plus. Chaque valeur est sauvegardée avant, puis restaurée, même après un plantage. Aucun gain de FPS n'est promis.</span></p></div>
+      <article class="t">
+        <div class="shot"><img loading="lazy" src="img/boost.jpg" width="1040" height="700" alt="PC boost page: options to tick, Recommended, Undo all" data-alt-fr="Page Boost PC : options à cocher, Recommandé, Tout annuler"></div>
+        <h3><span lang="en">PC boost</span><span lang="fr">Boost PC</span></h3>
+        <p><span lang="en">Windows options you tick one by one: power plan, mouse acceleration, Game Mode and a few more. Each value is saved first and restored afterwards. No FPS gain is promised.</span><span lang="fr">Des options Windows à cocher une par une : plan d'alimentation, accélération de la souris, Mode Jeu et quelques autres. Chaque valeur est sauvegardée avant, puis restaurée. Aucun gain de FPS n'est promis.</span></p>
       </article>
     </div>
-    <p class="tnote rv"><span lang="en">A hands-off mode can Activate when the game starts and return to normal when it closes. The app is currently in English; French is on the way.</span><span lang="fr">Un mode automatique peut Activer au démarrage du jeu et revenir à la normale à sa fermeture. L'application est pour l'instant en anglais, le français arrive.</span></p>
+    <p class="tnote"><span lang="en">A hands-off mode can Activate when the game starts and go back to normal when it closes.</span><span lang="fr">Un mode automatique peut Activer au démarrage du jeu et revenir à la normale à sa fermeture.</span></p>
   </div>
 </section>
 
@@ -565,12 +460,12 @@ html:not(.has-discord) .dc{display:none}
 <section class="sec alt mods" id="modules" aria-labelledby="modulesT">
   <div class="wrap">
     <div class="shead">
-      <div><span class="tag"><span lang="en">Modules</span><span lang="fr">Modules</span></span><h2 id="modulesT"><span lang="en">Every module in detail</span><span lang="fr">Chaque module en détail</span></h2></div>
-      <p><span lang="en">FastConfig is built from small modules, so you switch on only what you need. Open one to see what it does, what it changes and how it is restored.</span><span lang="fr">FastConfig est composé de petits modules : tu n'actives que ce dont tu as besoin. Ouvres-en un pour voir ce qu'il fait, ce qu'il change et comment c'est restauré.</span></p>
+      <div><h2 id="modulesT">Modules</h2></div>
+      <p><span lang="en">Each feature is a separate module, and you switch on only what you need. Open one to see what it does and how it is restored.</span><span lang="fr">Chaque fonction est un module à part, et tu n'actives que ce dont tu as besoin. Ouvre-en un pour voir ce qu'il fait et comment c'est restauré.</span></p>
     </div>
     <div class="starter" id="modStarter">
-      <b><span lang="en">Starter set</span><span lang="fr">Pour commencer</span></b><span class="sl" style="display:contents"></span>
-      <small><span lang="en">Five modules to start with. Select one to open it.</span><span lang="fr">Cinq modules pour commencer. Sélectionnes-en un pour l'ouvrir.</span></small>
+      <b><span lang="en">To start with</span><span lang="fr">Pour commencer</span></b><span class="sl" style="display:contents"></span>
+      <small><span lang="en">Five modules most people begin with. Select one to open it.</span><span lang="fr">Cinq modules par lesquels on commence en général. Sélectionne-en un pour l'ouvrir.</span></small>
     </div>
     <div class="mtools" style="margin-top:26px">
       <div class="msearch">
@@ -585,56 +480,49 @@ html:not(.has-discord) .dc{display:none}
     <div id="modlist"></div>
     <p class="mnone" id="modNone" hidden><span lang="en">No module has that name. Try a shorter word.</span><span lang="fr">Aucun module ne porte ce nom. Essaie un mot plus court.</span></p>
     <noscript><p class="muted"><span lang="en">The module list needs JavaScript. The same list is in the </span><span lang="fr">La liste des modules demande JavaScript. La même liste est dans le </span><a href="https://github.com/Lxpuss/fastconfig">README</a>.</p></noscript>
-    <p class="mnote"><span lang="en">All modules are included in the current download. Anything drawn over a game is used at your own risk, and the app shows a rules notice for each game.</span><span lang="fr">Tous les modules sont inclus dans la version actuelle. Tout affichage par-dessus un jeu est à tes risques, et l'application montre un avis sur les règles pour chaque jeu.</span></p>
+    <p class="mnote"><span lang="en">All modules are in the current download, except the Fortnite ones, which are a plugin added from the Library. Anything drawn over a game is used at your own risk, and the app shows a rules notice for each game.</span><span lang="fr">Tous les modules sont dans la version actuelle, sauf ceux de Fortnite, qui sont un plugin à ajouter depuis la Bibliothèque. Tout affichage par-dessus un jeu est à tes risques, et l'application montre un avis sur les règles pour chaque jeu.</span></p>
   </div>
 </section>
 
-<!-- FORTNITE -->
+<!-- GAMES -->
 <section class="sec" id="games">
   <div class="wrap fn-grid">
     <div>
-      <span class="tag"><span lang="en">Main game</span><span lang="fr">Jeu principal</span></span>
-      <h2><span lang="en">Extra features for Fortnite</span><span lang="fr">Des fonctions en plus pour Fortnite</span></h2>
-      <p class="muted" style="margin-top:20px"><span lang="en">Fortnite is the most thoroughly tested game, with graphics settings, file repair and an account switcher of its own. Every other game still gets the screen, colours, crosshair, overlays, controller tools and PC boost.</span><span lang="fr">Fortnite est le jeu le plus testé, avec en propre les réglages graphiques, la réparation de fichier et le changeur de compte. Tous les autres jeux profitent quand même de l'écran, des couleurs, du viseur, des overlays, des outils manette et du boost PC.</span></p>
-      <p class="more"><span lang="en">Any other game works too: just add its <code>.exe</code>.</span><span lang="fr">Les autres jeux fonctionnent aussi : ajoute simplement leur <code>.exe</code>.</span></p>
-      <p class="muted" style="font-size:14.5px;margin-top:14px"><span lang="en">The app shows a rules notice for each game. A game is marked Checked only once it has been verified. Anti-cheat compatibility is your decision.</span><span lang="fr">L'application affiche un avis sur les règles pour chaque jeu. Un jeu n'est marqué Vérifié qu'après vérification. La compatibilité anti-triche reste sous ta responsabilité.</span></p>
+      <h2><span lang="en">Fortnite and other games</span><span lang="fr">Fortnite et les autres jeux</span></h2>
+      <p class="muted" style="margin-top:var(--s4)"><span lang="en">FastConfig was built around Fortnite, so a few things only exist there: graphics settings, settings file repair and the account switcher. The rest works with any game, and you add a game by choosing its <code>.exe</code>.</span><span lang="fr">FastConfig est construit autour de Fortnite, donc quelques fonctions n'existent que là : réglages graphiques, réparation du fichier de réglages et changeur de compte. Le reste marche avec n'importe quel jeu, et tu ajoutes un jeu en choisissant son <code>.exe</code>.</span></p>
+      <p class="muted" style="font-size:14.5px"><span lang="en">The app shows a rules notice for each game. A game is marked Checked only once it has been verified. Anti-cheat compatibility is your decision.</span><span lang="fr">L'application affiche un avis sur les règles pour chaque jeu. Un jeu n'est marqué Vérifié qu'après vérification. La compatibilité anti-triche reste sous ta responsabilité.</span></p>
     </div>
     <div class="tw matrix">
       <table>
         <caption class="sr"><span lang="en">What FastConfig does in Fortnite and in other games</span><span lang="fr">Ce que FastConfig fait dans Fortnite et dans les autres jeux</span></caption>
         <thead><tr><th scope="col"></th><th scope="col">Fortnite</th><th scope="col"><span lang="en">Other (.exe)</span><span lang="fr">Autre (.exe)</span></th></tr></thead>
         <tbody>
-          <tr><th scope="row"><span lang="en">Stretched screen</span><span lang="fr">Écran étiré</span></th><td><i class="y"></i><b class="yn yes">YES</b></td><td><i class="y"></i><b class="yn yes">YES</b></td></tr>
-          <tr><th scope="row"><span lang="en">Colours</span><span lang="fr">Couleurs</span></th><td><i class="y"></i><b class="yn yes">YES</b></td><td><i class="y"></i><b class="yn yes">YES</b></td></tr>
-          <tr><th scope="row"><span lang="en">Crosshair</span><span lang="fr">Réticule</span></th><td><i class="y"></i><b class="yn yes">YES</b></td><td><i class="y"></i><b class="yn yes">YES</b></td></tr>
-          <tr><th scope="row"><span lang="en">Key overlays</span><span lang="fr">Touches à l'écran</span></th><td><i class="y"></i><b class="yn yes">YES</b></td><td><i class="y"></i><b class="yn yes">YES</b></td></tr>
-          <tr><th scope="row"><span lang="en">Controller tools</span><span lang="fr">Outils manette</span></th><td><i class="y"></i><b class="yn yes">YES</b></td><td><i class="y"></i><b class="yn yes">YES</b></td></tr>
-          <tr><th scope="row"><span lang="en">PC boost</span><span lang="fr">Boost PC</span></th><td><i class="y"></i><b class="yn yes">YES</b></td><td><i class="y"></i><b class="yn yes">YES</b></td></tr>
-          <tr><th scope="row"><span lang="en">Graphics preset in the game file</span><span lang="fr">Graphismes dans le fichier du jeu</span></th><td><i class="y"></i><b class="yn yes">YES</b></td><td><i class="o"></i><b class="yn no">NO</b></td></tr>
-          <tr><th scope="row"><span lang="en">Account switcher</span><span lang="fr">Changeur de compte</span></th><td><i class="y"></i><b class="yn yes">YES</b></td><td><i class="o"></i><b class="yn no">NO</b></td></tr>
-          <tr><th scope="row"><span lang="en">Settings file repair</span><span lang="fr">Réparation du fichier de réglages</span></th><td><i class="y"></i><b class="yn yes">YES</b></td><td><i class="o"></i><b class="yn no">NO</b></td></tr>
+          <tr><th scope="row"><span lang="en">Stretched screen</span><span lang="fr">Écran étiré</span></th><td class="y"><span lang="en">Yes</span><span lang="fr">Oui</span></td><td class="y"><span lang="en">Yes</span><span lang="fr">Oui</span></td></tr>
+          <tr><th scope="row"><span lang="en">Colours</span><span lang="fr">Couleurs</span></th><td class="y"><span lang="en">Yes</span><span lang="fr">Oui</span></td><td class="y"><span lang="en">Yes</span><span lang="fr">Oui</span></td></tr>
+          <tr><th scope="row"><span lang="en">Crosshair</span><span lang="fr">Viseur</span></th><td class="y"><span lang="en">Yes</span><span lang="fr">Oui</span></td><td class="y"><span lang="en">Yes</span><span lang="fr">Oui</span></td></tr>
+          <tr><th scope="row"><span lang="en">Key overlays</span><span lang="fr">Touches à l'écran</span></th><td class="y"><span lang="en">Yes</span><span lang="fr">Oui</span></td><td class="y"><span lang="en">Yes</span><span lang="fr">Oui</span></td></tr>
+          <tr><th scope="row"><span lang="en">Controller tools</span><span lang="fr">Outils manette</span></th><td class="y"><span lang="en">Yes</span><span lang="fr">Oui</span></td><td class="y"><span lang="en">Yes</span><span lang="fr">Oui</span></td></tr>
+          <tr><th scope="row"><span lang="en">PC boost</span><span lang="fr">Boost PC</span></th><td class="y"><span lang="en">Yes</span><span lang="fr">Oui</span></td><td class="y"><span lang="en">Yes</span><span lang="fr">Oui</span></td></tr>
+          <tr><th scope="row"><span lang="en">Graphics preset in the game file</span><span lang="fr">Graphismes dans le fichier du jeu</span></th><td class="y"><span lang="en">Yes</span><span lang="fr">Oui</span></td><td class="n"><span lang="en">No</span><span lang="fr">Non</span></td></tr>
+          <tr><th scope="row"><span lang="en">Account switcher</span><span lang="fr">Changeur de compte</span></th><td class="y"><span lang="en">Yes</span><span lang="fr">Oui</span></td><td class="n"><span lang="en">No</span><span lang="fr">Non</span></td></tr>
+          <tr><th scope="row"><span lang="en">Settings file repair</span><span lang="fr">Réparation du fichier de réglages</span></th><td class="y"><span lang="en">Yes</span><span lang="fr">Oui</span></td><td class="n"><span lang="en">No</span><span lang="fr">Non</span></td></tr>
         </tbody>
       </table>
     </div>
   </div>
 </section>
 
-<!-- WHY I MADE THIS -->
+<!-- WHY -->
 <section class="sec alt" id="why">
   <div class="wrap why">
     <div>
-      <span class="tag"><span lang="en">Why</span><span lang="fr">Pourquoi</span></span>
-      <h2><span lang="en">Why FastConfig</span><span lang="fr">Pourquoi FastConfig</span></h2>
-      <div class="me">
-        <b><span lang="en">Independent project</span><span lang="fr">Projet indépendant</span></b>
-        <p><span lang="en">Designed and maintained by a single developer. Replies can take a day or two.</span><span lang="fr">Conçu et maintenu par un seul développeur. Les réponses peuvent prendre un jour ou deux.</span></p>
-      </div>
+      <h2><span lang="en">Why I made it</span><span lang="fr">Pourquoi je l'ai fait</span></h2>
+      <p class="muted" style="margin-top:var(--s4);max-width:24em"><span lang="en">One developer. Replies can take a day or two.</span><span lang="fr">Un seul développeur. Les réponses peuvent prendre un jour ou deux.</span></p>
     </div>
     <div class="story">
-      <p><span lang="en">Before each session, the same chores: stretched resolution, colours, crosshair, a few Windows tweaks. Then undoing them all afterwards.</span><span lang="fr">Avant chaque session, les mêmes corvées : résolution étirée, couleurs, viseur, quelques réglages Windows. Puis tout défaire ensuite.</span></p>
-      <p><span lang="en">I built FastConfig to reduce that to one button to apply your setup and one button to restore your PC.</span><span lang="fr">J'ai créé FastConfig pour ramener tout cela à un bouton qui applique ton setup et un bouton qui remet ton PC en état.</span></p>
-      <p><span lang="en">It stays simple by design: features are separate modules, and nothing runs unless you switch it on.</span><span lang="fr">La simplicité est voulue : chaque fonction est un module distinct, et rien ne tourne sans que tu l'actives.</span></p>
-      <p><span lang="en">FastConfig is free, with no ads and no account. It is currently in beta, and <a href="#support">support on Ko-fi</a> helps fund its development.</span><span lang="fr">FastConfig est gratuit, sans pub et sans compte. Il est actuellement en bêta, et un <a href="#support">soutien sur Ko-fi</a> aide à financer son développement.</span></p>
+      <p><span lang="en">Before each session it was the same list: stretched resolution, colours, crosshair, a few Windows options, and then undoing all of it afterwards. FastConfig does that with one button and puts it back with another.</span><span lang="fr">Avant chaque session, c'était la même liste : résolution étirée, couleurs, viseur, quelques options Windows, puis tout défaire ensuite. FastConfig le fait avec un bouton et remet tout avec un autre.</span></p>
+      <p><span lang="en">Each feature is a separate module, and nothing runs unless you switch it on.</span><span lang="fr">Chaque fonction est un module à part, et rien ne tourne si tu ne l'actives pas.</span></p>
+      <p><span lang="en">It is free, with no ads and no account, and it is still in beta. If you want to help, there is a <a href="#support">Ko-fi page</a>.</span><span lang="fr">C'est gratuit, sans pub et sans compte, et c'est encore en bêta. Si tu veux aider, il y a une <a href="#support">page Ko-fi</a>.</span></p>
     </div>
   </div>
 </section>
@@ -642,31 +530,31 @@ html:not(.has-discord) .dc{display:none}
 <!-- INSTALL -->
 <section class="sec" id="install">
   <div class="wrap">
-    <div class="shead rv">
-      <div><span class="tag"><span lang="en">Install</span><span lang="fr">Installer</span></span><h2><span lang="en">Install in three steps</span><span lang="fr">Installe en trois étapes</span></h2></div>
-      <p><span lang="en">No admin rights needed for the basics. Nothing changes on your PC until you press Activate.</span><span lang="fr">Pas besoin de droits admin pour l'essentiel. Rien ne change sur ton PC avant que tu appuies sur Activer.</span></p>
+    <div class="shead">
+      <div><h2><span lang="en">Install</span><span lang="fr">Installer</span></h2></div>
+      <p><span lang="en">The basics need no admin rights. Nothing changes on your PC until you press Activate.</span><span lang="fr">L'essentiel n'a pas besoin de droits admin. Rien ne change sur ton PC avant que tu appuies sur Activer.</span></p>
     </div>
     <ol class="steps">
-      <li class="rv"><h3><span lang="en">Download</span><span lang="fr">Télécharge</span></h3>
+      <li ><h3><span lang="en">Download</span><span lang="fr">Télécharge</span></h3>
         <p><span lang="en">Click Download and choose a format. The <b>installer</b> adds the app with its shortcuts. The <b>portable ZIP</b> installs nothing.</span><span lang="fr">Clique sur Télécharger et choisis un format. L'<b>installateur</b> ajoute l'application avec ses raccourcis. Le <b>ZIP portable</b> n'installe rien.</span></p></li>
-      <li class="rv" style="--d:.08s"><h3><span lang="en">Unblock and extract</span><span lang="fr">Débloque et extrais</span></h3>
+      <li ><h3><span lang="en">Unblock and extract</span><span lang="fr">Débloque et extrais</span></h3>
         <p><span lang="en">ZIP: right-click it, Properties, tick <b>Unblock</b>, OK, then Extract all. Installer: double-click to run.</span><span lang="fr">ZIP : clic droit, Propriétés, coche <b>Débloquer</b>, OK, puis Extraire tout. Installateur : double-clique pour le lancer.</span></p></li>
-      <li class="rv" style="--d:.16s"><h3><span lang="en">Run it, then Activate</span><span lang="fr">Lance-la, puis Activer</span></h3>
+      <li ><h3><span lang="en">Run it, then Activate</span><span lang="fr">Lance-la, puis Activer</span></h3>
         <p><span lang="en">Open <code>FastConfig.exe</code> and press <b>Activate</b>. If something looks wrong, run the <b>Emergency reset</b> shortcut.</span><span lang="fr">Ouvre <code>FastConfig.exe</code> et appuie sur <b>Activer</b>. En cas de problème, lance le raccourci <b>Reset d'urgence</b>.</span></p></li>
     </ol>
-    <div class="dl rv">
+    <div class="dl">
       <div>
         <h3><span lang="en">Download</span><span lang="fr">Téléchargement</span></h3>
         <p class="muted" style="margin:0"><span lang="en">The latest build is on GitHub, and earlier versions are listed further down.</span><span lang="fr">La dernière version est sur GitHub, et les précédentes sont listées plus bas.</span></p>
         <ul>
-          <li><span lang="en"><b>The app updates itself:</b> it checks for a new version at launch and updates in one click.</span><span lang="fr"><b>L'appli se met à jour toute seule :</b> elle cherche une nouvelle version au lancement et se met à jour en un clic.</span></li>
+          <li><span lang="en">If you let it use the internet, the app checks for a new version at launch and updates in one click.</span><span lang="fr">Si tu l'autorises à utiliser internet, l'appli cherche une nouvelle version au lancement et se met à jour en un clic.</span></li>
           <li><span lang="en">Updating the ZIP by hand: quit the app, delete the old folder, extract the new one in the same place. Your settings stay.</span><span lang="fr">Mettre à jour le ZIP à la main : ferme l'appli, supprime l'ancien dossier, extrais le nouveau au même endroit. Tes réglages restent.</span></li>
           <li><span lang="en">Windows 10 or 11. Other platforms: later.</span><span lang="fr">Windows 10 ou 11. Autres plateformes : plus tard.</span></li>
         </ul>
-        <div class="cta"><a class="btn primary" data-dl href="https://github.com/Lxpuss/fastconfig/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg><span><span lang="en">Download the latest</span><span lang="fr">Télécharger la dernière</span></span></a></div>
+        <div class="cta"><a class="btn primary" data-dl href="https://github.com/Lxpuss/fastconfig/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg><span><span lang="en">Download the latest</span><span lang="fr">Télécharger la dernière</span></span></a></div>
       </div>
       <div>
-        <h3 style="color:var(--warn)"><span lang="en">It's a beta</span><span lang="fr">C'est une bêta</span></h3>
+        <h3><span lang="en">It's a beta</span><span lang="fr">C'est une bêta</span></h3>
         <p style="margin-top:8px"><span lang="en">FastConfig is still in development. To report a problem, go to Settings > Help > Export diagnostics and attach the text file to your report. Review it first, as it can contain file paths.</span><span lang="fr">FastConfig est encore en développement. Pour signaler un problème, va dans Réglages > Aide > Exporter le diagnostic et joins le fichier texte à ton signalement. Relis-le avant : il peut contenir des chemins de fichiers.</span></p>
       </div>
     </div>
@@ -678,22 +566,27 @@ html:not(.has-discord) .dc{display:none}
   <div class="wrap">
     <div class="warn-grid">
       <div>
-        <span class="tag w"><span lang="en">Safety</span><span lang="fr">Sécurité</span></span>
         <h2><span lang="en">Why Windows or Chrome may warn you</span><span lang="fr">Pourquoi Windows ou Chrome peut t'avertir</span></h2>
-        <p class="big"><span lang="en">FastConfig is a free app from an independent developer and does not yet have a code-signing certificate. Windows, Chrome and some antivirus tools warn about unsigned apps that are not yet widely downloaded. Caution is sensible, so here is how to check your download.</span><span lang="fr">FastConfig est une application gratuite d'un développeur indépendant et n'a pas encore de certificat de signature de code. Windows, Chrome et certains antivirus avertissent pour les applications non signées et encore peu téléchargées. La prudence est normale : voici comment vérifier ton téléchargement.</span></p>
+        <p class="big"><span lang="en">FastConfig is not code-signed yet. Windows, Chrome and some antivirus tools warn about unsigned apps that few people have downloaded. The warning goes away for an app once it is signed or widely downloaded. Here is how to check the file yourself before you run it.</span><span lang="fr">FastConfig n'est pas encore signé. Windows, Chrome et certains antivirus avertissent pour les applications non signées que peu de gens ont téléchargées. L'avertissement disparaît quand l'application est signée ou très téléchargée. Voici comment vérifier le fichier toi-même avant de le lancer.</span></p>
         <div class="verify">
           <h3><span lang="en">Check the file</span><span lang="fr">Vérifie le fichier</span></h3>
-          <p><span lang="en">Each release lists a SHA-256 for every file (see Versions below). Compare it with the one PowerShell gives you:</span><span lang="fr">Chaque version liste un SHA-256 pour chaque fichier (voir Versions plus bas). Compare-le avec celui que te donne PowerShell :</span></p>
+          <ol class="plain">
+            <li><span lang="en">Download from the releases list below. Each release shows a SHA-256 for each file.</span><span lang="fr">Télécharge depuis la liste des versions plus bas. Chaque version affiche un SHA-256 pour chaque fichier.</span></li>
+            <li><span lang="en">In PowerShell, run this in the folder of the download:</span><span lang="fr">Dans PowerShell, lance ceci dans le dossier du téléchargement :</span></li>
+          </ol>
           <code class="cmd">Get-FileHash .\FastConfig-0.9.4-portable.zip</code>
-          <p><span lang="en">The source code is not public yet. The README lists what the app changes and how each change is restored. If in doubt, choose the portable ZIP, which installs nothing.</span><span lang="fr">Le code source n'est pas encore public. Le README liste ce que l'application change et comment chaque changement est restauré. En cas de doute, choisis le ZIP portable, qui n'installe rien.</span></p>
+          <ol class="plain" start="3">
+            <li><span lang="en">Compare the result with the one on the page. If they differ, do not run the file.</span><span lang="fr">Compare le résultat avec celui de la page. S'ils sont différents, ne lance pas le fichier.</span></li>
+          </ol>
+          <p><span lang="en">The portable ZIP installs nothing: unzip it, run <code>FastConfig.exe</code>, delete the folder to remove it. The source code is on <a href="https://github.com/Lxpuss/fastconfig/tree/main/source">GitHub</a>. What the app changes, and how each change is restored, is listed below.</span><span lang="fr">Le ZIP portable n'installe rien : décompresse-le, lance <code>FastConfig.exe</code>, supprime le dossier pour l'enlever. Le code source est sur <a href="https://github.com/Lxpuss/fastconfig/tree/main/source">GitHub</a>. Ce que l'application change, et comment chaque changement est restauré, est listé plus bas.</span></p>
         </div>
       </div>
       <div>
         <h3 class="clkh"><span lang="en">What to click</span><span lang="fr">Sur quoi cliquer</span></h3>
         <ol class="clk">
-          <li><b><span lang="en">Chrome blocks the download</span><span lang="fr">Chrome bloque le téléchargement</span></b><span><span lang="en">In the downloads list, open the three dots and pick <b style="display:inline;color:var(--text)">Keep</b>.</span><span lang="fr">Dans la liste des téléchargements, ouvre les trois points et choisis <b style="display:inline;color:var(--text)">Conserver</b>.</span></span></li>
-          <li><b><span lang="en">The ZIP: unblock it</span><span lang="fr">Le ZIP : débloque-le</span></b><span><span lang="en">Right-click the .zip, Properties, tick <b style="display:inline;color:var(--text)">Unblock</b> at the bottom, OK. Then extract.</span><span lang="fr">Clic droit sur le .zip, Propriétés, coche <b style="display:inline;color:var(--text)">Débloquer</b> en bas, OK. Puis extrais.</span></span></li>
-          <li><b><span lang="en">SmartScreen says “Windows protected your PC”</span><span lang="fr">SmartScreen dit « Windows a protégé votre PC »</span></b><span><span lang="en">Click <b style="display:inline;color:var(--text)">More info</b>, then <b style="display:inline;color:var(--text)">Run anyway</b>.</span><span lang="fr">Clique sur <b style="display:inline;color:var(--text)">Informations complémentaires</b>, puis <b style="display:inline;color:var(--text)">Exécuter quand même</b>.</span></span></li>
+          <li><b><span lang="en">Chrome blocks the download</span><span lang="fr">Chrome bloque le téléchargement</span></b><span><span lang="en">In the downloads list, open the three dots and pick <b>Keep</b>.</span><span lang="fr">Dans la liste des téléchargements, ouvre les trois points et choisis <b>Conserver</b>.</span></span></li>
+          <li><b><span lang="en">The ZIP: unblock it</span><span lang="fr">Le ZIP : débloque-le</span></b><span><span lang="en">Right-click the .zip, Properties, tick <b>Unblock</b> at the bottom, OK. Then extract.</span><span lang="fr">Clic droit sur le .zip, Propriétés, coche <b>Débloquer</b> en bas, OK. Puis extrais.</span></span></li>
+          <li><b><span lang="en">SmartScreen says “Windows protected your PC”</span><span lang="fr">SmartScreen dit « Windows a protégé votre PC »</span></b><span><span lang="en">Click <b>More info</b>, then <b>Run anyway</b>.</span><span lang="fr">Clique sur <b>Informations complémentaires</b>, puis <b>Exécuter quand même</b>.</span></span></li>
           <li><b><span lang="en">Your antivirus quarantines it</span><span lang="fr">Ton antivirus le met en quarantaine</span></b><span><span lang="en">Restore the file and add an exception for the FastConfig folder.</span><span lang="fr">Restaure le fichier et ajoute une exception pour le dossier FastConfig.</span></span></li>
         </ol>
       </div>
@@ -721,7 +614,7 @@ html:not(.has-discord) .dc{display:none}
         <h3><span lang="en">Rights and data</span><span lang="fr">Droits et données</span></h3>
         <ul>
           <li><span lang="en">No admin for the basics. A few PC boost options (pausing Windows Update and indexing) ask for it, only if you switch them on.</span><span lang="fr">Pas d'admin pour l'essentiel. Quelques options du boost PC (pause de Windows Update et de l'indexation) en demandent, seulement si tu les actives.</span></li>
-          <li><span lang="en">No account, no telemetry. Settings live in <code>%APPDATA%\TryhardSwitch</code>.</span><span lang="fr">Pas de compte, pas de télémétrie. Les réglages sont dans <code>%APPDATA%\TryhardSwitch</code>.</span></li>
+          <li><span lang="en">No account, and the app sends no telemetry. Settings live in <code>%APPDATA%\TryhardSwitch</code>. Only this website counts visits and download clicks, anonymously.</span><span lang="fr">Pas de compte, et l'appli n'envoie aucune télémétrie. Les réglages sont dans <code>%APPDATA%\TryhardSwitch</code>. Seul ce site compte les visites et les clics de téléchargement, de façon anonyme.</span></li>
           <li><span lang="en">You choose whether the app may use the internet. If you say no, it never connects. If you say yes, it checks GitHub for a new version; lyrics (lrclib.net) and ping in In-game stats use it only if you turn them on.</span><span lang="fr">Tu choisis si l'appli peut utiliser internet. Si tu dis non, elle ne se connecte jamais. Si tu dis oui, elle cherche les nouvelles versions sur GitHub ; les paroles (lrclib.net) et le ping des Stats ne l'utilisent que si tu les actives.</span></li>
         </ul>
       </div>
@@ -740,18 +633,18 @@ html:not(.has-discord) .dc{display:none}
 <section class="sec" id="devlog">
   <div class="wrap">
     <div class="shead">
-      <div><span class="tag"><span lang="en">Devlog</span><span lang="fr">Devlog</span></span><h2><span lang="en">Release notes</span><span lang="fr">Notes de version</span></h2></div>
-      <p><span lang="en">What changed in each release, newest first.</span><span lang="fr">Ce qui change à chaque version, de la plus récente à la plus ancienne.</span></p>
+      <div><h2><span lang="en">Release notes</span><span lang="fr">Notes de version</span></h2></div>
+      <p><span lang="en">What changed in each release, newest first. The full list is in CHANGELOG.md on GitHub.</span><span lang="fr">Ce qui change à chaque version, de la plus récente à la plus ancienne. La liste complète est dans CHANGELOG.md sur GitHub.</span></p>
     </div>
     <div class="log">
       <article>
         <div class="lh"><b>0.9.4 beta</b><small>2026-12-13</small></div>
         <div>
           <ul>
-            <li><span lang="en"><b>Fortnite is now a plugin.</b> Add it from the Library. If you already use it, FastConfig installs it for you.</span><span lang="fr"><b>Fortnite est maintenant un plugin.</b> Ajoute-le depuis la Bibliothèque. Si tu l'utilises déjà, FastConfig l'installe pour toi.</span></li>
-            <li><span lang="en"><b>Simpler.</b> A fixed sidebar, one Fortnite page, one screen and colours page, a shorter first setup.</span><span lang="fr"><b>Plus simple.</b> Une barre latérale fixe, une seule page Fortnite, une page écran et couleurs, une première configuration plus courte.</span></li>
-            <li><span lang="en"><b>Rendering mode on Home.</b> Performance or DirectX stays chosen.</span><span lang="fr"><b>Mode de rendu sur l'accueil.</b> Performance ou DirectX reste choisi.</span></li>
-            <li><span lang="en"><b>Fixed.</b> Stretched screen and graphics settings no longer switch off on their own.</span><span lang="fr"><b>Corrigé.</b> L'écran étiré et les réglages graphiques ne se désactivent plus tout seuls.</span></li>
+            <li><span lang="en">Fortnite and Epic Games features are now a plugin, added from the Library. If you already used them, the plugin is installed for you.</span><span lang="fr">Les fonctions Fortnite et Epic Games sont maintenant un plugin, ajouté depuis la Bibliothèque. Si tu les utilisais déjà, le plugin est installé pour toi.</span></li>
+            <li><span lang="en">Simpler navigation: a fixed sidebar, one Fortnite page, one Screen and colours page, one PC boost page, and a shorter first setup.</span><span lang="fr">Navigation plus simple : une barre latérale fixe, une page Fortnite, une page Écran et couleurs, une page Boost PC, et une première configuration plus courte.</span></li>
+            <li><span lang="en">The rendering mode (Performance or DirectX) is chosen on Home and stays.</span><span lang="fr">Le mode de rendu (Performance ou DirectX) se choisit sur l'accueil et reste.</span></li>
+            <li><span lang="en">Fixed: the stretched screen, vibrance and Fortnite graphics settings no longer switch off on their own. Overlays come back above the taskbar and Start menu. Some French texts were missing.</span><span lang="fr">Corrigé : l'écran étiré, la vibrance et les réglages graphiques Fortnite ne se désactivent plus tout seuls. Les overlays repassent au-dessus de la barre des tâches et du menu Démarrer. Des textes français manquaient.</span></li>
           </ul>
         </div>
       </article>
@@ -759,10 +652,9 @@ html:not(.has-discord) .dc{display:none}
         <div class="lh"><b>0.9.3 beta</b><small>2026-12-12</small></div>
         <div>
           <ul>
-            <li><span lang="en"><b>New (beta).</b> Clips, screen recording, screenshots, in-game stats, app volume and session recap. Most have not been tried in a real game yet.</span><span lang="fr"><b>Nouveau (bêta).</b> Clips, enregistrement d'écran, captures, stats en jeu, volume par appli et bilan de session. La plupart n'ont pas encore été essayés en vraie partie.</span></li>
-            <li><span lang="en"><b>You choose the internet.</b> Automatic updates, or the app never connects.</span><span lang="fr"><b>Internet, c'est toi qui choisis.</b> Mises à jour automatiques, ou l'appli ne se connecte jamais.</span></li>
-            <li><span lang="en">The Library is sorted into five groups, with clearer words.</span><span lang="fr">La Bibliothèque est rangée en cinq groupes, avec des mots plus clairs.</span></li>
-            <li><span lang="en">A warning at launch: read your game's rules.</span><span lang="fr">Un avertissement au lancement : lis les règles de ton jeu.</span></li>
+            <li><span lang="en">New modules, in beta (most have not been tried in a real game yet): clips, screen recording, screenshots, in-game stats, per-app volume and a session recap.</span><span lang="fr">Nouveaux modules, en bêta (la plupart n'ont pas encore été essayés en vraie partie) : clips, enregistrement d'écran, captures, stats en jeu, volume par appli et bilan de session.</span></li>
+            <li><span lang="en">You choose between automatic updates and an app that never connects to the internet.</span><span lang="fr">Tu choisis entre les mises à jour automatiques et une appli qui ne se connecte jamais à internet.</span></li>
+            <li><span lang="en">The Library is sorted into five groups. A warning at launch asks you to read your game's rules.</span><span lang="fr">La Bibliothèque est rangée en cinq groupes. Un avertissement au lancement demande de lire les règles de ton jeu.</span></li>
           </ul>
         </div>
       </article>
@@ -770,10 +662,9 @@ html:not(.has-discord) .dc{display:none}
         <div class="lh"><b>0.9.2.1 beta</b><small>2026-12-12</small></div>
         <div>
           <ul>
-            <li><span lang="en"><b>Fewer, fuller modules.</b> Each module has all its settings on its own page.</span><span lang="fr"><b>Des modules regroupés et complets.</b> Chaque module a tous ses réglages sur sa propre page.</span></li>
-            <li><span lang="en"><b>Smoother.</b> Sliders and clicks respond much faster.</span><span lang="fr"><b>Plus fluide.</b> Les curseurs et les clics répondent bien plus vite.</span></li>
-            <li><span lang="en">Updates install on their own (can be switched off).</span><span lang="fr">Les mises à jour s'installent toutes seules (désactivable).</span></li>
-            <li><span lang="en">Fixed: screen flipping with Fortnite in exclusive fullscreen, overlays lost off screen, window moving, an old Windows title bar drawn over the app.</span><span lang="fr">Corrigé : l'écran qui bascule avec Fortnite en plein écran exclusif, les overlays hors de l'écran, la fenêtre qui bouge, une vieille barre Windows dessinée par-dessus l'appli.</span></li>
+            <li><span lang="en">Fewer, fuller modules: each one has all its settings on its own page. Updates install on their own, and this can be switched off.</span><span lang="fr">Moins de modules, mais plus complets : chacun a tous ses réglages sur sa page. Les mises à jour s'installent toutes seules, et c'est désactivable.</span></li>
+            <li><span lang="en">Sliders and clicks answer faster.</span><span lang="fr">Les curseurs et les clics répondent plus vite.</span></li>
+            <li><span lang="en">Fixed: the screen flipping between two sizes with Fortnite in exclusive fullscreen, overlays left off screen after a resolution change, the window moving when the screen is stretched, an old Windows title bar drawn over the app.</span><span lang="fr">Corrigé : l'écran qui bascule entre deux tailles avec Fortnite en plein écran exclusif, les overlays laissés hors de l'écran après un changement de résolution, la fenêtre qui bouge quand l'écran est étiré, une vieille barre de titre Windows dessinée par-dessus l'appli.</span></li>
           </ul>
         </div>
       </article>
@@ -781,10 +672,9 @@ html:not(.has-discord) .dc{display:none}
         <div class="lh"><b>0.9.2 beta</b><small>2026-12-12</small></div>
         <div>
           <ul>
-            <li><span lang="en"><b>Small modules.</b> Fortnite graphics, colours, PC boost, overlays, decor and the account switcher are now separate, each with its own switch, page and explanation.</span><span lang="fr"><b>Petits modules.</b> Graphismes Fortnite, couleurs, boost PC, overlays, décor et changeur de compte sont désormais séparés, chacun avec son interrupteur, sa page et son explication.</span></li>
-            <li><span lang="en">A Library with search, groups and a Recommended starting set. Older presets are upgraded automatically.</span><span lang="fr">Une Bibliothèque avec recherche, groupes et une sélection Recommandée. Les anciens préréglages sont mis à niveau automatiquement.</span></li>
-            <li><span lang="en">Windowed games follow the stretched screen without a restart. Fullscreen games indicate clearly when one is needed.</span><span lang="fr">Les jeux en fenêtre suivent l'écran étiré sans redémarrage. Les jeux en plein écran indiquent clairement quand il en faut un.</span></li>
-            <li><span lang="en">Lighter: memory is released when the app is hidden, and the Library opens faster.</span><span lang="fr">Plus léger : la mémoire est libérée quand l'application est cachée, et la Bibliothèque s'ouvre plus vite.</span></li>
+            <li><span lang="en">Fortnite graphics, colours, PC boost, overlays, decor and the account switcher are split into separate modules, each with its own switch and page.</span><span lang="fr">Graphismes Fortnite, couleurs, boost PC, overlays, décor et changeur de compte sont séparés en modules, chacun avec son interrupteur et sa page.</span></li>
+            <li><span lang="en">A Library with search, groups and a recommended starting set. Old presets are upgraded automatically.</span><span lang="fr">Une Bibliothèque avec recherche, groupes et une sélection de départ. Les anciens préréglages sont mis à niveau automatiquement.</span></li>
+            <li><span lang="en">Windowed games follow the stretched screen without a restart; fullscreen games say when they need one. The app gives its memory back when hidden or idle.</span><span lang="fr">Les jeux en fenêtre suivent l'écran étiré sans redémarrage ; les jeux en plein écran disent quand il en faut un. L'appli rend sa mémoire quand elle est cachée ou inactive.</span></li>
           </ul>
         </div>
       </article>
@@ -792,30 +682,22 @@ html:not(.has-discord) .dc{display:none}
         <div class="lh"><b>0.9.1 beta</b><small>2026-12-09</small></div>
         <div>
           <ul>
-            <li><span lang="en"><b>Automatic updates.</b> The app checks at launch and updates in one click. Every file is checked before it is installed.</span><span lang="fr"><b>Mises à jour automatiques.</b> L'appli vérifie au lancement et se met à jour en un clic. Chaque fichier est vérifié avant l'installation.</span></li>
-            <li><span lang="en">Versions with a known problem are flagged with the reason. Serious cases update automatically.</span><span lang="fr">Les versions avec un problème connu sont signalées, avec la raison. Les cas graves se mettent à jour automatiquement.</span></li>
-            <li><span lang="en">The window can be resized, maximized and set to full screen.</span><span lang="fr">La fenêtre se redimensionne, se maximise et passe en plein écran.</span></li>
-            <li><span lang="en">The stretched screen is put back if a game resets it, and it has its own switch in the quick menu.</span><span lang="fr">L'écran étiré est remis si un jeu le réinitialise, et il a son interrupteur dans le menu rapide.</span></li>
-            <li><span lang="en">Simpler first launch, simpler settings, and an easier theme creator.</span><span lang="fr">Premier lancement plus simple, réglages plus simples, et un créateur de thème plus facile.</span></li>
-            <li><span lang="en">Each preset can pick its screen. Fortnite graphics are more detailed.</span><span lang="fr">Chaque préréglage peut choisir son écran. Les graphismes Fortnite sont plus détaillés.</span></li>
+            <li><span lang="en">Automatic updates: the app checks at launch and updates in one click. Every file is checked before it is installed.</span><span lang="fr">Mises à jour automatiques : l'appli vérifie au lancement et se met à jour en un clic. Chaque fichier est vérifié avant l'installation.</span></li>
+            <li><span lang="en">Versions with a known problem are flagged with the reason. The serious ones update themselves.</span><span lang="fr">Les versions avec un problème connu sont signalées, avec la raison. Les plus graves se mettent à jour toutes seules.</span></li>
+            <li><span lang="en">The window can be resized, maximized and put in full screen. The stretched screen is put back if a game resets it, and has a switch in the quick menu.</span><span lang="fr">La fenêtre se redimensionne, se maximise et passe en plein écran. L'écran étiré est remis si un jeu le réinitialise, et il a un interrupteur dans le menu rapide.</span></li>
+            <li><span lang="en">Each preset can pick its screen. More detailed Fortnite graphics. Simpler first launch and settings.</span><span lang="fr">Chaque préréglage peut choisir son écran. Graphismes Fortnite plus détaillés. Premier lancement et réglages plus simples.</span></li>
           </ul>
         </div>
       </article>
       <article>
         <div class="lh"><b>0.9.0 beta</b><small>2026-12-08</small></div>
         <div>
-          <p><span lang="en">First beta. It already included most of what the app does today.</span><span lang="fr">Première bêta. Elle comprenait déjà l'essentiel des fonctions actuelles.</span></p>
+          <p><span lang="en">First beta.</span><span lang="fr">Première bêta.</span></p>
           <ul>
-            <li><span lang="en">One <b>Activate</b> button and one <b>Back to normal</b>. Activate turns on everything you picked, Back to normal puts back what was there before.</span><span lang="fr">Un bouton <b>Activer</b> et un bouton <b>Retour à la normale</b>. Activer allume tout ce que tu as choisi, Retour à la normale remet ce qu'il y avait avant.</span></li>
-            <li><span lang="en"><b>Stretched screen</b> with your own resolution and refresh rate, <b>brighter colours</b>, and <b>Fortnite graphics</b> written for you (quality, resolution, motion blur). A copy of the original file is kept and can be restored.</span><span lang="fr"><b>Écran étiré</b> avec ta résolution et ta fréquence, <b>couleurs plus vives</b>, et <b>graphismes Fortnite</b> écrits pour toi (qualité, résolution, flou de mouvement). Une copie du fichier d'origine est gardée et restaurable.</span></li>
-            <li><span lang="en"><b>PC boost</b>: power plan, mouse acceleration, Game Mode, background recording, Windows Update and indexing paused while you play. Every value is saved first and restored after, even after a crash.</span><span lang="fr"><b>Boost PC</b> : plan d'alimentation, accélération de la souris, Mode Jeu, enregistrement en arrière-plan, Windows Update et indexation en pause pendant que tu joues. Chaque valeur est sauvegardée avant et remise après, même après un plantage.</span></li>
-            <li><span lang="en">A <b>crosshair studio</b>: ready shapes, a layer editor, colours, size and outline, a live preview, sharing and importing.</span><span lang="fr">Un <b>studio de viseur</b> : formes prêtes, éditeur de calques, couleurs, taille et contour, aperçu en direct, partage et import.</span></li>
-            <li><span lang="en"><b>Input overlays</b> for keyboard, mouse and controller, plus <b>decor</b> (pictures, GIFs, text) and a <b>now playing</b> card, all as transparent windows over the game. Nothing is injected into the game.</span><span lang="fr">Des <b>overlays de touches</b> pour clavier, souris et manette, plus du <b>décor</b> (images, GIF, texte) et une carte <b>en cours de lecture</b>, le tout en fenêtres transparentes au-dessus du jeu. Rien n'est injecté dans le jeu.</span></li>
-            <li><span lang="en">A <b>quick menu</b> on a hotkey (F8), a <b>Library</b> of modules and tools, a <b>module store</b>, and a <b>Game page</b> to start Fortnite after Activate and to Activate on launch and go Back on close.</span><span lang="fr">Un <b>menu rapide</b> sur un raccourci (F8), une <b>Bibliothèque</b> de modules et d'outils, un <b>magasin de modules</b>, et une <b>page Jeu</b> pour lancer Fortnite après Activer, activer au lancement et revenir à la normale à la fermeture.</span></li>
-            <li><span lang="en"><b>Controller tools</b>: live sticks, a 10 second drift test, dead zone advice, plus a sensitivity helper and key presets.</span><span lang="fr"><b>Outils manette</b> : sticks en direct, test de dérive de 10 secondes, conseil de zone morte, plus une aide de sensibilité et des préréglages de touches.</span></li>
-            <li><span lang="en"><b>Presets</b> you can name, save and switch, <b>per-game profiles</b>, backup and import of everything, and an <b>account switcher</b> that keeps your logins encrypted for your Windows user only.</span><span lang="fr">Des <b>préréglages</b> que tu nommes, sauvegardes et changes, des <b>profils par jeu</b>, sauvegarde et import de tout, et un <b>changeur de compte</b> qui garde tes connexions chiffrées pour ton utilisateur Windows seulement.</span></li>
-            <li><span lang="en"><b>Themes</b> (dark, light, gradients, your own colours), start with Windows, an <b>emergency reset</b> shortcut, diagnostics you can export, and a <b>Remove my data</b> button.</span><span lang="fr"><b>Thèmes</b> (sombre, clair, dégradés, tes couleurs), lancement avec Windows, un raccourci de <b>reset d'urgence</b>, des diagnostics exportables et un bouton <b>Supprimer mes données</b>.</span></li>
-            <li><span lang="en">A portable ZIP and an installer. In some cases Chrome flagged the unsigned installer; the ZIP was not affected. Automatic updates were not yet available.</span><span lang="fr">Un ZIP portable et un installateur. Dans certains cas, Chrome signalait l'installateur non signé ; le ZIP n'était pas concerné. Les mises à jour automatiques n'existaient pas encore.</span></li>
+            <li><span lang="en">Activate and Back to normal buttons. Stretched screen, colours, Fortnite graphics (a copy of the original file is kept) and PC boost, with every value saved first and restored afterwards, also after a crash.</span><span lang="fr">Boutons Activer et Retour à la normale. Écran étiré, couleurs, graphismes Fortnite (une copie du fichier d'origine est gardée) et boost PC, avec chaque valeur sauvegardée avant et restaurée après, même après un plantage.</span></li>
+            <li><span lang="en">Crosshair studio, on-screen keys for keyboard, mouse and controller, decor (pictures, GIFs, text) and a now playing card. They are transparent windows over the game; nothing is injected.</span><span lang="fr">Studio de viseur, touches à l'écran pour clavier, souris et manette, décor (images, GIF, texte) et une carte de lecture en cours. Ce sont des fenêtres transparentes au-dessus du jeu ; rien n'est injecté.</span></li>
+            <li><span lang="en">Quick menu on F8, a Library of modules, a Game page, controller tools, named presets, per-game profiles, backup and import, an account switcher, themes, an emergency reset shortcut, exportable diagnostics and a Remove my data button.</span><span lang="fr">Menu rapide sur F8, une Bibliothèque de modules, une page Jeu, des outils manette, des préréglages nommés, des profils par jeu, sauvegarde et import, un changeur de compte, des thèmes, un raccourci de reset d'urgence, des diagnostics exportables et un bouton Supprimer mes données.</span></li>
+            <li><span lang="en">Known issues: Chrome sometimes flagged the unsigned installer (the ZIP was not affected), and there were no automatic updates yet.</span><span lang="fr">Problèmes connus : Chrome signalait parfois l'installateur non signé (le ZIP n'était pas concerné), et il n'y avait pas encore de mises à jour automatiques.</span></li>
           </ul>
         </div>
       </article>
@@ -828,9 +710,8 @@ html:not(.has-discord) .dc{display:none}
   <div class="wrap">
     <div class="shead">
       <div>
-        <span class="tag"><span lang="en">Versions</span><span lang="fr">Versions</span></span>
-        <h2><span lang="en">Every release</span><span lang="fr">Toutes les versions</span></h2>
-        <div class="total" id="total" hidden style="margin-top:18px"><span><b id="totalN">0</b> <span lang="en">downloads of the installer and zip, counted by GitHub</span><span lang="fr">téléchargements de l'installateur et du zip, comptés par GitHub</span></span></div>
+        <h2><span lang="en">Downloads by version</span><span lang="fr">Téléchargements par version</span></h2>
+        <div class="total" id="total" hidden><span><b id="totalN">0</b> <span lang="en">downloads of the installer and zip, counted by GitHub</span><span lang="fr">téléchargements de l'installateur et du zip, comptés par GitHub</span></span></div>
       </div>
       <p><span lang="en">Newest first. A version with a known problem is flagged with the reason and the recommended replacement.</span><span lang="fr">De la plus récente à la plus ancienne. Une version avec un problème connu est signalée, avec la raison et la version à utiliser.</span></p>
     </div>
@@ -847,17 +728,16 @@ html:not(.has-discord) .dc{display:none}
 <section class="sec" id="faq">
   <div class="wrap faqg">
     <div class="side">
-      <span class="tag"><span lang="en">FAQ</span><span lang="fr">FAQ</span></span>
-      <h2><span lang="en">Frequently asked questions</span><span lang="fr">Questions fréquentes</span></h2>
-      <p><span lang="en">Still have a question? Open an issue on GitHub<span class="dc"> or ask on Discord</span>.</span><span lang="fr">Une autre question ? Ouvre un ticket sur GitHub<span class="dc"> ou demande sur Discord</span>.</span></p>
+      <h2>FAQ</h2>
+      <p><span lang="en">Not answered here? Open an issue on GitHub<span class="dc"> or ask on Discord</span>.</span><span lang="fr">Pas de réponse ici ? Ouvre un ticket sur GitHub<span class="dc"> ou demande sur Discord</span>.</span></p>
     </div>
     <div class="faq">
 <details class="q"><summary><span lang="en">Who develops FastConfig?</span><span lang="fr">Qui développe FastConfig ?</span></summary><div><p><span lang="en">An independent developer. Replies can take a day or two.</span><span lang="fr">Un développeur indépendant. Les réponses peuvent prendre un jour ou deux.</span></p></div></details>
-      <details class="q"><summary><span lang="en">Is it really free?</span><span lang="fr">C'est vraiment gratuit ?</span></summary><div><p><span lang="en">Yes. No ads, no account. Optional support is available further down.</span><span lang="fr">Oui. Pas de pub, pas de compte. Un soutien facultatif est possible plus bas.</span></p></div></details>
+      <details class="q"><summary><span lang="en">Is it free?</span><span lang="fr">C'est gratuit ?</span></summary><div><p><span lang="en">Yes. No ads, no account. Tips on Ko-fi are optional.</span><span lang="fr">Oui. Pas de pub, pas de compte. Les pourboires sur Ko-fi sont facultatifs.</span></p></div></details>
       <details class="q"><summary><span lang="en">My stretched screen has black bars. Why?</span><span lang="fr">Mon écran étiré a des bandes noires. Pourquoi ?</span></summary><div><p><span lang="en">Stretching depends on the full-screen scaling setting in your graphics driver (NVIDIA Control Panel, AMD Software, Intel Graphics Command Center). When the driver says no, the res is still set, with black bars, and the app tells you.</span><span lang="fr">L'étirement dépend du réglage de mise à l'échelle plein écran de ton pilote graphique (Panneau NVIDIA, AMD Software, Intel Graphics Command Center). Si le pilote refuse, la résolution est quand même appliquée, avec des bandes noires, et l'appli te le dit.</span></p></div></details>
       <details class="q"><summary><span lang="en">What if the screen looks wrong (black screen, odd resolution)?</span><span lang="fr">Que faire si l'affichage est anormal (écran noir, résolution inhabituelle) ?</span></summary><div><p><span lang="en">Run <b>FastConfig - Emergency reset</b> from the app folder or the Start menu. It puts screen, colours and Fortnite settings back without opening the app.</span><span lang="fr">Lance <b>FastConfig - Emergency reset</b> depuis le dossier de l'appli ou le menu Démarrer. Il remet écran, couleurs et réglages Fortnite sans ouvrir l'appli.</span></p></div></details>
 <details class="q"><summary><span lang="en">Can I get banned?</span><span lang="fr">Je peux me faire bannir ?</span></summary><div><p><span lang="en">FastConfig injects nothing and never reads game memory. It changes Windows settings and a settings file, and shows windows over the game. No guarantee can be given about how each anti-cheat treats this, and the rules change. Overlays are used at your own risk, and the app shows a notice for each game.</span><span lang="fr">FastConfig n'injecte rien et ne lit jamais la mémoire du jeu. Il modifie des réglages Windows et un fichier de réglages, et affiche des fenêtres par-dessus le jeu. Aucune garantie ne peut être donnée sur la façon dont chaque anti-triche le considère, et les règles changent. Les overlays sont à tes risques, et l'application affiche un avis pour chaque jeu.</span></p></div></details>
-      <details class="q"><summary><span lang="en">Which games does it work with?</span><span lang="fr">Avec quels jeux ça marche ?</span></summary><div><p><span lang="en">Stretched screen, colours, crosshair, key overlays, controller tools and PC boost work with any game. 16 are listed at first launch, and you can add any other by its .exe. Fortnite also gets graphics presets, file repair and the account switcher.</span><span lang="fr">Écran étiré, couleurs, réticule, touches à l'écran, outils manette et boost PC marchent avec n'importe quel jeu. 16 sont listés au premier lancement, et tu peux en ajouter d'autres via leur .exe. Fortnite a en plus les graphismes, la réparation de fichier et le changeur de compte.</span></p></div></details>
+      <details class="q"><summary><span lang="en">Which games does it work with?</span><span lang="fr">Avec quels jeux ça marche ?</span></summary><div><p><span lang="en">Stretched screen, colours, crosshair, key overlays, controller tools and PC boost work with any game. 16 are listed at first launch, and you can add any other by its .exe. Fortnite also gets graphics settings, file repair and the account switcher, in the Fortnite plugin.</span><span lang="fr">Écran étiré, couleurs, réticule, touches à l'écran, outils manette et boost PC marchent avec n'importe quel jeu. 16 sont listés au premier lancement, et tu peux en ajouter d'autres via leur .exe. Fortnite a en plus les graphismes, la réparation de fichier et le changeur de compte, dans le plugin Fortnite.</span></p></div></details>
       <details class="q"><summary><span lang="en">How do I remove it and my data?</span><span lang="fr">Comment tout supprimer ?</span></summary><div><p><span lang="en">Settings > More options > Remove my data and quit. It resets the screen, removes the startup entry and deletes your settings. Then delete the folder, or uninstall from Installed apps.</span><span lang="fr">Réglages > Plus d'options > Supprimer mes données et quitter. L'écran est remis, l'entrée de démarrage retirée et tes réglages effacés. Supprime ensuite le dossier, ou désinstalle depuis Applications installées.</span></p></div></details>
       <details class="q"><summary><span lang="en">Which Windows do I need?</span><span lang="fr">Quel Windows il me faut ?</span></summary><div><p><span lang="en">Windows 10 or 11. Other platforms: later.</span><span lang="fr">Windows 10 ou 11. Autres plateformes : plus tard.</span></p></div></details>
       <details class="q"><summary><span lang="en">How do I report a bug?</span><span lang="fr">Comment signaler un bug ?</span></summary><div><p><span lang="en">Go to Settings > Help > Export diagnostics, review the file, then attach it to a report on GitHub<span class="dc"> or send it on Discord</span>.</span><span lang="fr">Va dans Réglages > Aide > Exporter le diagnostic, relis le fichier, puis joins-le à un signalement sur GitHub<span class="dc"> ou envoie-le sur Discord</span>.</span></p></div></details>
@@ -866,14 +746,14 @@ html:not(.has-discord) .dc{display:none}
 </section>
 
 <!-- SUPPORT -->
-<section id="support" style="padding:0 0 clamp(56px,8vw,96px)">
+<section id="support" style="padding:0 0 var(--s8)">
   <div class="wrap">
-    <div class="support rv">
+    <div class="support">
       <div>
-        <h2><span lang="en">Support FastConfig</span><span lang="fr">Soutenir FastConfig</span></h2>
-        <p><span lang="en">FastConfig has no ads and sells no data. Tips fund its development and, in time, a code-signing certificate to remove the Windows warnings. Entirely optional, and appreciated.</span><span lang="fr">FastConfig n'affiche pas de pub et ne vend aucune donnée. Les pourboires financent son développement et, à terme, un certificat de signature pour supprimer les avertissements Windows. Entièrement facultatif, et apprécié.</span></p>
+        <h2><span lang="en">Support</span><span lang="fr">Soutenir</span></h2>
+        <p><span lang="en">FastConfig has no ads and collects no data. Tips on Ko-fi pay for development and, later, a code-signing certificate so Windows stops warning. They are optional.</span><span lang="fr">FastConfig n'a pas de pub et ne collecte aucune donnée. Les pourboires sur Ko-fi financent le développement et, plus tard, un certificat de signature pour que Windows n'avertisse plus. Ils sont facultatifs.</span></p>
       </div>
-      <a class="btn kofi" id="kofi" href="https://ko-fi.com/lupussse" rel="noopener" target="_blank"><span><span lang="en">Support on Ko-fi</span><span lang="fr">Soutenir sur Ko-fi</span></span></a>
+      <a class="btn ghost" id="kofi" href="https://ko-fi.com/lupussse" rel="noopener" target="_blank"><span>Ko-fi</span></a>
     </div>
   </div>
 </section>
@@ -884,7 +764,7 @@ html:not(.has-discord) .dc{display:none}
     <div class="frow">
       <div>
         <a class="brand" href="#top" style="font-size:18px"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#BEF02E"/><path d="M11.5 7.5h13.3l-1 4.3H15.7l-.7 3.1h5.3l-.9 3.9h-5.1l-1.7 7H8.3z" fill="#0a0a0b" transform="translate(.4 .2) scale(.98)"/></svg>FastConfig</a>
-        <p><span lang="en">An independent project for players who tune their setup before every match. Free, in beta, and not code-signed.</span><span lang="fr">Un projet indépendant pour les joueurs qui règlent leur setup avant chaque partie. Gratuit, en bêta, et non signé.</span></p>
+        <p><span lang="en">An independent project. Free, in beta, not code-signed.</span><span lang="fr">Un projet indépendant. Gratuit, en bêta, non signé.</span></p>
         <a class="totop" href="#top"><span lang="en">Back to top</span><span lang="fr">Haut de page</span></a>
       </div>
       <div>
@@ -944,7 +824,7 @@ html:not(.has-discord) .dc{display:none}
           <span class="of" id="ofZip" hidden></span>
         </a>
       </div>
-      <p class="small"><span lang="en">The app updates itself at launch.</span><span lang="fr">L'appli se met à jour toute seule au lancement.</span> <a href="#warning"><span lang="en">Windows warns you? See what to click.</span><span lang="fr">Windows t'avertit ? Vois sur quoi cliquer.</span></a></p>
+      <p class="small"><span lang="en">The app updates itself at launch.</span><span lang="fr">L'appli se met à jour toute seule au lancement.</span> <a href="#warning"><span lang="en">Windows warning? See what to click.</span><span lang="fr">Un avertissement Windows ? Vois sur quoi cliquer.</span></a></p>
       <button type="button" class="btn ghost small" id="dlmClose"><span><span lang="en">Close</span><span lang="fr">Fermer</span></span></button>
     </div>
   </div>
@@ -953,7 +833,7 @@ html:not(.has-discord) .dc{display:none}
 <script>
 (function(){
   var root=document.documentElement,KEY='fc-lang';
-  var T={en:'FastConfig: your whole gaming setup, one button',fr:'FastConfig : tout ton setup de jeu, un seul bouton'};
+  var T={en:'FastConfig: apply and restore your game setup (free Windows beta)',fr:'FastConfig : applique et restaure ton setup de jeu (bêta Windows gratuite)'};
   function set(l){
     root.lang=l;
     try{localStorage.setItem(KEY,l)}catch(e){}
@@ -1165,11 +1045,11 @@ html:not(.has-discord) .dc{display:none}
   }
 
   /* ---------- MODULES ----------
-     Screenshots are optional. Each card looks for img/mod/<id>.jpg (16:10, any size, JPG). If the file is missing, a lime-bordered
-     tile with the module's initial and name shows instead. To add a screenshot, just drop the file in docs/img/mod/ with the id as name.
+     Screenshots are optional. Each card looks for img/mod/<id>.jpg (16:10, any size, JPG). If the file is missing, a plain tile
+     with the module's name shows instead. To add a screenshot, just drop the file in docs/img/mod/ with the id as name.
      Expected ids: stretched colours gfx gfxperf boostcpu boostwin boostnet crosshair overlays decor nowplaying stats recap clips screenrec screenshot appvolume game launch
        quickmenu sensitivity keypresets controller sharing themes accounts backup reset updates
-     To add a module: add one m(...) line to MODULES (group id, id, name, one line, what it does, what it changes and how it comes back, who it is for).
+     To add a module: add one m(...) line to MODULES (group id, id, name, one line, what it does, what it changes and how it comes back; a last argument, if present, is ignored).
        Every text is an [English, French] pair. Keep the one line under about 12 words.
      To add a group: add it to GROUPS. Search, filters, counts and expand all pick it up by themselves.
      STARTER = ids of the recommended starter set (they must exist in MODULES). */
@@ -1186,7 +1066,8 @@ html:not(.has-discord) .dc{display:none}
   ];
   var STARTER=['stretched','colours','gfx','crosshair','overlays'];
   var MODULES=[];
-  function m(g,id,n,d,a,b,c){MODULES.push({g:g,id:id,n:n,d:d,w:[a,b,c]})}
+  /* a module may pass its texts as one array of pairs, or as separate pairs */
+  function m(g,id,n,d,a,b){if(b===undefined&&Array.isArray(a)&&Array.isArray(a[0])){b=a[1];a=a[0]}MODULES.push({g:g,id:id,n:n,d:d,w:[a,b]})}
   var COLB=['It sets your screen\'s colour ramp through standard Windows calls, only while the mode is on. Back to normal restores the one you had. Some screens refuse it (HDR on, some laptop drivers), and the app tells you.','Elle règle la rampe de couleurs de ton écran par les appels Windows standard, seulement quand le mode est actif. Retour à la normale remet celle d\'avant. Certains écrans la refusent (HDR activé, certains pilotes de portable), et l\'appli te le dit.'];
   var GFXB=['It writes this one setting into Fortnite\'s GameUserSettings.ini. The original file is copied first, and Back to normal or Repair puts it back.','Elle écrit ce seul réglage dans le GameUserSettings.ini de Fortnite. Le fichier d\'origine est copié avant, et Retour à la normale ou Réparer le remet.'];
   var FNONLY=['Fortnite players only.','Les joueurs de Fortnite seulement.'];
@@ -1324,7 +1205,7 @@ html:not(.has-discord) .dc{display:none}
     ['It downloads a small file and the new zip from GitHub, checks the SHA-256, then replaces the app files and restarts. Your settings folder is never touched.','Elle télécharge un petit fichier et le nouveau zip sur GitHub, vérifie le SHA-256, remplace les fichiers de l\'appli et redémarre. Ton dossier de réglages n\'est jamais touché.'],
     ['Everyone who wants fixes as soon as they are released.','Tous ceux qui veulent les correctifs dès leur sortie.']);
 
-  var MLAB=[['What it does','Ce que ça fait'],['What it changes, and how it comes back','Ce qui change, et comment ça revient'],['Who it is for','À qui ça sert']];
+  var MLAB=[['What it does','Ce que ça fait'],['What it changes, and how it comes back','Ce qui change, et comment ça revient']];
   (function(){
     var host=document.getElementById('modlist');if(!host)return;
     var q=document.getElementById('modq'),none=document.getElementById('modNone'),cnt=document.getElementById('modCount'),
@@ -1342,7 +1223,6 @@ html:not(.has-discord) .dc{display:none}
         var d=el('details','mod'),su=el('summary');
         d.id='mod-'+M.id;d.setAttribute('data-g',G.id);d.setAttribute('data-s',plain(M.n[0]+' '+M.n[1]+' '+M.d[0]+' '+M.d[1]));
         var t=el('div','mt'),pt=el('div','pt');
-        pt.appendChild(two(M.n[0].charAt(0).toUpperCase(),M.n[1].charAt(0).toUpperCase(),'b'));
         pt.appendChild(two(M.n[0],M.n[1]));t.appendChild(pt);
         var im=document.createElement('img');im.alt='';im.loading='lazy';im.decoding='async';im.width=1040;im.height=650;
         im.onerror=function(){this.onerror=null;this.style.display='none'};
@@ -1350,7 +1230,7 @@ html:not(.has-discord) .dc{display:none}
         var tx=el('div','mtx'),h4=el('h4');h4.appendChild(two(M.n[0],M.n[1]));tx.appendChild(h4);tx.appendChild(two(M.d[0],M.d[1],'p'));
         su.appendChild(t);su.appendChild(tx);d.appendChild(su);
         var b=el('div','mb');
-        for(var i=0;i<3;i++){
+        for(var i=0;i<2;i++){
           var r=el('div','mr'),l=el('span','ml');l.appendChild(two(MLAB[i][0],MLAB[i][1]));
           r.appendChild(l);r.appendChild(two(M.w[i][0],M.w[i][1],'p'));b.appendChild(r);
         }
@@ -1426,7 +1306,6 @@ html:not(.has-discord) .dc{display:none}
 
 <script>
 (function(){
-  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(!('IntersectionObserver' in window))return;
   var root=document.documentElement;
 
@@ -1446,32 +1325,6 @@ html:not(.has-discord) .dc{display:none}
   },{rootMargin:'-30% 0px -60% 0px'});
   Object.keys(map).forEach(function(id){spy.observe(document.getElementById(id))});
 
-  /* reveal: once, only when motion is allowed. Content is visible by default; hidden only under html.js-rv.
-     IO + a scroll/resize/load fallback + a 2.5 s safety net, so nothing can stay stuck hidden. */
-  if(reduce)return;
-  var items=[].slice.call(document.querySelectorAll('.rv')),left=items.length;
-  root.classList.add('js-rv');
-  function show(e){if(!e.classList.contains('in')){e.classList.add('in');left--}}
-  function sweep(){
-    var h=innerHeight*0.95;
-    items.forEach(function(e){
-      if(e.classList.contains('in'))return;
-      var r=e.getBoundingClientRect();
-      if(!e.offsetParent&&!r.width||e.closest('details:not([open])')&&!e.closest('summary')){/* hidden: never wait for it */ if(!e.offsetParent)show(e);return}
-      if(r.top<h&&r.bottom>-40)show(e);
-      else if(r.bottom<=-40)show(e);
-    });
-  }
-  var io=new IntersectionObserver(function(es){
-    es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target)}});
-  },{threshold:0,rootMargin:'0px 0px -8% 0px'});
-  items.forEach(function(e){io.observe(e)});
-  var tick=false;
-  function onS(){if(tick)return;tick=true;setTimeout(function(){tick=false;sweep()},60)}
-  addEventListener('scroll',onS,{passive:true});addEventListener('resize',onS);addEventListener('load',onS);
-  sweep();
-  var iv=setInterval(function(){sweep();if(left<=0)clearInterval(iv)},400);
-  setTimeout(function(){items.forEach(show)},2500);
 })();
 </script>
 <script data-goatcounter="https://lupus.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

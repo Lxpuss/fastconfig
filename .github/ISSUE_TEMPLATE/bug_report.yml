@@ -1,17 +1,17 @@
 name: Bug report
-description: Something doesn't work or looks wrong
+description: Something does not work or looks wrong
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for taking the time. If your screen is stuck on a wrong resolution or colours, run **FastConfig - Emergency reset** first.
+        If your screen is stuck on a wrong resolution or colours, run FastConfig - Emergency reset first.
   - type: input
     id: version
     attributes:
       label: FastConfig version
-      description: Shown in Settings, for example 0.9.1.
-      placeholder: "0.9.1"
+      description: Shown in Settings, for example 0.9.4.
+      placeholder: "0.9.4"
     validations:
       required: true
   - type: textarea

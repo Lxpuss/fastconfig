@@ -2,7 +2,4 @@ blank_issues_enabled: false
 contact_links:
   - name: Website and FAQ
     url: https://lxpuss.github.io/fastconfig/#faq
-    about: Quick answers about install warnings, black bars, removal and games.
-  - name: Support FastConfig on Ko-fi
-    url: https://ko-fi.com/lupussse
-    about: FastConfig is free. If it helps you, you can leave a tip.
+    about: Install warnings, black bars, removal, games.

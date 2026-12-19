@@ -18,7 +18,7 @@ body:
     id: version
     attributes:
       label: FastConfig version
-      placeholder: "0.9.1"
+      placeholder: "0.9.4"
   - type: input
     id: windows
     attributes:

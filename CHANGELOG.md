@@ -45,7 +45,7 @@ New modules in this version are beta: most of them have not been tried in a real
 ## [0.9.2] - 2026-12-12
 
 ### Added
-- **Small modules.** Fortnite graphics, colours, PC boost, overlays, decor and the account switcher are split into separate modules, each with its own switch, page and explanation.
+- Small modules. Fortnite graphics, colours, PC boost, overlays, decor and the account switcher are split into separate modules, each with its own switch, page and explanation.
 - A Library with search, groups and a Recommended starting set.
 - Epic accounts can be renamed. Quick account switch and Launcher restart are their own settings.
 
@@ -57,7 +57,7 @@ New modules in this version are beta: most of them have not been tried in a real
 ## [0.9.1] - 2026-12-09
 
 ### Added
-- **Automatic updates.** The app checks at launch and updates in one click. Every file is checked before it is installed.
+- Automatic updates. The app checks at launch and updates in one click. Every file is checked before it is installed.
 - Versions with a known problem are flagged with the reason (minor, major or extreme). Extreme ones update themselves.
 - The window can be resized, maximized and set to full screen.
 - A *Stretched screen* switch in the quick menu.
@@ -75,7 +75,7 @@ New modules in this version are beta: most of them have not been tried in a real
 First beta. It already included most of what the app does today.
 
 ### Added
-- One **Activate** button and one **Back to normal**. Activate turns on everything you picked, Back to normal puts back what was there before.
+- One Activate button and one Back to normal. Activate turns on everything you picked, Back to normal puts back what was there before.
 - Stretched screen with your own resolution and refresh rate, brighter colours, and Fortnite graphics written for you (quality, resolution, motion blur). A copy of the original file is kept and can be restored.
 - PC boost: power plan, mouse acceleration, Game Mode, background recording, Windows Update and indexing paused while you play. Every value is saved first and restored after, even after a crash.
 - Crosshair studio: ready shapes, a layer editor, colours, size and outline, a live preview, sharing and importing.
